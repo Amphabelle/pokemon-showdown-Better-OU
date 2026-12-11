@@ -17,6 +17,13 @@ New sections will be added to the bottom of the specified column.
 The column value will be ignored for repeat sections.
 */
 
+import { Tiers as BetterOUTiers } from '../data/mods/betterou/boosts';
+
+/** Better OU: Pokémon in the given B.O.U. tiers (from the 'Tiering & Boosts' sheet) */
+function betterOUTierBans(...tiers: string[]) {
+	return Object.keys(BetterOUTiers).filter(id => tiers.includes(BetterOUTiers[id]));
+}
+
 export const Formats: import('../sim/dex-formats').FormatList = [
 
 	// Better OU
@@ -74,6 +81,41 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			}
 			return problems;
 		},
+	},
+	{
+		name: "[Gen 9] Better UU",
+		desc: `Better OU with Pok&eacute;mon from BOU and BUUBL banned.`,
+		mod: 'betterou',
+		ruleset: ['[Gen 9] Better OU'],
+		banlist: betterOUTierBans('BOU', 'BUUBL'),
+	},
+	{
+		name: "[Gen 9] Better RU",
+		desc: `Better OU with Pok&eacute;mon from BUU and above banned.`,
+		mod: 'betterou',
+		ruleset: ['[Gen 9] Better OU'],
+		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL'),
+	},
+	{
+		name: "[Gen 9] Better NU",
+		desc: `Better OU with Pok&eacute;mon from BRU and above banned.`,
+		mod: 'betterou',
+		ruleset: ['[Gen 9] Better OU'],
+		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL'),
+	},
+	{
+		name: "[Gen 9] Better PU",
+		desc: `Better OU with Pok&eacute;mon from BNU and above banned.`,
+		mod: 'betterou',
+		ruleset: ['[Gen 9] Better OU'],
+		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL'),
+	},
+	{
+		name: "[Gen 9] Better ZU",
+		desc: `Better OU with Pok&eacute;mon from BPU and above banned.`,
+		mod: 'betterou',
+		ruleset: ['[Gen 9] Better OU'],
+		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL'),
 	},
 
 	// Featured Tiers

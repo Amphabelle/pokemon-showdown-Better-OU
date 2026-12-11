@@ -148,7 +148,7 @@ index 0000000..3a91b16
 +console.log(`DONE (${Object.keys(table.overrideSpeciesData).length} species with new abilities/legality, ` +
 +	`${Object.keys(table.learnsets).length} learnsets, ${extraItems.length} extra items)`);
 diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
-index 00e1afe..cbe052c 100644
+index 00e1afe..840c369 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-search.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
 @@ -688,6 +688,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
@@ -159,20 +159,21 @@ index 00e1afe..cbe052c 100644
  	results: SearchRow[] | null = null;
  
  	protected readonly sortRow: SearchRow | null = null;
-@@ -789,6 +790,12 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -789,6 +790,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
  			this.formatType = 'letsgo';
  			this.dex = Dex.mod('gen7letsgo' as ID);
  		}
-+		if (format === 'betterou') {
-+			// Better OU: National Dex OU with the betterou mod's data
++		const betterTier = /^better(ou|uu|ru|nu|pu|zu)$/.exec(format)?.[1];
++		if (betterTier) {
++			// Better OU tiers: National Dex with the betterou mod's data
 +			this.isBetterOU = true;
 +			this.dex = Dex.mod('gen9betterou' as ID);
-+			format = 'natdexou' as ID;
++			format = `natdex${betterTier}` as ID;
 +		}
  		if (format.includes('nationaldex') || format.startsWith('nd') || format.includes('natdex')) {
  			format = (format.startsWith('nd') ? format.slice(2) :
  				format.includes('natdex') ? format.slice(6) : format.slice(11)) as ID;
-@@ -912,6 +919,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -912,6 +920,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
  		return BattleTeambuilderTable[key]?.learnsets ? BattleTeambuilderTable[key] : BattleTeambuilderTable;
  	}
  	protected getTableKey() {
@@ -180,7 +181,7 @@ index 00e1afe..cbe052c 100644
  		const gen = this.dex.gen;
  		switch (this.formatType) {
  		case 'doubles': return `gen${gen}doubles`;
-@@ -1389,6 +1397,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1389,6 +1398,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  			abilitySet.push(['header', TL`Special Event Ability`]);
  			abilitySet.push(['ability', toID(species.abilities['S'])]);
  		}
@@ -195,14 +196,14 @@ index 00e1afe..cbe052c 100644
  			let abilities: ID[] = [];
  			for (let i in this.getTable()) {
 diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
-index eea9ed4..4973033 100644
+index eea9ed4..4f70592 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 +++ b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 @@ -33,6 +33,9 @@
  				if (this.curTeam.format.includes('champions')) {
  					this.curTeam.dex = Dex.mod('champions');
  				}
-+				if (this.curTeam.format.includes('betterou')) {
++				if (this.curTeam.format.includes('gen9better')) {
 +					this.curTeam.dex = Dex.mod('gen9betterou');
 +				}
  				Storage.activeSetList = this.curSetList;
@@ -212,7 +213,7 @@ index eea9ed4..4973033 100644
  			if (this.curTeam.format.includes('champions')) {
  				this.curTeam.dex = Dex.mod('champions');
  			}
-+			if (this.curTeam.format.includes('betterou')) {
++			if (this.curTeam.format.includes('gen9better')) {
 +				this.curTeam.dex = Dex.mod('gen9betterou');
 +			}
  			Storage.activeSetList = this.curSetList = Storage.unpackTeam(this.curTeam.team);
@@ -223,7 +224,7 @@ index eea9ed4..4973033 100644
  			var isLetsGo = baseFormat.includes('letsgo');
  			var isBDSP = baseFormat.includes('bdsp');
 -			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex');
-+			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex') || baseFormat.includes('betterou');
++			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex') || baseFormat.includes('gen9better');
  			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
  				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
  			var isLC = baseFormat.startsWith('lc') || baseFormat.endsWith('lc');
@@ -231,7 +232,7 @@ index eea9ed4..4973033 100644
  			if (this.curTeam.format.includes('champions')) {
  				this.curTeam.dex = Dex.mod('champions');
  			}
-+			if (this.curTeam.format.includes('betterou')) {
++			if (this.curTeam.format.includes('gen9better')) {
 +				this.curTeam.dex = Dex.mod('gen9betterou');
 +			}
  			this.save();
@@ -242,7 +243,7 @@ index eea9ed4..4973033 100644
  			var isLetsGo = this.curTeam.format.includes('letsgo');
  			var isBDSP = this.curTeam.format.includes('bdsp');
 -			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
-+			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || this.curTeam.format.includes('betterou');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || this.curTeam.format.includes('gen9better');
  			var isHackmons = this.curTeam.format.includes('hackmons') || this.curTeam.format.endsWith('bh');
  			var species = this.curTeam.dex.species.get(set.species);
  			if (!set) return;
@@ -251,7 +252,7 @@ index eea9ed4..4973033 100644
  			var isLetsGo = this.curTeam.format.includes('letsgo');
  			var isBDSP = this.curTeam.format.includes('bdsp');
 -			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
-+			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || this.curTeam.format.includes('betterou');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || this.curTeam.format.includes('gen9better');
  
  			// level
  			var level = parseInt(this.$chart.find('input[name=level]').val(), 10);

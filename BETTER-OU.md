@@ -1,6 +1,6 @@
 # Better OU (B.O.U.)
 
-Ce fork ajoute le format **[Gen 9] Better OU** : National Dex où chaque Pokémon reçoit de nouveaux talents et capacités, d'après le [B.O.U. File](https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit).
+Ce fork ajoute le format **[Gen 9] Better OU** (et ses tiers inférieurs Better UU, RU, NU, PU et ZU) : National Dex où chaque Pokémon reçoit de nouveaux talents et capacités, d'après le [B.O.U. File](https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit).
 
 ## Ce qui est implémenté
 
@@ -14,6 +14,8 @@ Ce fork ajoute le format **[Gen 9] Better OU** : National Dex où chaque Pokémo
 | Cases ❌ : capacité interdite pour ce Pokémon (ou sa Méga si elle tient la Méga-Gemme) | `config/formats.ts` (`onValidateSet`) |
 | Dry Pass : Baton Pass ne transmet rien | `data/mods/betterou/moves.ts` |
 | Banlist et clauses de l'onglet *Banlist*, unban de l'Eevium Z | `config/formats.ts` |
+| Better UU / RU / NU / PU / ZU : mêmes règles, avec les tiers B.O.U. supérieurs (et leurs BL) bannis | `config/formats.ts` |
+| Teambuilder qui affiche les changements | `client/` (patch de l'interface) |
 
 ## Mettre à jour après un changement de la feuille
 
