@@ -1,0 +1,257 @@
+diff --git a/build b/build
+index 6fb680a..84c8046 100755
+--- a/build
++++ b/build
+@@ -41,6 +41,7 @@ case 'full':
+ 	), options);
+ 	execSync(`node ./build-tools/build-learnsets`, options);
+ 	execSync(`node ./build-tools/build-minidex`, options);
++	execSync(`node ./build-tools/build-betterou`, options);
+ 	full = ' full';
+ 	break;
+ case 'indexes':
+diff --git a/build-tools/build-betterou b/build-tools/build-betterou
+new file mode 100644
+index 0000000..3a91b16
+--- /dev/null
++++ b/build-tools/build-betterou
+@@ -0,0 +1,131 @@
++#!/usr/bin/env node
++/**
++ * Better OU: adds the `gen9betterou` teambuilder table, built from the
++ * `betterou` mod of the server checkout in caches/pokemon-showdown.
++ *
++ * Run after `node build full`:  node build-tools/build-betterou
++ */
++'use strict';
++
++const fs = require('fs');
++const path = require('path');
++
++process.chdir(path.resolve(__dirname, '..'));
++
++const { Dex } = require('../caches/pokemon-showdown/dist/sim/dex');
++const TABLES_PATH = 'play.pokemonshowdown.com/data/teambuilder-tables.js';
++
++process.stdout.write("Building Better OU teambuilder table... ");
++
++const src = fs.readFileSync(TABLES_PATH, 'utf8');
++const mod = { exports: {} };
++new Function('exports', 'module', src)(mod.exports, mod);
++const BattleTeambuilderTable = mod.exports.BattleTeambuilderTable;
++
++const base = Dex.mod('gen9');
++const bou = Dex.mod('betterou');
++const format = Dex.formats.get('gen9betterou');
++const ruleTable = Dex.formats.getRuleTable(format);
++const natdex = BattleTeambuilderTable['gen9natdex'];
++
++const table = {
++	overrideTier: {},
++	tiers: [],
++	items: natdex.items.slice(),
++	formatSlices: {},
++	metagameBans: {},
++	learnsets: {},
++	overrideSpeciesData: {},
++	overrideMoveData: {},
++	overrideAbilityData: {},
++	overrideItemData: {},
++};
++
++// B.O.U. tiers, from the 'Tiering and Boosts' sheet
++const BOU_TIERS = ['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL', 'BZU'];
++
++// Species: abilities, legality, tiers
++const tierTable = {};
++for (const id of Object.keys(Dex.data.Pokedex).sort()) {
++	const species = bou.species.get(id);
++	const baseSpecies = base.species.get(id);
++	if (!species.exists || species.gen > 9) continue;
++
++	const override = {};
++	if (JSON.stringify(species.abilities) !== JSON.stringify(baseSpecies.abilities)) {
++		override.abilities = { ...species.abilities };
++	}
++	if (species.isNonstandard !== baseSpecies.isNonstandard) override.isNonstandard = species.isNonstandard;
++	if (Object.keys(override).length) table.overrideSpeciesData[id] = override;
++
++	let tier = species.natDexTier || species.tier;
++	if (ruleTable.isBannedSpecies(species)) tier = 'Uber';
++	else if (species.isNonstandard && !['Past', 'Unobtainable'].includes(species.isNonstandard)) tier = 'Illegal';
++	else if (!BOU_TIERS.includes(tier) && !['NFE', 'LC', 'Illegal', 'CAP', 'CAP NFE', 'CAP LC'].includes(tier)) tier = 'Untiered';
++	table.overrideTier[id] = tier;
++
++	if (species.forme && (
++		['Aegislash', 'Castform', 'Cherrim', 'Cramorant', 'Eiscue', 'Meloetta', 'Mimikyu', 'Minior', 'Morpeko',
++			'Wishiwashi'].includes(species.baseSpecies) ||
++		species.forme.includes('Totem') || species.forme.includes('Zen') ||
++		(species.baseSpecies === 'Ogerpon' && species.forme.includes('Tera')) || species.isCosmeticForme
++	)) continue;
++	(tierTable[tier] = tierTable[tier] || []).push(id);
++}
++const tierOrder = ["Uber", ...BOU_TIERS, "Untiered", "NFE", "LC"];
++const sliceNames = { Uber: 'Uber', BOU: 'OU', BUU: 'UU', BRU: 'RU', BNU: 'NU', BPU: 'PU', BZU: 'ZU', NFE: 'NFE', LC: 'LC' };
++for (const tier of tierOrder) {
++	if (sliceNames[tier]) table.formatSlices[sliceNames[tier]] = table.tiers.length;
++	if (!tierTable[tier]) continue;
++	if (tier === 'Uber') table.tiers.push(['header', "Banned (Uber)"]);
++	else if (tier.startsWith('(')) table.tiers.push(['header', tier.slice(1, -1) + " by technicality"]);
++	else if (tier === 'NFE') table.tiers.push(['header', "NFEs not in a higher tier"]);
++	else table.tiers.push(['header', tier]);
++	table.tiers.push(...tierTable[tier]);
++}
++table.formatSlices['New'] = table.formatSlices['OU'];
++
++// Learnsets: everything the mod allows is learnable in gen 9
++for (const id in bou.data.Learnsets) {
++	const learnset = bou.data.Learnsets[id].learnset;
++	if (!learnset) continue;
++	const out = {};
++	for (const moveid in learnset) {
++		const sources = learnset[moveid];
++		out[moveid] = '9' + (sources.some(s => s.charAt(1) === 'E') ? 'e' : '');
++	}
++	table.learnsets[id] = out;
++}
++
++// Moves / abilities / items: legacy restrictions removed, modded descriptions
++for (const [tableName, getBase, getMod, overrides] of [
++	['Moves', id => base.moves.get(id), id => bou.moves.get(id), table.overrideMoveData],
++	['Abilities', id => base.abilities.get(id), id => bou.abilities.get(id), table.overrideAbilityData],
++	['Items', id => base.items.get(id), id => bou.items.get(id), table.overrideItemData],
++]) {
++	for (const id in Dex.data[tableName]) {
++		const b = getBase(id);
++		const m = getMod(id);
++		const override = {};
++		if (m.isNonstandard !== b.isNonstandard) override.isNonstandard = m.isNonstandard;
++		if (m.desc !== b.desc) override.desc = m.desc;
++		if (m.shortDesc !== b.shortDesc) override.shortDesc = m.shortDesc;
++		if (Object.keys(override).length) overrides[id] = override;
++	}
++}
++// Items made legal by "Legacy" that are not in the National Dex item list
++const listed = new Set(table.items.filter(i => typeof i === 'string'));
++const extraItems = Object.keys(Dex.data.Items).sort().filter(id => {
++	const item = bou.items.get(id);
++	return !listed.has(id) && !item.isNonstandard && item.gen <= 9 && !ruleTable.isBanned('item:' + id);
++});
++if (extraItems.length) table.items.push(['header', "Better OU (Legacy)"], ...extraItems);
++
++BattleTeambuilderTable['gen9betterou'] = table;
++
++const header = '// DO NOT EDIT - automatically built with build-tools/build-indexes\n\n';
++fs.writeFileSync(TABLES_PATH, header + 'exports.BattleTeambuilderTable = JSON.parse(\'' +
++	JSON.stringify(BattleTeambuilderTable).replace(/['\\]/g, "\\$&") + '\');\n\n');
++
++console.log(`DONE (${Object.keys(table.overrideSpeciesData).length} species with new abilities/legality, ` +
++	`${Object.keys(table.learnsets).length} learnsets, ${extraItems.length} extra items)`);
+diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
+index 00e1afe..cbe052c 100644
+--- a/play.pokemonshowdown.com/src/battle-dex-search.ts
++++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
+@@ -688,6 +688,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 	 */
+ 	baseIllegalResults: SearchRow[] | null = null;
+ 	illegalReasons: { [id: string]: string } | null = null;
++	protected isBetterOU = false;
+ 	results: SearchRow[] | null = null;
+ 
+ 	protected readonly sortRow: SearchRow | null = null;
+@@ -789,6 +790,12 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 			this.formatType = 'letsgo';
+ 			this.dex = Dex.mod('gen7letsgo' as ID);
+ 		}
++		if (format === 'betterou') {
++			// Better OU: National Dex OU with the betterou mod's data
++			this.isBetterOU = true;
++			this.dex = Dex.mod('gen9betterou' as ID);
++			format = 'natdexou' as ID;
++		}
+ 		if (format.includes('nationaldex') || format.startsWith('nd') || format.includes('natdex')) {
+ 			format = (format.startsWith('nd') ? format.slice(2) :
+ 				format.includes('natdex') ? format.slice(6) : format.slice(11)) as ID;
+@@ -912,6 +919,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 		return BattleTeambuilderTable[key]?.learnsets ? BattleTeambuilderTable[key] : BattleTeambuilderTable;
+ 	}
+ 	protected getTableKey() {
++		if (this.isBetterOU) return 'gen9betterou';
+ 		const gen = this.dex.gen;
+ 		switch (this.formatType) {
+ 		case 'doubles': return `gen${gen}doubles`;
+@@ -1389,6 +1397,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+ 			abilitySet.push(['header', TL`Special Event Ability`]);
+ 			abilitySet.push(['ability', toID(species.abilities['S'])]);
+ 		}
++		// Extra ability slots (Better OU adds slots '2', '3', ...)
++		const extraSlots = Object.keys(species.abilities).filter(slot => !['0', '1', 'H', 'S'].includes(slot));
++		if (extraSlots.length) abilitySet.push(['header', "Better OU abilities"]);
++		for (const slot of extraSlots) {
++			abilitySet.push(['ability', toID((species.abilities as any)[slot])]);
++		}
++
+ 		if (isAAA || format.includes('metronomebattle') || isHackmons) {
+ 			let abilities: ID[] = [];
+ 			for (let i in this.getTable()) {
+diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
+index eea9ed4..4973033 100644
+--- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
++++ b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
+@@ -33,6 +33,9 @@
+ 				if (this.curTeam.format.includes('champions')) {
+ 					this.curTeam.dex = Dex.mod('champions');
+ 				}
++				if (this.curTeam.format.includes('betterou')) {
++					this.curTeam.dex = Dex.mod('gen9betterou');
++				}
+ 				Storage.activeSetList = this.curSetList;
+ 			}
+ 		},
+@@ -761,6 +764,9 @@
+ 			if (this.curTeam.format.includes('champions')) {
+ 				this.curTeam.dex = Dex.mod('champions');
+ 			}
++			if (this.curTeam.format.includes('betterou')) {
++				this.curTeam.dex = Dex.mod('gen9betterou');
++			}
+ 			Storage.activeSetList = this.curSetList = Storage.unpackTeam(this.curTeam.team);
+ 			this.curTeamIndex = i;
+ 			this.update();
+@@ -1289,7 +1295,7 @@
+ 			var isChampions = baseFormat.includes('champions');
+ 			var isLetsGo = baseFormat.includes('letsgo');
+ 			var isBDSP = baseFormat.includes('bdsp');
+-			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex');
++			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex') || baseFormat.includes('betterou');
+ 			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
+ 				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
+ 			var isLC = baseFormat.startsWith('lc') || baseFormat.endsWith('lc');
+@@ -1628,6 +1634,9 @@
+ 			if (this.curTeam.format.includes('champions')) {
+ 				this.curTeam.dex = Dex.mod('champions');
+ 			}
++			if (this.curTeam.format.includes('betterou')) {
++				this.curTeam.dex = Dex.mod('gen9betterou');
++			}
+ 			this.save();
+ 			if (this.curTeam.gen === 5 && !Dex.loadedSpriteData['bw']) Dex.loadSpriteData('bw');
+ 			this.update();
+@@ -2898,7 +2907,7 @@
+ 			var isChampions = this.curTeam.format.includes('champions');
+ 			var isLetsGo = this.curTeam.format.includes('letsgo');
+ 			var isBDSP = this.curTeam.format.includes('bdsp');
+-			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || this.curTeam.format.includes('betterou');
+ 			var isHackmons = this.curTeam.format.includes('hackmons') || this.curTeam.format.endsWith('bh');
+ 			var species = this.curTeam.dex.species.get(set.species);
+ 			if (!set) return;
+@@ -3005,7 +3014,7 @@
+ 			var isChampions = this.curTeam.format.includes('champions');
+ 			var isLetsGo = this.curTeam.format.includes('letsgo');
+ 			var isBDSP = this.curTeam.format.includes('bdsp');
+-			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || this.curTeam.format.includes('betterou');
+ 
+ 			// level
+ 			var level = parseInt(this.$chart.find('input[name=level]').val(), 10);
