@@ -17,11 +17,43 @@ New sections will be added to the bottom of the specified column.
 The column value will be ignored for repeat sections.
 */
 
-import { Tiers as BetterOUTiers } from '../data/mods/betterou/boosts';
+import { Tiers as BetterOUTiers, Megas as BetterOUMegas } from '../data/mods/betterou/boosts';
 
-/** Better OU: Pokémon in the given B.O.U. tiers (from the 'Tiering & Boosts' sheet) */
-function betterOUTierBans(...tiers: string[]) {
-	return Object.keys(BetterOUTiers).filter(id => tiers.includes(BetterOUTiers[id]));
+/**
+ * Better OU lower tiers: bans every Pokémon from the given B.O.U. tiers.
+ * A Pokémon whose Mega Evolution is in an allowed tier stays legal, but only
+ * while holding that Mega Stone (e.g. Clefable-Mega is BNU while Clefable is BRU).
+ */
+function betterOUTier(name: string, desc: string, bannedTiers: string[]): import('../sim/dex-formats').FormatData {
+	const isAllowed = (id: string) => !bannedTiers.includes(BetterOUTiers[id]);
+	const megaOnly: { [id: string]: string[] } = {};
+	const banlist: string[] = [];
+	for (const id in BetterOUTiers) {
+		if (isAllowed(id)) continue;
+		const allowedMegas = (BetterOUMegas[id] || []).filter(isAllowed);
+		if (allowedMegas.length) {
+			megaOnly[id] = allowedMegas;
+		} else {
+			banlist.push(id);
+		}
+	}
+	return {
+		name,
+		desc,
+		mod: 'betterou',
+		ruleset: ['[Gen 9] Better OU'],
+		banlist,
+		onValidateSet(set) {
+			const species = this.dex.species.get(set.species);
+			const allowedMegas = megaOnly[species.id];
+			if (!allowedMegas) return;
+			const item = this.dex.items.get(set.item);
+			const mega = item.megaStone?.[species.name];
+			if (mega && allowedMegas.includes(this.toID(mega))) return;
+			const megaNames = allowedMegas.map(id => this.dex.species.get(id).name).join(' / ');
+			return [`${species.name} is only allowed in ${name} as ${megaNames}: it must hold its Mega Stone.`];
+		},
+	};
 }
 
 export const Formats: import('../sim/dex-formats').FormatList = [
@@ -82,41 +114,15 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			return problems;
 		},
 	},
-	{
-		name: "[Gen 9] Better UU",
-		desc: `Better OU with Pok&eacute;mon from BOU and BUUBL banned.`,
-		mod: 'betterou',
-		ruleset: ['[Gen 9] Better OU'],
-		banlist: betterOUTierBans('BOU', 'BUUBL'),
-	},
-	{
-		name: "[Gen 9] Better RU",
-		desc: `Better OU with Pok&eacute;mon from BUU and above banned.`,
-		mod: 'betterou',
-		ruleset: ['[Gen 9] Better OU'],
-		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL'),
-	},
-	{
-		name: "[Gen 9] Better NU",
-		desc: `Better OU with Pok&eacute;mon from BRU and above banned.`,
-		mod: 'betterou',
-		ruleset: ['[Gen 9] Better OU'],
-		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL'),
-	},
-	{
-		name: "[Gen 9] Better PU",
-		desc: `Better OU with Pok&eacute;mon from BNU and above banned.`,
-		mod: 'betterou',
-		ruleset: ['[Gen 9] Better OU'],
-		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL'),
-	},
-	{
-		name: "[Gen 9] Better ZU",
-		desc: `Better OU with Pok&eacute;mon from BPU and above banned.`,
-		mod: 'betterou',
-		ruleset: ['[Gen 9] Better OU'],
-		banlist: betterOUTierBans('BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL'),
-	},
+	betterOUTier("[Gen 9] Better UU", `Better OU with Pok&eacute;mon from BOU and BUUBL banned.`, ['BOU', 'BUUBL']),
+	betterOUTier("[Gen 9] Better RU", `Better OU with Pok&eacute;mon from BUU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL']),
+	betterOUTier("[Gen 9] Better NU", `Better OU with Pok&eacute;mon from BRU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL']),
+	betterOUTier("[Gen 9] Better PU", `Better OU with Pok&eacute;mon from BNU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL']),
+	betterOUTier("[Gen 9] Better ZU", `Better OU with Pok&eacute;mon from BPU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL']),
 
 	// Featured Tiers
 	///////////////////////////////////////////////////////////////////

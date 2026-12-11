@@ -143,6 +143,16 @@ async function main() {
 		}
 	}
 
+	// Mega Evolutions of each tiered Pokémon (used for lower tiers: a Mega can be in a lower tier than its base)
+	const megas = {};
+	for (const id in tiers) {
+		const species = Dex.species.get(id);
+		if (!species.isMega || !species.changesFrom) continue;
+		const baseId = Dex.species.get(species.changesFrom).id;
+		if (!tiers[baseId]) continue;
+		add(megas, baseId, species.id);
+	}
+
 	// Serializes an object in the repository's code style (tabs, trailing commas)
 	const str = v => `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 	const sortObj = o => {
@@ -169,6 +179,9 @@ export const BannedMoves: { [speciesid: string]: string[] } = ${sortObj(bannedMo
 
 /** Abilities removed from a Pokémon (❌ entries) */
 export const BannedAbilities: { [speciesid: string]: string[] } = ${sortObj(bannedAbilities)};
+
+/** Mega Evolutions of each tiered Pokémon */
+export const Megas: { [speciesid: string]: string[] } = ${sortObj(megas)};
 
 /** B.O.U. tiers */
 export const Tiers: { [speciesid: string]: string } = ${sortObj(tiers)};
