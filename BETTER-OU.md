@@ -17,7 +17,23 @@ Ce fork ajoute le format **[Gen 9] Better OU** (et ses tiers inférieurs Better 
 | Better UU / RU / NU / PU / ZU : mêmes règles, avec les tiers B.O.U. supérieurs (et leurs BL) bannis | `config/formats.ts` |
 | Teambuilder qui affiche les changements | `client/` (patch de l'interface) |
 
-## Mettre à jour après un changement de la feuille
+## Mise à jour automatique depuis la feuille
+
+Le serveur vérifie la feuille toutes les 10 minutes. Si l'onglet *Tiering & Boosts* a changé, il régénère le mod, se recompile et recharge les formats **sans redémarrer** : les combats en cours continuent, les nouveaux utilisent les nouvelles données. Un admin peut forcer la vérification avec `/betterousync`.
+
+Réglages dans `config/config.js` (tous facultatifs) :
+
+```js
+exports.betterousync = {
+	sheet: 'https://docs.google.com/spreadsheets/d/.../edit', // une autre copie de la feuille (par défaut : celle du B.O.U.)
+	intervalMinutes: 10, // 0 pour désactiver
+	clientPath: '/home/ubuntu/pokemon-showdown-client', // pour mettre aussi à jour le Teambuilder
+};
+```
+
+La feuille doit être partagée en « Tous les utilisateurs disposant du lien : Lecteur ».
+
+## Mettre à jour à la main après un changement de la feuille
 
 ```
 node build
