@@ -19,6 +19,63 @@ The column value will be ignored for repeat sections.
 
 export const Formats: import('../sim/dex-formats').FormatList = [
 
+	// Better OU
+	///////////////////////////////////////////////////////////////////
+
+	{
+		section: "Better OU",
+	},
+	{
+		name: "[Gen 9] Better OU",
+		desc: `National Dex where every Pok&eacute;mon gets new abilities and moves related to its design, Pok&eacute;dex entries and lore.`,
+		threads: [
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit">B.O.U. File (changes, tiers, banlist)</a>`,
+			`&bullet; <a href="https://discord.gg/laclaque">B.O.U. Discord</a>`,
+		],
+		mod: 'betterou',
+		ruleset: [
+			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod',
+			'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
+		],
+		banlist: [
+			// Banned Pokémon
+			'Arceus', 'Blaziken-Mega', 'Calyrex-Ice', 'Calyrex-Shadow', 'Darmanitan-Galar', 'Deoxys', 'Deoxys-Attack',
+			'Dialga', 'Dracovish', 'Espathra', 'Eternatus', 'Eternatus-Eternamax', 'Flutter Mane', 'Gengar-Mega',
+			'Giratina', 'Giratina-Origin', 'Groudon', 'Groudon-Primal', 'Ho-Oh', 'Koraidon', 'Kyogre', 'Kyogre-Primal',
+			'Kyurem-White', 'Lucario-Mega', 'Lucario-Mega-Z', 'Lugia', 'Lunala', 'Magearna', 'Magearna-Mega', 'Marshadow',
+			'Metagross-Mega', 'Mewtwo', 'Mewtwo-Mega-X', 'Mewtwo-Mega-Y', 'Miraidon', 'Necrozma-Dawn-Wings',
+			'Necrozma-Dusk-Mane', 'Necrozma-Ultra', 'Palkia', 'Palkia-Origin', 'Rayquaza', 'Rayquaza-Mega', 'Reshiram',
+			'Salamence-Mega', 'Shaymin-Sky', 'Shedinja', 'Solgaleo', 'Spectrier', 'Terapagos-Stellar', 'Xerneas',
+			'Yveltal', 'Zacian', 'Zacian-Crowned', 'Zekrom', 'Zygarde-Complete', 'Zygarde-Complete-Mega',
+			// Banned items
+			'Berserk Gene', 'Damp Rock', 'King\'s Rock', 'Light Clay', 'Quick Claw',
+			'Razor Fang', 'Terrain Extender',
+			// Banned on every Pokémon (Bright Powder, Lax Incense, Sand Veil, Snow Cloak: Evasion Clause)
+			'Arena Trap', 'Assist', 'Dynamic Punch', 'Electrify', 'Last Respects', 'Moody', 'Power Construct',
+			'Shadow Tag', 'Shed Tail', 'Teraform Zero', 'Zippy Zap',
+		],
+		unbanlist: ['Eevium Z', 'Light of Ruin'],
+		onValidateSet(set) {
+			// Moves marked with a cross on the sheet: forbidden for that Pokémon (or its Mega)
+			const { BannedMoves } = require('../data/mods/betterou/boosts');
+			const species = this.dex.species.get(set.species);
+			const item = this.dex.items.get(set.item);
+			const ids = [species.id];
+			if (item.megaStone) {
+				for (const mega of Object.values(item.megaStone)) ids.push(this.dex.species.get(mega).id);
+			}
+			const problems: string[] = [];
+			for (const id of ids) {
+				for (const moveid of (BannedMoves[id] || []) as string[]) {
+					if (set.moves.some(m => this.toID(m) === moveid)) {
+						problems.push(`${this.dex.species.get(id).name} can't use ${this.dex.moves.get(moveid).name} in Better OU.`);
+					}
+				}
+			}
+			return problems;
+		},
+	},
+
 	// Featured Tiers
 	///////////////////////////////////////////////////////////////////
 

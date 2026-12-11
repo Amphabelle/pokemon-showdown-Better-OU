@@ -1,0 +1,188 @@
+#!/usr/bin/env node
+/**
+ * Better OU sheet sync
+ *
+ * Reads the "Tiering & Boosts" tab of the B.O.U. spreadsheet (CSV) and
+ * regenerates data/mods/betterou/boosts.ts.
+ *
+ * Usage (from the repository root, after `node build`):
+ *   node tools/better-ou/sync-sheet.js                 # downloads the sheet
+ *   node tools/better-ou/sync-sheet.js path/to/file.csv
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const SHEET_ID = '1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8';
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=` +
+	encodeURIComponent('Tiering & Boosts');
+const ROOT = path.resolve(__dirname, '../..');
+const OUT = path.join(ROOT, 'data/mods/betterou/boosts.ts');
+
+// Column layout of the "Tiering & Boosts" tab
+const COL_TIER = 0;
+const COL_NAME = [5, 6];
+const COL_ABILITIES = [9, 14];
+const COL_MOVES = [14, 22];
+const COL_LEGACY = [22, 38];
+
+function parseCSV(text) {
+	const rows = [];
+	let row = [], field = '', inQuotes = false;
+	for (let i = 0; i < text.length; i++) {
+		const c = text[i];
+		if (inQuotes) {
+			if (c === '"') {
+				if (text[i + 1] === '"') {
+					field += '"';
+					i++;
+				} else {
+					inQuotes = false;
+				}
+			} else {
+				field += c;
+			}
+		} else if (c === '"') {
+			inQuotes = true;
+		} else if (c === ',') {
+			row.push(field); field = '';
+		} else if (c === '\n') {
+			row.push(field);
+			rows.push(row);
+			row = [];
+			field = '';
+		} else if (c !== '\r') {
+			field += c;
+		}
+	}
+	if (field || row.length) { row.push(field); rows.push(row); }
+	return rows;
+}
+
+async function main() {
+	const { Dex } = require(path.join(ROOT, 'dist/sim'));
+	const arg = process.argv[2];
+	let csv;
+	if (arg) {
+		csv = fs.readFileSync(arg, 'utf8');
+	} else {
+		const res = await fetch(SHEET_URL);
+		if (!res.ok) throw new Error(`Download failed: HTTP ${res.status}`);
+		csv = await res.text();
+	}
+	const rows = parseCSV(csv).slice(1);
+
+	const learnsetOf = id => Dex.data.Learnsets[id]?.learnset;
+	/** Where moves given to `species` must be stored */
+	function moveTarget(species) {
+		let s = species;
+		if (s.battleOnly) s = Dex.species.get(Array.isArray(s.battleOnly) ? s.battleOnly[0] : s.battleOnly);
+		if (learnsetOf(s.id) || s.changesFrom || !s.forme) return s.id;
+		return Dex.species.get(s.baseSpecies).id;
+	}
+
+	const abilities = {}; // speciesid -> ability names
+	const moves = {}; // speciesid -> move ids
+	const bannedMoves = {}; // speciesid -> move ids (❌ entries)
+	const bannedAbilities = {}; // speciesid -> ability names (❌ entries)
+	const tiers = {}; // speciesid -> tier
+	const warnings = [];
+	const add = (obj, key, val) => {
+		if (!obj[key]) obj[key] = [];
+		if (!obj[key].includes(val)) obj[key].push(val);
+	};
+
+	for (const r of rows) {
+		const name = (r[COL_NAME[1]] || r[COL_NAME[0]] || '').trim();
+		if (!name) continue;
+		const species = Dex.species.get(name);
+		if (!species.exists) {
+			warnings.push(`Unknown Pokémon: ${name}`);
+			continue;
+		}
+		const tier = (r[COL_TIER] || '').trim();
+		if (tier) tiers[species.id] = tier;
+		const isMegaLike = species.isMega || species.isPrimal;
+		const abilityTarget = species.battleOnly ?
+			Dex.species.get(Array.isArray(species.battleOnly) ? species.battleOnly[0] : species.battleOnly).id :
+			species.id;
+
+		const cells = [
+			...r.slice(...COL_ABILITIES).map(v => ['ability', v]),
+			...r.slice(...COL_MOVES).map(v => ['move', v]),
+			...r.slice(...COL_LEGACY).map(v => ['legacy', v]),
+		];
+		for (let [kind, raw] of cells) {
+			raw = (raw || '').trim();
+			if (!raw) continue;
+			const banned = raw.startsWith('❌');
+			if (banned) raw = raw.replace(/^❌\s*/, '');
+			const ability = Dex.abilities.get(raw);
+			const move = Dex.moves.get(raw);
+			if (kind === 'legacy') kind = ability.exists ? 'ability' : 'move';
+			if (banned) {
+				if (ability.exists && !move.exists) {
+					add(bannedAbilities, species.id, ability.name);
+				} else if (move.exists) {
+					add(bannedMoves, species.id, move.id);
+				} else {
+					warnings.push(`${name}: unknown banned entry "${raw}"`);
+				}
+				continue;
+			}
+			if (kind === 'ability') {
+				if (!ability.exists) { warnings.push(`${name}: unknown ability "${raw}"`); continue; }
+				// Megas/Primals keep their own ability: their boosts belong to the base forme
+				if (isMegaLike) continue;
+				add(abilities, abilityTarget, ability.name);
+			} else {
+				if (!move.exists) { warnings.push(`${name}: unknown move "${raw}"`); continue; }
+				add(moves, moveTarget(species), move.id);
+			}
+		}
+	}
+
+	// Serializes an object in the repository's code style (tabs, trailing commas)
+	const str = v => `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+	const sortObj = o => {
+		const keys = Object.keys(o).sort();
+		if (!keys.length) return '{}';
+		return '{\n' + keys.map(k => {
+			const v = o[k];
+			const val = Array.isArray(v) ? `[${v.map(str).join(', ')}]` : str(v);
+			return `\t${/^[a-z0-9]+$/.test(k) ? k : str(k)}: ${val},\n`;
+		}).join('') + '}';
+	};
+	const out = `// AUTO-GENERATED by tools/better-ou/sync-sheet.js from the B.O.U. spreadsheet.
+// Do not edit by hand: edit the spreadsheet and re-run the script.
+// Generated: ${new Date().toISOString()}
+
+/** Abilities added to each Pokémon (by species id) */
+export const NewAbilities: { [speciesid: string]: string[] } = ${sortObj(abilities)};
+
+/** Moves added to each Pokémon's learnset (by learnset id) */
+export const NewMoves: { [speciesid: string]: string[] } = ${sortObj(moves)};
+
+/** Moves a Pokémon (or Mega) is not allowed to use (❌ entries) */
+export const BannedMoves: { [speciesid: string]: string[] } = ${sortObj(bannedMoves)};
+
+/** Abilities removed from a Pokémon (❌ entries) */
+export const BannedAbilities: { [speciesid: string]: string[] } = ${sortObj(bannedAbilities)};
+
+/** B.O.U. tiers */
+export const Tiers: { [speciesid: string]: string } = ${sortObj(tiers)};
+`;
+	fs.writeFileSync(OUT, out);
+	console.log(`Wrote ${path.relative(ROOT, OUT)}: ${Object.keys(abilities).length} Pokémon with new abilities, ` +
+		`${Object.keys(moves).length} learnsets changed, ${Object.keys(bannedMoves).length} with banned moves.`);
+	if (warnings.length) {
+		console.log(`\n${warnings.length} entries could not be matched and were skipped:`);
+		for (const w of warnings) console.log(`  - ${w}`);
+	}
+}
+
+main().catch(err => {
+	console.error(err);
+	process.exit(1);
+});
