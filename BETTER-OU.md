@@ -46,6 +46,21 @@ Si le téléchargement échoue, exporte l'onglet en CSV (Fichier > Télécharger
 
 La banlist n'est pas synchronisée automatiquement : modifie la liste dans `config/formats.ts` (format « [Gen 9] Better OU »).
 
+## Héberger le serveur gratuitement (Google Cloud, e2-micro)
+
+1. Sur https://console.cloud.google.com, crée une VM **e2-micro** dans **us-central1** (ou us-west1 / us-east1), image **Ubuntu 24.04 LTS x86/64** ou **Debian 12**, **disque persistant standard de 30 Go**, trafic HTTP autorisé. C'est le niveau gratuit permanent ; l'estimation de prix affichée n'inclut pas la remise gratuite.
+2. Dans *Réseau VPC > Pare-feu*, ajoute une règle d'entrée TCP **8000** (source `0.0.0.0/0`).
+3. Ouvre le terminal de la VM (bouton **SSH**) et lance :
+   ```
+   curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/install-server.sh | bash
+   ```
+   Le script ajoute 2 Go de swap, installe Node.js 22, le serveur (port 8000, synchronisé avec la feuille toutes les 10 minutes) et le Teambuilder Better OU (port 80), sous forme de services qui redémarrent tout seuls.
+4. Ouvre `http://IP_DE_LA_VM/` et choisis ton pseudo avec `/trn TonPseudo,0,`.
+
+Mettre à jour : relancer la même commande. Journaux : `journalctl -u better-ou -f`.
+
+Comme le serveur tourne sans la connexion officielle (`--no-security`), les pseudos ne sont pas protégés : ne donne pas de rang dans `config/usergroups.csv`.
+
 ## Héberger le serveur gratuitement (Oracle Cloud Always Free)
 
 1. Crée un compte sur https://www.oracle.com/cloud/free/ (une carte bancaire est demandée pour vérifier l'identité ; rien n'est débité tant qu'on reste sur les ressources « Always Free »).
