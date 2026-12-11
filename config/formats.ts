@@ -77,9 +77,9 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
 		],
 		banlist: [
-			// Banned Pokémon
-			'Arceus', 'Blaziken-Mega', 'Calyrex-Ice', 'Calyrex-Shadow', 'Darmanitan-Galar', 'Deoxys', 'Deoxys-Attack',
-			'Dialga', 'Dracovish', 'Espathra', 'Eternatus', 'Eternatus-Eternamax', 'Flutter Mane', 'Gengar-Mega',
+			// Banned Pokémon ("-Base": the other formes are not banned)
+			'Arceus', 'Blaziken-Mega', 'Calyrex-Ice', 'Calyrex-Shadow', 'Darmanitan-Galar', 'Deoxys-Base', 'Deoxys-Attack',
+			'Dialga-Base', 'Dracovish', 'Espathra', 'Eternatus', 'Eternatus-Eternamax', 'Flutter Mane', 'Gengar-Mega',
 			'Giratina', 'Giratina-Origin', 'Groudon', 'Groudon-Primal', 'Ho-Oh', 'Koraidon', 'Kyogre', 'Kyogre-Primal',
 			'Kyurem-White', 'Lucario-Mega', 'Lucario-Mega-Z', 'Lugia', 'Lunala', 'Magearna', 'Magearna-Mega', 'Marshadow',
 			'Metagross-Mega', 'Mewtwo', 'Mewtwo-Mega-X', 'Mewtwo-Mega-Y', 'Miraidon', 'Necrozma-Dawn-Wings',

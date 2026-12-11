@@ -1,4 +1,4 @@
-import { NewAbilities, NewMoves, BannedAbilities, Tiers } from './boosts';
+import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, Tiers } from './boosts';
 
 /** Moves every Pokémon can learn in Better OU */
 const UNIVERSAL_MOVES = [
@@ -90,6 +90,26 @@ export const Scripts: ModdedBattleScriptsData = {
 				const ls = this.modData('Learnsets', id).learnset!;
 				for (const move in union) if (!ls[move]) ls[move] = ['9M'];
 			}
+		}
+
+		// Moves with a cross on the sheet are removed from the Pokémon's movepool.
+		// (For Megas, whose movepool is their base forme's, the format's validator forbids them instead.)
+		for (const id in BannedMoves) {
+			const species = this.data.Pokedex[id];
+			if (!species || /^(Mega|Primal)/.test(species.forme || '')) continue;
+			// The forme gets its own complete movepool, so it no longer inherits the moves of its base forme
+			const ownLearnset: { [move: string]: any } = {};
+			for (let parentId: string | undefined = id; parentId;) {
+				const parent: any = this.data.Pokedex[parentId];
+				const parentLearnset: { [move: string]: any[] } = this.data.Learnsets[parentId]?.learnset || {};
+				for (const move in parentLearnset) {
+					if (!ownLearnset[move]) ownLearnset[move] = [...parentLearnset[move]];
+				}
+				parentId = parent?.changesFrom && parent.baseSpecies !== 'Kyurem' ? this.toID(parent.changesFrom) : undefined;
+			}
+			for (const move of BannedMoves[id]) delete ownLearnset[move];
+			this.data.Learnsets[id] = { ...this.data.Learnsets[id], learnset: ownLearnset };
+			if (species.changesFrom && species.baseSpecies !== 'Kyurem') this.modData('Pokedex', id).changesFrom = undefined;
 		}
 
 		// New abilities: extra slots are added after the official ones
