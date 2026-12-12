@@ -4,6 +4,8 @@ import { BattleActions } from '../../../sim/battle-actions';
 
 /** Restrictions that don't exist in Pokerogue: these "nonstandard" tags become legal */
 const LEGAL_TAGS = ['Past', 'Future', 'Unobtainable', 'LGPE', 'Legends', 'Gigantamax'];
+/** Ubers that aren't ND Uber in National Dex (not playable there) */
+const EXTRA_UBERS = ['eternatuseternamax'];
 
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
@@ -16,6 +18,9 @@ export const Scripts: ModdedBattleScriptsData = {
 	},
 	init() {
 		const gmaxFormes: { [species: string]: string } = {};
+		// Pokémon that are ND Uber / ND AG in National Dex keep that tier
+		const officialNDTier: { [id: string]: string | undefined } = {};
+		for (const id in this.data.FormatsData) officialNDTier[id] = this.data.FormatsData[id].natDexTier;
 		for (const table of ['Moves', 'Abilities', 'Items'] as const) {
 			for (const id in this.data[table]) {
 				const entry = this.data[table][id] as { isNonstandard?: Nonstandard | null, isMax?: unknown };
@@ -46,8 +51,11 @@ export const Scripts: ModdedBattleScriptsData = {
 				continue;
 			}
 			formatsData.isNonstandard = null;
-			formatsData.tier = pokerogue.tier;
-			formatsData.natDexTier = pokerogue.tier;
+			const ndTier = officialNDTier[pokerogue.gmax ? this.toID(dexData.changesFrom || dexData.baseSpecies) : id];
+			const tier = EXTRA_UBERS.includes(id) ? 'Uber' :
+				(ndTier === 'Uber' || ndTier === 'AG') ? ndTier : pokerogue.tier;
+			formatsData.tier = tier as TierTypes.Singles;
+			formatsData.natDexTier = tier as TierTypes.Singles;
 			const species = this.modData('Pokedex', id);
 			species.types = pokerogue.types;
 			species.baseStats = pokerogue.baseStats;

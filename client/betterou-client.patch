@@ -12,7 +12,7 @@ index 6fb680a..84c8046 100755
  case 'indexes':
 diff --git a/build-tools/build-betterou b/build-tools/build-betterou
 new file mode 100644
-index 0000000..00b721e
+index 0000000..25a68c2
 --- /dev/null
 +++ b/build-tools/build-betterou
 @@ -0,0 +1,222 @@
@@ -167,7 +167,7 @@ index 0000000..00b721e
 +		overrideAbilityData: {},
 +		overrideItemData: {},
 +	};
-+	const prTiers = { OU: [], NFE: [], LC: [] };
++	const prTiers = { AG: [], Uber: [], OU: [], NFE: [], LC: [] };
 +	for (const id of Object.keys(Dex.data.Pokedex).sort()) {
 +		const species = pokerogueDex.species.get(id);
 +		const baseSpecies = base.species.get(id);
@@ -185,7 +185,7 @@ index 0000000..00b721e
 +		if (species.isCosmeticForme) continue;
 +		prTiers[tier].push(id);
 +	}
-+	for (const tier of ['OU', 'NFE', 'LC']) {
++	for (const tier of ['AG', 'Uber', 'OU', 'NFE', 'LC']) {
 +		pr.formatSlices[tier] = pr.tiers.length;
 +		pr.tiers.push(['header', tier], ...prTiers[tier]);
 +	}
