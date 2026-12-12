@@ -48,7 +48,7 @@ La banlist (onglet Banlist : Pokémon, objets, « X on every Pokémon ») est sy
 
 ## Héberger le serveur gratuitement
 
-Tout est automatisé par `tools/better-ou/install-server.sh` : swap, Node.js 22, serveur (synchronisé avec la feuille toutes les 10 minutes), Teambuilder Better OU, HTTPS gratuit (Let's Encrypt via Caddy) sur `https://IP-AVEC-TIRETS.sslip.io/`, pare-feu du système, réglages mémoire pour les petites VM, et services qui redémarrent tout seuls. Le script marche sur Ubuntu/Debian, x86 ou ARM, lancé en SSH ou comme script de démarrage de la VM.
+Les versions sont compilées par GitHub (workflow « Better OU build ») et le serveur télécharge le résultat : les mises à jour prennent une à deux minutes même sur une petite VM. Tout est automatisé par `tools/better-ou/install-server.sh` : swap, Node.js 22, serveur (synchronisé avec la feuille toutes les 10 minutes), Teambuilder Better OU, HTTPS gratuit (Let's Encrypt via Caddy) sur `https://IP-AVEC-TIRETS.sslip.io/`, pare-feu du système, réglages mémoire pour les petites VM, et services qui redémarrent tout seuls. Le script marche sur Ubuntu/Debian, x86 ou ARM, lancé en SSH ou comme script de démarrage de la VM.
 
 Commande (dans le terminal SSH de la VM) :
 ```

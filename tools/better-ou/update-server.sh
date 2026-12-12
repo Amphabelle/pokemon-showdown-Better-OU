@@ -19,23 +19,60 @@ exports.subprocesses = {
 CONF
 fi
 npm install --no-audit --no-fund --silent
-# keep the latest data from the sheet (the reset above restored the repository's copy)
-if [ -d dist ]; then node tools/better-ou/sync-sheet.js >/dev/null 2>&1 || true; fi
-node build
-
 CLIENT_DIR=$HOME/pokemon-showdown-client
 patch_hash=$(sha256sum client/betterou-client.patch | cut -d' ' -f1)
-if [ -d "$CLIENT_DIR/.git" ] && { [ -n "${CLIENT:-}" ] || [ "$(cat "$CLIENT_DIR/.betterou-patch" 2>/dev/null)" != "$patch_hash" ]; }; then
-	echo "Mise à jour de l'interface (Teambuilder), ça peut prendre un moment..."
-	cd "$CLIENT_DIR"
-	git checkout -q -- . && git clean -qfd -e caches/ -e node_modules/ -e .betterou-patch
-	git apply "$SERVER_DIR/client/betterou-client.patch"
-	node build full --no-update
-	echo "$patch_hash" > .betterou-patch
-	cd "$SERVER_DIR"
-elif [ -d "$CLIENT_DIR/.git" ]; then
-	# same interface, but the Better OU data (abilities, moves, tiers) may have changed
-	(cd "$CLIENT_DIR" && node build-tools/build-betterou)
+sha=$(git rev-parse HEAD)
+RELEASE=https://github.com/Amphabelle/pokemon-showdown-Better-OU/releases/download/better-ou-build
+
+# GitHub builds every version (.github/workflows/better-ou-build.yml): download it
+# instead of building here, which takes ages on a small VM
+prebuilt=
+for _ in $(seq 1 ${PREBUILT_WAIT:-20}); do
+	if [ "$(curl -fsSL "$RELEASE/sha.txt" 2>/dev/null)" = "$sha" ]; then prebuilt=1; break; fi
+	echo "Attente de la version compilée par GitHub..."
+	sleep 30
+done
+if [ -n "$prebuilt" ] && curl -fsSL -o /tmp/better-ou-build.tar.gz "$RELEASE/better-ou-build.tar.gz" &&
+	[ "$(curl -fsSL "$RELEASE/sha.txt")" = "$sha" ]; then
+	echo "Installation de la version compilée par GitHub"
+	rm -rf dist && tar -xzf /tmp/better-ou-build.tar.gz dist
+	if [ -d "$CLIENT_DIR/.git" ]; then
+		cd "$CLIENT_DIR"
+		if [ "$(cat .betterou-patch 2>/dev/null)" != "$patch_hash" ]; then
+			git checkout -q -- . && git clean -qfd -e caches/ -e node_modules/ -e .betterou-patch
+			git apply "$SERVER_DIR/client/betterou-client.patch"
+		fi
+		tar -xzf /tmp/better-ou-build.tar.gz play.pokemonshowdown.com
+		echo "$patch_hash" > .betterou-patch
+		cd "$SERVER_DIR"
+	fi
+	rm -f /tmp/better-ou-build.tar.gz
+	# latest data from the sheet (only the sheet data is rebuilt: quick)
+	if node tools/better-ou/sync-sheet.js >/dev/null 2>&1; then
+		node tools/better-ou/compile-boosts.js
+		if [ -d "$CLIENT_DIR/.git" ]; then (cd "$CLIENT_DIR" && node build-tools/build-betterou); fi
+	fi
+elif [ -n "${BETTER_OU_AUTO:-}" ]; then
+	# automatic update: try again later rather than building on the server
+	echo "La version compilée par GitHub n'est pas encore prête, nouvel essai plus tard."
+	exit 1
+else
+	echo "Pas de version compilée par GitHub : compilation sur le serveur (ça peut être long)"
+	# keep the latest data from the sheet (the reset above restored the repository's copy)
+	if [ -d dist ]; then node tools/better-ou/sync-sheet.js >/dev/null 2>&1 || true; fi
+	node build
+	if [ -d "$CLIENT_DIR/.git" ] && { [ -n "${CLIENT:-}" ] || [ "$(cat "$CLIENT_DIR/.betterou-patch" 2>/dev/null)" != "$patch_hash" ]; }; then
+		echo "Mise à jour de l'interface (Teambuilder), ça peut prendre un moment..."
+		cd "$CLIENT_DIR"
+		git checkout -q -- . && git clean -qfd -e caches/ -e node_modules/ -e .betterou-patch
+		git apply "$SERVER_DIR/client/betterou-client.patch"
+		node build full --no-update
+		echo "$patch_hash" > .betterou-patch
+		cd "$SERVER_DIR"
+	elif [ -d "$CLIENT_DIR/.git" ]; then
+		# same interface, but the Better OU data (abilities, moves, tiers) may have changed
+		(cd "$CLIENT_DIR" && node build-tools/build-betterou)
+	fi
 fi
 # the build is done above: don't let the server rebuild itself at every start (very slow on small VMs)
 if ! grep -q -- '--skip-build' /etc/systemd/system/better-ou.service; then

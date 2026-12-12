@@ -11,5 +11,5 @@ git fetch -q origin better-ou
 latest=$(git rev-parse origin/better-ou)
 [ "$(cat "$STATE" 2>/dev/null)" = "$latest" ] && exit 0
 echo "Better OU: installing $latest"
-git show "origin/better-ou:tools/better-ou/update-server.sh" | bash
+git show "origin/better-ou:tools/better-ou/update-server.sh" | BETTER_OU_AUTO=1 PREBUILT_WAIT=1 bash
 echo "$latest" > "$STATE"

@@ -1,0 +1,61 @@
+# Better OU: builds the server and the teambuilder on GitHub, so that small servers
+# (1 GB VMs) only have to download the result (tools/better-ou/update-server.sh).
+name: Better OU build
+
+on:
+  push:
+    branches: [ better-ou ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: better-ou-build
+  cancel-in-progress: true
+
+env:
+  CLIENT_REPO: https://github.com/smogon/pokemon-showdown-client.git
+  CLIENT_COMMIT: e6e9bf817b532f75d8da5c3365b05c8102c854bb
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Build the server
+        run: |
+          npm ci --no-audit --no-fund
+          node build
+          node tools/better-ou/sync-sheet.js || echo "Sheet unavailable, using the repository's copy"
+          node tools/better-ou/compile-boosts.js
+      - name: Build the teambuilder
+        run: |
+          git init -q ../client
+          cd ../client
+          git remote add origin "$CLIENT_REPO"
+          git fetch -q --depth 1 origin "$CLIENT_COMMIT"
+          git checkout -q FETCH_HEAD
+          git apply "$GITHUB_WORKSPACE/client/betterou-client.patch"
+          mkdir -p caches
+          ln -sfn "$GITHUB_WORKSPACE" caches/pokemon-showdown
+          npm install --no-audit --no-fund
+          node build full --no-update
+      - name: Package
+        run: |
+          tar -czf better-ou-build.tar.gz dist -C ../client play.pokemonshowdown.com
+          echo "$GITHUB_SHA" > sha.txt
+          sha256sum client/betterou-client.patch | cut -d' ' -f1 > patch.txt
+          ls -lh better-ou-build.tar.gz
+      - name: Publish (release "better-ou-build")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view better-ou-build >/dev/null 2>&1 || gh release create better-ou-build --prerelease \
+            --target better-ou --title "Better OU build" --notes "Built automatically, used by tools/better-ou/update-server.sh"
+          gh release upload better-ou-build better-ou-build.tar.gz patch.txt --clobber
+          # sha.txt last: servers only download the archive once it matches the commit they want
+          gh release upload better-ou-build sha.txt --clobber

@@ -103,7 +103,7 @@ async function doSync() {
 	if (before === after) return "Better OU: the spreadsheet has not changed.";
 
 	Monitor.notice(`Better OU: the spreadsheet changed, rebuilding...`);
-	await run(['build']);
+	await run(['tools/better-ou/compile-boosts.js']);
 	hotpatchFormats();
 	if (config.clientPath) {
 		await run(['build-tools/build-betterou'], config.clientPath);
