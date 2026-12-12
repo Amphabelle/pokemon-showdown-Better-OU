@@ -889,7 +889,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		mod: 'pokerogue',
 		// rules of [Gen 9 Champions] National Dex, but Terastallization is allowed
 		ruleset: [
-			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause',
+			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Pokerogue Passives',
 		],
 		banlist: [
 			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',

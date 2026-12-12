@@ -11,7 +11,8 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 			const gmax = this.dex.species.get(pokemon.getItem().megaStone?.[pokemon.baseSpecies.name]);
 			if (!gmax.exists) return;
 			this.add('-activate', pokemon, 'item: Dynamax Band');
-			pokemon.formeChange(gmax, null, true);
+			// a Condition source: no Mega Evolution message
+			pokemon.formeChange(gmax, this.dex.conditions.get('dynamax'), true);
 			pokemon.canTerastallize = null;
 			this.add('-message', `${pokemon.name} Gigantamaxed!`);
 		},

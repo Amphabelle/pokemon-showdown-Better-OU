@@ -7,6 +7,8 @@ export interface PokerogueSpecies {
 	types: string[];
 	baseStats: { hp: number, atk: number, def: number, spa: number, spd: number, spe: number };
 	abilities: { 0: string, 1?: string, H?: string };
+	/** Pokerogue passive ability: always active, in addition to the ability */
+	passive?: string;
 	tier: 'OU' | 'NFE' | 'LC';
 	/** G-Max forme: gained by holding the Dynamax Band */
 	gmax?: boolean;
@@ -19,6 +21,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ice"],
 		baseStats: { hp: 90, atk: 92, def: 75, spa: 92, spd: 85, spe: 60 },
 		abilities: { 0: "Snow Warning", H: "Soundproof" },
+		passive: "Snow Cloak",
 		tier: "OU",
 		learnset: {
 			auroraveil: "9L1",
@@ -69,12 +72,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ice"],
 		baseStats: { hp: 90, atk: 132, def: 105, spa: 132, spd: 105, spe: 30 },
 		abilities: { 0: "Snow Warning" },
+		passive: "Grassy Surge",
 		tier: "OU",
 	},
 	abra: {
 		types: ["Psychic"],
 		baseStats: { hp: 25, atk: 20, def: 15, spa: 105, spd: 55, spe: 90 },
 		abilities: { 0: "Synchronize", 1: "Inner Focus", H: "Magic Guard" },
+		passive: "Comatose",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -163,6 +168,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 65, atk: 130, def: 60, spa: 75, spd: 60, spe: 75 },
 		abilities: { 0: "Pressure", 1: "Super Luck", H: "Justified" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -278,18 +284,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 65, atk: 150, def: 60, spa: 115, spd: 60, spe: 115 },
 		abilities: { 0: "Magic Bounce" },
+		passive: "Shadow Shield",
 		tier: "OU",
 	},
 	absolmegaz: {
 		types: ["Dark", "Ghost"],
 		baseStats: { hp: 65, atk: 154, def: 60, spa: 75, spd: 60, spe: 151 },
 		abilities: { 0: "Sharpness" },
+		passive: "Super Luck",
 		tier: "OU",
 	},
 	accelgor: {
 		types: ["Bug"],
 		baseStats: { hp: 80, atk: 70, def: 40, spa: 100, spd: 60, spe: 145 },
 		abilities: { 0: "Hydration", 1: "Sticky Hold", H: "Unburden" },
+		passive: "Tinted Lens",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -329,6 +338,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ghost"],
 		baseStats: { hp: 60, atk: 50, def: 140, spa: 50, spd: 140, spe: 60 },
 		abilities: { 0: "Stance Change" },
+		passive: "Battle Armor",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L12",
@@ -365,12 +375,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ghost"],
 		baseStats: { hp: 60, atk: 140, def: 50, spa: 140, spd: 50, spe: 60 },
 		abilities: { 0: "Stance Change" },
+		passive: "Sharpness",
 		tier: "OU",
 	},
 	aerodactyl: {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 80, atk: 105, def: 65, spa: 60, spd: 75, spe: 130 },
 		abilities: { 0: "Rock Head", 1: "Pressure", H: "Unnerve" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -464,12 +476,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 80, atk: 135, def: 85, spa: 70, spd: 95, spe: 150 },
 		abilities: { 0: "Tough Claws" },
+		passive: "Rocky Payload",
 		tier: "OU",
 	},
 	aggron: {
 		types: ["Steel", "Rock"],
 		baseStats: { hp: 70, atk: 110, def: 180, spa: 60, spd: 60, spe: 50 },
 		abilities: { 0: "Sturdy", 1: "Rock Head", H: "Heavy Metal" },
+		passive: "Earth Eater",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -545,12 +559,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 70, atk: 140, def: 230, spa: 60, spd: 80, spe: 50 },
 		abilities: { 0: "Filter" },
+		passive: "Rocky Payload",
 		tier: "OU",
 	},
 	aipom: {
 		types: ["Normal"],
 		baseStats: { hp: 55, atk: 70, def: 55, spa: 40, spd: 55, spe: 85 },
 		abilities: { 0: "Run Away", 1: "Pickup", H: "Skill Link" },
+		passive: "Scrappy",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -656,6 +672,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 55, atk: 50, def: 45, spa: 135, spd: 95, spe: 120 },
 		abilities: { 0: "Synchronize", 1: "Inner Focus", H: "Magic Guard" },
+		passive: "Magician",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9L1",
@@ -695,12 +712,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 55, atk: 50, def: 65, spa: 175, spd: 105, spe: 150 },
 		abilities: { 0: "Trace" },
+		passive: "Magician",
 		tier: "OU",
 	},
 	alcremie: {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L30",
@@ -754,12 +773,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alcremiegmax: {
 		types: ["Fairy"],
 		baseStats: { hp: 110, atk: 60, def: 85, spa: 135, spd: 141, spe: 64 },
 		abilities: { 0: "Misty Surge" },
+		passive: "Regenerator",
 		tier: "OU",
 		gmax: true,
 	},
@@ -767,48 +788,56 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alcremiematchacream: {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alcremiemintcream: {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alcremierainbowswirl: {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alcremierubycream: {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alcremierubyswirl: {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alcremiesaltedcream: {
 		types: ["Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 75, spa: 110, spd: 121, spe: 64 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	alomomola: {
 		types: ["Water"],
 		baseStats: { hp: 165, atk: 75, def: 80, spa: 40, spd: 45, spe: 65 },
 		abilities: { 0: "Healer", 1: "Hydration", H: "Regenerator" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -888,6 +917,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Flying"],
 		baseStats: { hp: 75, atk: 70, def: 90, spa: 70, spd: 105, spe: 80 },
 		abilities: { 0: "Natural Cure", H: "Cloud Nine" },
+		passive: "Fluffy",
 		tier: "OU",
 		learnset: {
 			aeroblast: "9M",
@@ -944,12 +974,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Fairy"],
 		baseStats: { hp: 75, atk: 110, def: 110, spa: 110, spd: 105, spe: 80 },
 		abilities: { 0: "Pixilate" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	amaura: {
 		types: ["Rock", "Ice"],
 		baseStats: { hp: 77, atk: 59, def: 50, spa: 67, spd: 63, spe: 46 },
 		abilities: { 0: "Refrigerate", H: "Snow Warning" },
+		passive: "Ice Scales",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9L8",
@@ -1036,6 +1068,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 100, def: 66, spa: 60, spd: 66, spe: 115 },
 		abilities: { 0: "Technician", 1: "Pickup", H: "Skill Link" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			agility: "9L29",
@@ -1066,6 +1099,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 114, atk: 85, def: 70, spa: 85, spd: 80, spe: 30 },
 		abilities: { 0: "Effect Spore", H: "Regenerator" },
+		passive: "Thick Fat",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -1099,6 +1133,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 90, atk: 75, def: 85, spa: 115, spd: 90, spe: 55 },
 		abilities: { 0: "Static", H: "Plus" },
+		passive: "Electromorphosis",
 		tier: "OU",
 		learnset: {
 			breakingswipe: "9L59",
@@ -1149,12 +1184,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Dragon"],
 		baseStats: { hp: 90, atk: 95, def: 105, spa: 165, spd: 110, spe: 45 },
 		abilities: { 0: "Mold Breaker" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	annihilape: {
 		types: ["Fighting", "Ghost"],
 		baseStats: { hp: 110, atk: 115, def: 80, spa: 50, spd: 90, spe: 90 },
 		abilities: { 0: "Vital Spirit", 1: "Inner Focus", H: "Defiant" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			assurance: "9L26",
@@ -1199,6 +1236,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Bug"],
 		baseStats: { hp: 45, atk: 95, def: 50, spa: 40, spd: 50, spe: 75 },
 		abilities: { 0: "Battle Armor", H: "Swift Swim" },
+		passive: "Water Absorb",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -1268,6 +1306,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 110, atk: 85, def: 80, spa: 100, spd: 80, spe: 30 },
 		abilities: { 0: "Ripen", 1: "Gluttony", H: "Thick Fat" },
+		passive: "Harvest",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -1340,6 +1379,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 150, atk: 100, def: 95, spa: 115, spd: 95, spe: 30 },
 		abilities: { 0: "Thick Fat" },
+		passive: "Harvest",
 		tier: "OU",
 		gmax: true,
 	},
@@ -1347,6 +1387,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 40, atk: 40, def: 80, spa: 40, spd: 40, spe: 20 },
 		abilities: { 0: "Ripen", 1: "Gluttony", H: "Bulletproof" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			astonish: "9L1",
@@ -1368,6 +1409,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Bug"],
 		baseStats: { hp: 68, atk: 70, def: 92, spa: 50, spd: 132, spe: 42 },
 		abilities: { 0: "Water Bubble", H: "Water Absorb" },
+		passive: "Tinted Lens",
 		tier: "OU",
 		learnset: {
 			aquajet: "9M",
@@ -1404,6 +1446,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 60, atk: 95, def: 69, spa: 65, spd: 79, spe: 80 },
 		abilities: { 0: "Intimidate", 1: "Shed Skin", H: "Unnerve" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			acid: "9L20",
@@ -1448,6 +1491,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Normal"],
 		baseStats: { hp: 78, atk: 69, def: 90, spa: 125, spd: 109, spe: 39 },
 		abilities: { 0: "Seed Sower", H: "Harvest" },
+		passive: "Ripen",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -1489,6 +1533,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 90, atk: 110, def: 80, spa: 100, spd: 80, spe: 95 },
 		abilities: { 0: "Intimidate", 1: "Flash Fire", H: "Justified" },
+		passive: "Fluffy",
 		tier: "OU",
 		learnset: {
 			agility: "9L19",
@@ -1535,6 +1580,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Rock"],
 		baseStats: { hp: 95, atk: 115, def: 80, spa: 95, spd: 80, spe: 90 },
 		abilities: { 0: "Intimidate", 1: "Flash Fire", H: "Rock Head" },
+		passive: "Reckless",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -1582,6 +1628,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -1758,108 +1805,126 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusdark: {
 		types: ["Dark"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusdragon: {
 		types: ["Dragon"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceuselectric: {
 		types: ["Electric"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusfairy: {
 		types: ["Fairy"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusfighting: {
 		types: ["Fighting"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusfire: {
 		types: ["Fire"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusflying: {
 		types: ["Flying"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusghost: {
 		types: ["Ghost"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusgrass: {
 		types: ["Grass"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusground: {
 		types: ["Ground"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusice: {
 		types: ["Ice"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceuspoison: {
 		types: ["Poison"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceuspsychic: {
 		types: ["Psychic"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceusrock: {
 		types: ["Rock"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceussteel: {
 		types: ["Steel"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	arceuswater: {
 		types: ["Water"],
 		baseStats: { hp: 120, atk: 120, def: 120, spa: 120, spd: 120, spe: 120 },
 		abilities: { 0: "Multitype" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	archaludon: {
 		types: ["Steel", "Dragon"],
 		baseStats: { hp: 90, atk: 105, def: 130, spa: 125, spd: 65, spe: 85 },
 		abilities: { 0: "Stamina", 1: "Sturdy", H: "Stalwart" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -1893,6 +1958,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 55, atk: 112, def: 45, spa: 74, spd: 45, spe: 70 },
 		abilities: { 0: "Defeatist", H: "Wimp Out" },
+		passive: "Multiscale",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L27",
@@ -1976,6 +2042,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 75, atk: 140, def: 65, spa: 112, spd: 65, spe: 110 },
 		abilities: { 0: "Defeatist", H: "Emergency Exit" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L27",
@@ -2014,6 +2081,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ice"],
 		baseStats: { hp: 90, atk: 95, def: 66, spa: 45, spd: 65, spe: 62 },
 		abilities: { 0: "Thermal Exchange", H: "Ice Body" },
+		passive: "Heatproof",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9M",
@@ -2043,6 +2111,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ice"],
 		baseStats: { hp: 90, atk: 90, def: 100, spa: 80, spd: 90, spe: 55 },
 		abilities: { 0: "Water Absorb", 1: "Ice Body", H: "Slush Rush" },
+		passive: "Strong Jaw",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L21",
@@ -2105,6 +2174,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Ice"],
 		baseStats: { hp: 90, atk: 100, def: 90, spa: 90, spd: 80, spe: 55 },
 		abilities: { 0: "Volt Absorb", 1: "Static", H: "Slush Rush" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L21",
@@ -2177,6 +2247,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 70, atk: 90, def: 70, spa: 60, spd: 70, spe: 40 },
 		abilities: { 0: "Swarm", 1: "Insomnia", H: "Sniper" },
+		passive: "Prankster",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -2222,6 +2293,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Bug"],
 		baseStats: { hp: 75, atk: 125, def: 100, spa: 70, spd: 80, spe: 45 },
 		abilities: { 0: "Battle Armor", H: "Swift Swim" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L16",
@@ -2264,6 +2336,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Psychic"],
 		baseStats: { hp: 85, atk: 60, def: 100, spa: 125, spd: 80, spe: 75 },
 		abilities: { 0: "Flash Fire", H: "Weak Armor" },
+		passive: "Prism Armor",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -2321,6 +2394,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 101, atk: 72, def: 72, spa: 99, spd: 89, spe: 29 },
 		abilities: { 0: "Healer", H: "Aroma Veil" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -2366,6 +2440,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Rock"],
 		baseStats: { hp: 50, atk: 70, def: 100, spa: 40, spd: 40, spe: 30 },
 		abilities: { 0: "Sturdy", 1: "Rock Head", H: "Heavy Metal" },
+		passive: "Earth Eater",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -2439,6 +2514,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 41, atk: 63, def: 40, spa: 40, spd: 30, spe: 66 },
 		abilities: { 0: "Swift Swim", H: "Propeller Tail" },
+		passive: "Speed Boost",
 		tier: "LC",
 		learnset: {
 			agility: "9L18",
@@ -2498,6 +2574,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Flying"],
 		baseStats: { hp: 90, atk: 85, def: 100, spa: 95, spd: 125, spe: 85 },
 		abilities: { 0: "Pressure", H: "Snow Cloak" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -2582,6 +2659,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 90, atk: 85, def: 85, spa: 125, spd: 100, spe: 95 },
 		abilities: { 0: "Competitive" },
+		passive: "Serene Grace",
 		tier: "OU",
 		learnset: {
 			agility: "9L19",
@@ -2655,6 +2733,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 103, atk: 60, def: 86, spa: 60, spd: 86, spe: 50 },
 		abilities: { 0: "Healer", 1: "Regenerator", H: "Klutz" },
+		passive: "Friend Guard",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L42",
@@ -2764,12 +2843,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fairy"],
 		baseStats: { hp: 103, atk: 60, def: 126, spa: 80, spd: 126, spe: 50 },
 		abilities: { 0: "Regenerator" },
+		passive: "Fairy Aura",
 		tier: "OU",
 	},
 	aurorus: {
 		types: ["Rock", "Ice"],
 		baseStats: { hp: 123, atk: 77, def: 72, spa: 99, spd: 92, spe: 58 },
 		abilities: { 0: "Refrigerate", H: "Snow Warning" },
+		passive: "Ice Scales",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L8",
@@ -2807,6 +2888,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 95, atk: 117, def: 184, spa: 44, spd: 46, spe: 28 },
 		abilities: { 0: "Own Tempo", 1: "Ice Body", H: "Sturdy" },
+		passive: "Ice Scales",
 		tier: "OU",
 		learnset: {
 			avalanche: "9L18",
@@ -2852,6 +2934,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Rock"],
 		baseStats: { hp: 95, atk: 127, def: 184, spa: 34, spd: 36, spe: 38 },
 		abilities: { 0: "Strong Jaw", 1: "Ice Body", H: "Sturdy" },
+		passive: "Ice Scales",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9M",
@@ -2901,6 +2984,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 46, atk: 87, def: 60, spa: 30, spd: 40, spe: 57 },
 		abilities: { 0: "Rivalry", 1: "Mold Breaker", H: "Unnerve" },
+		passive: "Sharpness",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -2988,6 +3072,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 75, atk: 125, def: 70, spa: 125, spd: 70, spe: 115 },
 		abilities: { 0: "Levitate" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -3094,6 +3179,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fairy"],
 		baseStats: { hp: 100, atk: 50, def: 80, spa: 60, spd: 80, spe: 50 },
 		abilities: { 0: "Thick Fat", 1: "Huge Power", H: "Sap Sipper" },
+		passive: "Misty Surge",
 		tier: "OU",
 		learnset: {
 			aquaring: "9L31",
@@ -3128,6 +3214,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fairy"],
 		baseStats: { hp: 50, atk: 20, def: 40, spa: 20, spd: 40, spe: 20 },
 		abilities: { 0: "Thick Fat", 1: "Huge Power", H: "Sap Sipper" },
+		passive: "Misty Surge",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -3196,6 +3283,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 45, atk: 75, def: 60, spa: 40, spd: 30, spe: 50 },
 		abilities: { 0: "Rock Head", H: "Sheer Force" },
+		passive: "Intimidate",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -3267,6 +3355,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Psychic"],
 		baseStats: { hp: 40, atk: 40, def: 55, spa: 40, spd: 70, spe: 55 },
 		abilities: { 0: "Levitate" },
+		passive: "Well-Baked Body",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -3357,6 +3446,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 64, atk: 115, def: 65, spa: 83, spd: 63, spe: 65 },
 		abilities: { 0: "Insomnia", 1: "Frisk", H: "Cursed Body" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -3399,12 +3489,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 64, atk: 165, def: 75, spa: 93, spd: 83, spe: 75 },
 		abilities: { 0: "Prankster" },
+		passive: "Shadow Shield",
 		tier: "OU",
 	},
 	barbaracle: {
 		types: ["Rock", "Water"],
 		baseStats: { hp: 72, atk: 105, def: 115, spa: 54, spd: 86, spe: 68 },
 		abilities: { 0: "Tough Claws", 1: "Sniper", H: "Pickpocket" },
+		passive: "Compound Eyes",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L20",
@@ -3451,12 +3543,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Fighting"],
 		baseStats: { hp: 72, atk: 140, def: 130, spa: 64, spd: 106, spe: 88 },
 		abilities: { 0: "Tough Claws" },
+		passive: "Compound Eyes",
 		tier: "OU",
 	},
 	barboach: {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 50, atk: 48, def: 43, spa: 46, spd: 41, spe: 60 },
 		abilities: { 0: "Oblivious", 1: "Anticipation", H: "Hydration" },
+		passive: "Simple",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L15",
@@ -3531,6 +3625,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 61, atk: 123, def: 60, spa: 60, spd: 50, spe: 136 },
 		abilities: { 0: "Swift Swim", H: "Propeller Tail" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			agility: "9L18",
@@ -3560,6 +3655,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ghost"],
 		baseStats: { hp: 120, atk: 112, def: 65, spa: 80, spd: 75, spe: 78 },
 		abilities: { 0: "Swift Swim", 1: "Adaptability", H: "Mold Breaker" },
+		passive: "Supreme Overlord",
 		tier: "OU",
 		learnset: {
 			aquajet: "9L12",
@@ -3600,6 +3696,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ghost"],
 		baseStats: { hp: 120, atk: 92, def: 65, spa: 100, spd: 75, spe: 78 },
 		abilities: { 0: "Swift Swim", 1: "Adaptability", H: "Mold Breaker" },
+		passive: "Supreme Overlord",
 		tier: "OU",
 		learnset: {
 			aquajet: "9L12",
@@ -3640,6 +3737,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 70, atk: 92, def: 65, spa: 80, spd: 55, spe: 98 },
 		abilities: { 0: "Reckless", 1: "Adaptability", H: "Mold Breaker" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -3722,12 +3820,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 70, atk: 92, def: 65, spa: 80, spd: 55, spe: 98 },
 		abilities: { 0: "Rock Head", 1: "Adaptability", H: "Mold Breaker" },
+		passive: "Moxie",
 		tier: "OU",
 	},
 	basculinwhitestriped: {
 		types: ["Water"],
 		baseStats: { hp: 70, atk: 92, def: 65, spa: 80, spd: 55, spe: 98 },
 		abilities: { 0: "Rattled", 1: "Adaptability", H: "Mold Breaker" },
+		passive: "Reckless",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -3806,6 +3906,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Steel"],
 		baseStats: { hp: 60, atk: 52, def: 168, spa: 47, spd: 138, spe: 30 },
 		abilities: { 0: "Sturdy", H: "Soundproof" },
+		passive: "Earth Eater",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L8",
@@ -3843,6 +3944,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ice"],
 		baseStats: { hp: 115, atk: 145, def: 92, spa: 75, spd: 86, spe: 87 },
 		abilities: { 0: "Thermal Exchange", H: "Ice Body" },
+		passive: "Heatproof",
 		tier: "OU",
 		learnset: {
 			behemothblade: "9M",
@@ -3886,12 +3988,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ice"],
 		baseStats: { hp: 115, atk: 175, def: 117, spa: 105, spd: 101, spe: 87 },
 		abilities: { 0: "Thermal Exchange" },
+		passive: "Heatproof",
 		tier: "OU",
 	},
 	bayleef: {
 		types: ["Grass"],
 		baseStats: { hp: 60, atk: 62, def: 80, spa: 63, spd: 80, spe: 60 },
 		abilities: { 0: "Overgrow", H: "Leaf Guard" },
+		passive: "Thick Fat",
 		tier: "NFE",
 		learnset: {
 			aromatherapy: "9L50",
@@ -3926,6 +4030,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 95, atk: 130, def: 80, spa: 70, spd: 80, spe: 50 },
 		abilities: { 0: "Snow Cloak", 1: "Slush Rush", H: "Swift Swim" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			aquajet: "9L1",
@@ -3975,6 +4080,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 60, atk: 70, def: 50, spa: 100, spd: 50, spe: 65 },
 		abilities: { 0: "Swarm", H: "Rivalry" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			absorb: "9L12",
@@ -4038,6 +4144,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 65, atk: 90, def: 40, spa: 45, spd: 80, spe: 75 },
 		abilities: { 0: "Swarm", H: "Sniper" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -4128,12 +4235,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 65, atk: 150, def: 40, spa: 15, spd: 80, spe: 145 },
 		abilities: { 0: "Adaptability" },
+		passive: "Tinted Lens",
 		tier: "OU",
 	},
 	beheeyem: {
 		types: ["Psychic"],
 		baseStats: { hp: 75, atk: 75, def: 75, spa: 125, spd: 95, spe: 40 },
 		abilities: { 0: "Telepathy", 1: "Synchronize", H: "Analytic" },
+		passive: "Beads of Ruin",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -4171,6 +4280,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 40, atk: 55, def: 80, spa: 35, spd: 60, spe: 30 },
 		abilities: { 0: "Clear Body", H: "Light Metal" },
+		passive: "Rock Head",
 		tier: "LC",
 		learnset: {
 			drainpunch: "9M",
@@ -4190,6 +4300,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 109, atk: 64, def: 91, spa: 103, spd: 83, spe: 45 },
 		abilities: { 0: "Electromorphosis", 1: "Static", H: "Damp" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			charge: "9L17",
@@ -4220,6 +4331,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 75, atk: 80, def: 95, spa: 90, spd: 100, spe: 50 },
 		abilities: { 0: "Chlorophyll", H: "Healer" },
+		passive: "Triage",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -4264,6 +4376,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 50, atk: 75, def: 35, spa: 70, spd: 30, spe: 40 },
 		abilities: { 0: "Chlorophyll", H: "Gluttony" },
+		passive: "Flower Gift",
 		tier: "LC",
 		learnset: {
 			acid: "9L23",
@@ -4340,6 +4453,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 55, atk: 69, def: 85, spa: 32, spd: 35, spe: 28 },
 		abilities: { 0: "Own Tempo", 1: "Ice Body", H: "Sturdy" },
+		passive: "Ice Scales",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -4409,6 +4523,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fighting"],
 		baseStats: { hp: 120, atk: 125, def: 80, spa: 55, spd: 60, spe: 60 },
 		abilities: { 0: "Fluffy", 1: "Klutz", H: "Unnerve" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L8",
@@ -4449,6 +4564,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Water"],
 		baseStats: { hp: 79, atk: 85, def: 60, spa: 55, spd: 60, spe: 71 },
 		abilities: { 0: "Simple", 1: "Unaware", H: "Moody" },
+		passive: "Sap Sipper",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L48",
@@ -4494,6 +4610,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 59, atk: 45, def: 40, spa: 35, spd: 40, spe: 31 },
 		abilities: { 0: "Simple", 1: "Unaware", H: "Moody" },
+		passive: "Sap Sipper",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L41",
@@ -4565,6 +4682,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Water"],
 		baseStats: { hp: 42, atk: 52, def: 67, spa: 39, spd: 56, spe: 50 },
 		abilities: { 0: "Tough Claws", 1: "Sniper", H: "Pickpocket" },
+		passive: "Compound Eyes",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -4661,6 +4779,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Steel"],
 		baseStats: { hp: 65, atk: 125, def: 100, spa: 60, spd: 70, spe: 70 },
 		abilities: { 0: "Defiant", 1: "Inner Focus", H: "Pressure" },
+		passive: "Sword of Ruin",
 		tier: "NFE",
 		learnset: {
 			assurance: "9L25",
@@ -4697,6 +4816,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Ghost"],
 		baseStats: { hp: 53, atk: 127, def: 53, spa: 151, spd: 79, spe: 107 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Magic Guard",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -4774,6 +4894,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 79, atk: 83, def: 100, spa: 85, spd: 105, spe: 78 },
 		abilities: { 0: "Torrent", H: "Rain Dish" },
+		passive: "Bulletproof",
 		tier: "OU",
 		learnset: {
 			aquatail: "9L31",
@@ -4822,6 +4943,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Steel"],
 		baseStats: { hp: 119, atk: 105, def: 125, spa: 108, spd: 110, spe: 63 },
 		abilities: { 0: "Shell Armor" },
+		passive: "Bulletproof",
 		tier: "OU",
 		gmax: true,
 	},
@@ -4829,12 +4951,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 79, atk: 103, def: 120, spa: 135, spd: 115, spe: 78 },
 		abilities: { 0: "Mega Launcher" },
+		passive: "Bulletproof",
 		tier: "OU",
 	},
 	blaziken: {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 80, atk: 120, def: 70, spa: 110, spd: 70, spe: 80 },
 		abilities: { 0: "Blaze", H: "Speed Boost" },
+		passive: "Defiant",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -4891,12 +5015,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 80, atk: 160, def: 80, spa: 130, spd: 80, spe: 100 },
 		abilities: { 0: "Speed Boost" },
+		passive: "Defiant",
 		tier: "OU",
 	},
 	blipbug: {
 		types: ["Bug"],
 		baseStats: { hp: 25, atk: 20, def: 20, spa: 25, spd: 45, spe: 45 },
 		abilities: { 0: "Swarm", 1: "Compound Eyes", H: "Telepathy" },
+		passive: "Run Away",
 		tier: "LC",
 		learnset: {
 			cosmicpower: "9M",
@@ -4912,6 +5038,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 255, atk: 10, def: 10, spa: 75, spd: 135, spe: 55 },
 		abilities: { 0: "Natural Cure", 1: "Serene Grace", H: "Healer" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -4948,6 +5075,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 45, atk: 60, def: 32, spa: 50, spd: 32, spe: 76 },
 		abilities: { 0: "Lightning Rod", 1: "Motor Drive", H: "Sap Sipper" },
+		passive: "Electric Surge",
 		tier: "LC",
 		learnset: {
 			agility: "9L35",
@@ -5017,6 +5145,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 70, atk: 105, def: 105, spa: 50, spd: 40, spe: 20 },
 		abilities: { 0: "Sturdy", 1: "Weak Armor", H: "Sand Force" },
+		passive: "Solid Rock",
 		tier: "NFE",
 		learnset: {
 			bodypress: "9M",
@@ -5044,6 +5173,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 69, atk: 90, def: 60, spa: 90, spd: 60, spe: 121 },
 		abilities: { 0: "Strong Jaw", H: "Competitive" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -5077,6 +5207,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying", "Dark"],
 		baseStats: { hp: 70, atk: 103, def: 85, spa: 60, spd: 85, spe: 82 },
 		abilities: { 0: "Big Pecks", 1: "Keen Eye", H: "Rocky Payload" },
+		passive: "Unburden",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -5151,6 +5282,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 50, atk: 80, def: 95, spa: 10, spd: 45, spe: 10 },
 		abilities: { 0: "Sturdy", 1: "Rock Head", H: "Rattled" },
+		passive: "Sap Sipper",
 		tier: "LC",
 		learnset: {
 			accelerock: "9M",
@@ -5228,6 +5360,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 95, atk: 110, def: 95, spa: 40, spd: 95, spe: 55 },
 		abilities: { 0: "Reckless", 1: "Sap Sipper", H: "Soundproof" },
+		passive: "Rock Head",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -5307,6 +5440,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 42, atk: 30, def: 38, spa: 30, spd: 38, spe: 32 },
 		abilities: { 0: "Leaf Guard", 1: "Oblivious", H: "Sweet Veil" },
+		passive: "Simple",
 		tier: "LC",
 		learnset: {
 			aquastep: "9M",
@@ -5374,6 +5508,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 59, atk: 59, def: 58, spa: 90, spd: 70, spe: 73 },
 		abilities: { 0: "Blaze", H: "Magician" },
+		passive: "Neuroforce",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9M",
@@ -5411,6 +5546,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ghost"],
 		baseStats: { hp: 55, atk: 115, def: 70, spa: 80, spd: 70, spe: 90 },
 		abilities: { 0: "Wind Rider", H: "Infiltrator" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -5441,6 +5577,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ghost"],
 		baseStats: { hp: 40, atk: 65, def: 30, spa: 45, spd: 35, spe: 60 },
 		abilities: { 0: "Wind Rider", H: "Infiltrator" },
+		passive: "Wandering Spirit",
 		tier: "LC",
 		learnset: {
 			absorb: "9L5",
@@ -5498,6 +5635,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 100, atk: 123, def: 75, spa: 57, spd: 75, spe: 80 },
 		abilities: { 0: "Keen Eye", 1: "Sheer Force", H: "Defiant" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L23",
@@ -5533,6 +5671,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 110, atk: 83, def: 70, spa: 112, spd: 70, spe: 65 },
 		abilities: { 0: "Keen Eye", 1: "Sheer Force", H: "Tinted Lens" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L23",
@@ -5587,6 +5726,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fighting"],
 		baseStats: { hp: 60, atk: 130, def: 80, spa: 60, spd: 60, spe: 70 },
 		abilities: { 0: "Effect Spore", 1: "Poison Heal", H: "Technician" },
+		passive: "Guts",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -5646,6 +5786,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 60, atk: 69, def: 69, spa: 91, spd: 81, spe: 50 },
 		abilities: { 0: "Torrent", H: "Liquid Voice" },
+		passive: "Punk Rock",
 		tier: "NFE",
 		learnset: {
 			aquajet: "9L9",
@@ -5675,6 +5816,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 67, atk: 89, def: 116, spa: 79, spd: 116, spe: 33 },
 		abilities: { 0: "Levitate", 1: "Heatproof", H: "Heavy Metal" },
+		passive: "Mirror Armor",
 		tier: "OU",
 		learnset: {
 			block: "9L1",
@@ -5716,6 +5858,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 57, atk: 24, def: 86, spa: 24, spd: 86, spe: 23 },
 		abilities: { 0: "Levitate", 1: "Heatproof", H: "Heavy Metal" },
+		passive: "Mirror Armor",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -5810,6 +5953,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dark"],
 		baseStats: { hp: 111, atk: 127, def: 99, spa: 79, spd: 99, spe: 55 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Chlorophyll",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -5877,6 +6021,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 68, atk: 105, def: 70, spa: 70, spd: 70, spe: 92 },
 		abilities: { 0: "Dazzling", 1: "Strong Jaw", H: "Wonder Skin" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -5967,6 +6112,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 40, atk: 30, def: 35, spa: 50, spd: 70, spe: 55 },
 		abilities: { 0: "Natural Cure", 1: "Poison Point", H: "Leaf Guard" },
+		passive: "Seed Sower",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -6029,6 +6175,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 65, def: 35, spa: 60, spd: 30, spe: 85 },
 		abilities: { 0: "Swift Swim", H: "Water Veil" },
+		passive: "Moxie",
 		tier: "LC",
 		learnset: {
 			agility: "9L27",
@@ -6116,6 +6263,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 },
 		abilities: { 0: "Overgrow", H: "Chlorophyll" },
+		passive: "Grassy Surge",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -6196,6 +6344,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 55, atk: 66, def: 44, spa: 44, spd: 56, spe: 85 },
 		abilities: { 0: "Run Away", 1: "Klutz", H: "Limber" },
+		passive: "Adaptability",
 		tier: "LC",
 		learnset: {
 			afteryou: "9L23",
@@ -6288,6 +6437,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 38, atk: 36, def: 38, spa: 32, spd: 36, spe: 57 },
 		abilities: { 0: "Pickup", 1: "Cheek Pouch", H: "Huge Power" },
+		passive: "Inner Focus",
 		tier: "LC",
 		learnset: {
 			agility: "9L4",
@@ -6361,6 +6511,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 40, atk: 29, def: 45, spa: 29, spd: 45, spe: 36 },
 		abilities: { 0: "Shed Skin", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			bugbite: "9L15",
@@ -6382,18 +6533,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 40, atk: 29, def: 45, spa: 29, spd: 45, spe: 36 },
 		abilities: { 0: "Shed Skin", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "LC",
 	},
 	burmytrash: {
 		types: ["Bug"],
 		baseStats: { hp: 40, atk: 29, def: 45, spa: 29, spd: 45, spe: 36 },
 		abilities: { 0: "Shed Skin", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "LC",
 	},
 	butterfree: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 60, atk: 45, def: 50, spa: 90, spd: 80, spe: 70 },
 		abilities: { 0: "Compound Eyes", H: "Tinted Lens" },
+		passive: "Magician",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -6474,6 +6628,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 40, def: 75, spa: 120, spd: 95, spe: 85 },
 		abilities: { 0: "Compound Eyes" },
+		passive: "Magician",
 		tier: "OU",
 		gmax: true,
 	},
@@ -6481,6 +6636,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fighting"],
 		baseStats: { hp: 107, atk: 139, def: 139, spa: 53, spd: 53, spe: 79 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			bodyslam: "9M",
@@ -6558,6 +6714,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 50, atk: 85, def: 40, spa: 85, spd: 40, spe: 35 },
 		abilities: { 0: "Sand Veil", H: "Water Absorb" },
+		passive: "Sand Rush",
 		tier: "LC",
 		learnset: {
 			absorb: "9L4",
@@ -6654,6 +6811,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dark"],
 		baseStats: { hp: 70, atk: 115, def: 60, spa: 115, spd: 60, spe: 55 },
 		abilities: { 0: "Sand Veil", H: "Water Absorb" },
+		passive: "Sand Rush",
 		tier: "OU",
 		learnset: {
 			absorb: "9L4",
@@ -6704,6 +6862,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Grass"],
 		baseStats: { hp: 100, atk: 80, def: 80, spa: 80, spd: 80, spe: 80 },
 		abilities: { 0: "Unnerve" },
+		passive: "Battle Bond",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -6789,6 +6948,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Ice"],
 		baseStats: { hp: 100, atk: 165, def: 150, spa: 85, spd: 130, spe: 50 },
 		abilities: { 0: "As One (Glastrier)" },
+		passive: "Filter",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -6911,6 +7071,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Ghost"],
 		baseStats: { hp: 100, atk: 85, def: 80, spa: 165, spd: 100, spe: 150 },
 		abilities: { 0: "As One (Spectrier)" },
+		passive: "Dazzling",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -7023,6 +7184,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Ground"],
 		baseStats: { hp: 70, atk: 100, def: 70, spa: 105, spd: 75, spe: 40 },
 		abilities: { 0: "Magma Armor", 1: "Solid Rock", H: "Anger Point" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L19",
@@ -7065,12 +7227,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Ground"],
 		baseStats: { hp: 70, atk: 120, def: 100, spa: 145, spd: 105, spe: 20 },
 		abilities: { 0: "Sheer Force" },
+		passive: "Stamina",
 		tier: "OU",
 	},
 	capsakid: {
 		types: ["Grass"],
 		baseStats: { hp: 50, atk: 62, def: 40, spa: 62, spd: 40, spe: 50 },
 		abilities: { 0: "Chlorophyll", 1: "Insomnia", H: "Klutz" },
+		passive: "Flash Fire",
 		tier: "LC",
 		learnset: {
 			appleacid: "9M",
@@ -7123,6 +7287,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Fairy"],
 		baseStats: { hp: 50, atk: 50, def: 150, spa: 50, spd: 150, spe: 50 },
 		abilities: { 0: "Clear Body", H: "Sturdy" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -7207,6 +7372,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Fire"],
 		baseStats: { hp: 80, atk: 60, def: 90, spa: 60, spd: 70, spe: 50 },
 		abilities: { 0: "Steam Engine", 1: "Flame Body", H: "Flash Fire" },
+		passive: "Solid Rock",
 		tier: "NFE",
 		learnset: {
 			ancientpower: "9L20",
@@ -7244,6 +7410,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 74, atk: 100, def: 72, spa: 90, spd: 72, spe: 46 },
 		abilities: { 0: "Levitate" },
+		passive: "Arena Trap",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -7314,6 +7481,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Rock"],
 		baseStats: { hp: 74, atk: 108, def: 133, spa: 83, spd: 65, spe: 32 },
 		abilities: { 0: "Solid Rock", 1: "Sturdy", H: "Swift Swim" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L18",
@@ -7352,6 +7520,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 45, atk: 90, def: 20, spa: 65, spd: 20, spe: 65 },
 		abilities: { 0: "Rough Skin", H: "Speed Boost" },
+		passive: "Sheer Force",
 		tier: "LC",
 		learnset: {
 			agility: "9L36",
@@ -7427,6 +7596,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 50, atk: 35, def: 55, spa: 25, spd: 25, spe: 15 },
 		abilities: { 0: "Shed Skin" },
+		passive: "Sturdy",
 		tier: "NFE",
 		learnset: {
 			batonpass: "9M",
@@ -7441,6 +7611,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 70, atk: 70, def: 70, spa: 70, spd: 70, spe: 70 },
 		abilities: { 0: "Forecast" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -7516,24 +7687,28 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 70, atk: 70, def: 70, spa: 70, spd: 70, spe: 70 },
 		abilities: { 0: "Forecast" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	castformsnowy: {
 		types: ["Ice"],
 		baseStats: { hp: 70, atk: 70, def: 70, spa: 70, spd: 70, spe: 70 },
 		abilities: { 0: "Forecast" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	castformsunny: {
 		types: ["Fire"],
 		baseStats: { hp: 70, atk: 70, def: 70, spa: 70, spd: 70, spe: 70 },
 		abilities: { 0: "Forecast" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	caterpie: {
 		types: ["Bug"],
 		baseStats: { hp: 45, atk: 30, def: 35, spa: 20, spd: 20, spe: 45 },
 		abilities: { 0: "Shield Dust", H: "Run Away" },
+		passive: "Gluttony",
 		tier: "LC",
 		learnset: {
 			bleakwindstorm: "9M",
@@ -7552,6 +7727,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Grass"],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
 		abilities: { 0: "Natural Cure" },
+		passive: "Psychic Surge",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -7659,6 +7835,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Flying"],
 		baseStats: { hp: 97, atk: 101, def: 103, spa: 107, spd: 101, spe: 61 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Heatproof",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -7735,6 +7912,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Bug"],
 		baseStats: { hp: 100, atk: 115, def: 65, spa: 90, spd: 90, spe: 65 },
 		abilities: { 0: "Flash Fire", 1: "White Smoke", H: "Flame Body" },
+		passive: "Hustle",
 		tier: "OU",
 		learnset: {
 			bite: "9L10",
@@ -7773,6 +7951,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Bug"],
 		baseStats: { hp: 130, atk: 125, def: 70, spa: 95, spd: 100, spe: 105 },
 		abilities: { 0: "Flash Fire" },
+		passive: "Hustle",
 		tier: "OU",
 		gmax: true,
 	},
@@ -7780,6 +7959,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Ghost"],
 		baseStats: { hp: 75, atk: 125, def: 80, spa: 60, spd: 100, spe: 85 },
 		abilities: { 0: "Flash Fire", H: "Weak Armor" },
+		passive: "Prism Armor",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9L42",
@@ -7837,6 +8017,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 170, atk: 113, def: 65, spa: 45, spd: 55, spe: 73 },
 		abilities: { 0: "Thick Fat", 1: "Slush Rush", H: "Sheer Force" },
+		passive: "Refrigerate",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L40",
@@ -7867,6 +8048,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 108, atk: 68, def: 45, spa: 30, spd: 40, spe: 43 },
 		abilities: { 0: "Thick Fat", 1: "Snow Cloak", H: "Sheer Force" },
+		passive: "Refrigerate",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L40",
@@ -7928,6 +8110,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Fire"],
 		baseStats: { hp: 60, atk: 55, def: 90, spa: 145, spd: 90, spe: 80 },
 		abilities: { 0: "Flash Fire", 1: "Flame Body", H: "Infiltrator" },
+		passive: "Shadow Tag",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -7962,12 +8145,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Fire"],
 		baseStats: { hp: 60, atk: 75, def: 110, spa: 175, spd: 110, spe: 90 },
 		abilities: { 0: "Infiltrator" },
+		passive: "Shadow Tag",
 		tier: "OU",
 	},
 	chansey: {
 		types: ["Normal"],
 		baseStats: { hp: 250, atk: 5, def: 5, spa: 35, spd: 105, spe: 50 },
 		abilities: { 0: "Natural Cure", 1: "Serene Grace", H: "Healer" },
+		passive: "Friend Guard",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9M",
@@ -8044,6 +8229,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 40, atk: 50, def: 40, spa: 50, spd: 40, spe: 35 },
 		abilities: { 0: "Flash Fire", H: "Flame Body" },
+		passive: "Battle Armor",
 		tier: "LC",
 		learnset: {
 			astonish: "9L1",
@@ -8089,6 +8275,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 78, atk: 84, def: 78, spa: 109, spd: 85, spe: 100 },
 		abilities: { 0: "Blaze", H: "Solar Power" },
+		passive: "Battle Bond",
 		tier: "OU",
 		learnset: {
 			aeroblast: "9M",
@@ -8146,6 +8333,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 118, atk: 99, def: 88, spa: 134, spd: 95, spe: 100 },
 		abilities: { 0: "Berserk" },
+		passive: "Unnerve",
 		tier: "OU",
 		gmax: true,
 	},
@@ -8153,18 +8341,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Dragon"],
 		baseStats: { hp: 78, atk: 130, def: 111, spa: 130, spd: 85, spe: 100 },
 		abilities: { 0: "Tough Claws" },
+		passive: "Levitate",
 		tier: "OU",
 	},
 	charizardmegay: {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 78, atk: 104, def: 78, spa: 159, spd: 115, spe: 100 },
 		abilities: { 0: "Drought" },
+		passive: "Turboblaze",
 		tier: "OU",
 	},
 	charjabug: {
 		types: ["Bug", "Electric"],
 		baseStats: { hp: 57, atk: 82, def: 95, spa: 55, spd: 75, spe: 36 },
 		abilities: { 0: "Battery" },
+		passive: "Power Spot",
 		tier: "NFE",
 		learnset: {
 			acrobatics: "9L18",
@@ -8194,6 +8385,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 39, atk: 52, def: 43, spa: 60, spd: 50, spe: 65 },
 		abilities: { 0: "Blaze", H: "Solar Power" },
+		passive: "Sheer Force",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -8292,6 +8484,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 58, atk: 64, def: 58, spa: 80, spd: 65, spe: 80 },
 		abilities: { 0: "Blaze", H: "Solar Power" },
+		passive: "Sheer Force",
 		tier: "NFE",
 		learnset: {
 			aeroblast: "9M",
@@ -8321,6 +8514,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 76, atk: 65, def: 45, spa: 92, spd: 42, spe: 91 },
 		abilities: { 0: "Keen Eye", 1: "Tangled Feet", H: "Big Pecks" },
+		passive: "Punk Rock",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -8386,6 +8580,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 70, atk: 60, def: 70, spa: 87, spd: 78, spe: 85 },
 		abilities: { 0: "Flower Gift" },
+		passive: "Drought",
 		tier: "OU",
 		learnset: {
 			flowershield: "9L1",
@@ -8416,12 +8611,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 70, atk: 60, def: 70, spa: 87, spd: 78, spe: 85 },
 		abilities: { 0: "Flower Gift" },
+		passive: "Chlorophyll",
 		tier: "OU",
 	},
 	cherubi: {
 		types: ["Grass"],
 		baseStats: { hp: 45, atk: 35, def: 45, spa: 62, spd: 53, spe: 35 },
 		abilities: { 0: "Chlorophyll" },
+		passive: "Drought",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -8480,6 +8677,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fighting"],
 		baseStats: { hp: 88, atk: 107, def: 122, spa: 74, spd: 75, spe: 64 },
 		abilities: { 0: "Overgrow", H: "Bulletproof" },
+		passive: "Rough Skin",
 		tier: "OU",
 		learnset: {
 			bellydrum: "9L1",
@@ -8528,12 +8726,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fighting"],
 		baseStats: { hp: 88, atk: 137, def: 172, spa: 74, spd: 115, spe: 44 },
 		abilities: { 0: "Bulletproof" },
+		passive: "Rough Skin",
 		tier: "OU",
 	},
 	chespin: {
 		types: ["Grass"],
 		baseStats: { hp: 56, atk: 61, def: 65, spa: 48, spd: 45, spe: 38 },
 		abilities: { 0: "Overgrow", H: "Bulletproof" },
+		passive: "Rough Skin",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -8637,6 +8837,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 64, def: 50, spa: 38, spd: 38, spe: 44 },
 		abilities: { 0: "Strong Jaw", 1: "Shell Armor", H: "Swift Swim" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			assurance: "9M",
@@ -8693,6 +8894,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Ice"],
 		baseStats: { hp: 80, atk: 120, def: 80, spa: 90, spd: 65, spe: 135 },
 		abilities: { 0: "Sword of Ruin" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -8755,6 +8957,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 45, atk: 49, def: 65, spa: 49, spd: 65, spe: 45 },
 		abilities: { 0: "Overgrow", H: "Leaf Guard" },
+		passive: "Cute Charm",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9M",
@@ -8830,6 +9033,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 44, atk: 58, def: 44, spa: 58, spd: 44, spe: 61 },
 		abilities: { 0: "Blaze", H: "Iron Fist" },
+		passive: "Defiant",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L39",
@@ -8928,6 +9132,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 75, atk: 50, def: 80, spa: 95, spd: 90, spe: 65 },
 		abilities: { 0: "Levitate" },
+		passive: "Punk Rock",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -8972,12 +9177,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Steel"],
 		baseStats: { hp: 75, atk: 50, def: 110, spa: 135, spd: 120, spe: 65 },
 		abilities: { 0: "Levitate" },
+		passive: "Punk Rock",
 		tier: "OU",
 	},
 	chinchou: {
 		types: ["Water", "Electric"],
 		baseStats: { hp: 75, atk: 38, def: 38, spa: 56, spd: 56, spe: 67 },
 		abilities: { 0: "Volt Absorb", 1: "Illuminate", H: "Water Absorb" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -9060,6 +9267,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 45, atk: 30, def: 50, spa: 65, spd: 50, spe: 45 },
 		abilities: { 0: "Levitate" },
+		passive: "Punk Rock",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -9144,6 +9352,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fire"],
 		baseStats: { hp: 55, atk: 80, def: 80, spa: 135, spd: 120, spe: 100 },
 		abilities: { 0: "Beads of Ruin" },
+		passive: "Berserk",
 		tier: "OU",
 		learnset: {
 			blueflare: "9M",
@@ -9206,6 +9415,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 95, def: 60, spa: 65, spd: 60, spe: 115 },
 		abilities: { 0: "Cute Charm", 1: "Technician", H: "Skill Link" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L49",
@@ -9244,6 +9454,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 80, atk: 116, def: 75, spa: 65, spd: 75, spe: 119 },
 		abilities: { 0: "Blaze", H: "Libero" },
+		passive: "Opportunist",
 		tier: "OU",
 		learnset: {
 			agility: "9L24",
@@ -9286,6 +9497,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 100, atk: 141, def: 80, spa: 95, spd: 80, spe: 134 },
 		abilities: { 0: "Libero" },
+		passive: "Opportunist",
 		tier: "OU",
 		gmax: true,
 	},
@@ -9293,6 +9505,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 35, atk: 64, def: 85, spa: 74, spd: 55, spe: 32 },
 		abilities: { 0: "Shell Armor", H: "Rattled" },
+		passive: "Comatose",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -9342,6 +9555,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 53, def: 62, spa: 58, spd: 63, spe: 44 },
 		abilities: { 0: "Mega Launcher" },
+		passive: "Quick Draw",
 		tier: "LC",
 		learnset: {
 			aquajet: "9L15",
@@ -9417,6 +9631,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 71, atk: 73, def: 88, spa: 120, spd: 89, spe: 59 },
 		abilities: { 0: "Mega Launcher" },
+		passive: "Dragon's Maw",
 		tier: "OU",
 		learnset: {
 			aquajet: "9L15",
@@ -9455,6 +9670,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Psychic"],
 		baseStats: { hp: 60, atk: 70, def: 105, spa: 70, spd: 120, spe: 75 },
 		abilities: { 0: "Levitate" },
+		passive: "Well-Baked Body",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L18",
@@ -9496,6 +9712,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 95, atk: 70, def: 73, spa: 95, spd: 90, spe: 60 },
 		abilities: { 0: "Cute Charm", 1: "Magic Guard", H: "Unaware" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L58",
@@ -9539,12 +9756,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Flying"],
 		baseStats: { hp: 95, atk: 80, def: 93, spa: 135, spd: 110, spe: 70 },
 		abilities: { 0: "Magic Bounce" },
+		passive: "Unaware",
 		tier: "OU",
 	},
 	clefairy: {
 		types: ["Fairy"],
 		baseStats: { hp: 70, atk: 45, def: 48, spa: 60, spd: 65, spe: 35 },
 		abilities: { 0: "Cute Charm", 1: "Magic Guard", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "NFE",
 		learnset: {
 			afteryou: "9L58",
@@ -9614,6 +9833,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 50, atk: 25, def: 28, spa: 45, spd: 55, spe: 15 },
 		abilities: { 0: "Cute Charm", 1: "Magic Guard", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -9709,6 +9929,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 50, atk: 68, def: 60, spa: 50, spd: 50, spe: 32 },
 		abilities: { 0: "Limber", H: "Technician" },
+		passive: "Water Bubble",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -9768,6 +9989,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Ground"],
 		baseStats: { hp: 130, atk: 75, def: 60, spa: 45, spd: 100, spe: 20 },
 		abilities: { 0: "Poison Point", 1: "Water Absorb", H: "Unaware" },
+		passive: "Thick Fat",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -9848,6 +10070,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ice"],
 		baseStats: { hp: 50, atk: 95, def: 180, spa: 85, spd: 45, spe: 70 },
 		abilities: { 0: "Shell Armor", 1: "Skill Link", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			aurorabeam: "9L24",
@@ -9895,6 +10118,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Fire"],
 		baseStats: { hp: 110, atk: 80, def: 120, spa: 80, spd: 90, spe: 30 },
 		abilities: { 0: "Steam Engine", 1: "Flame Body", H: "Flash Fire" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L20",
@@ -9929,6 +10153,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Fire"],
 		baseStats: { hp: 140, atk: 100, def: 132, spa: 95, spd: 100, spe: 43 },
 		abilities: { 0: "Steam Engine" },
+		passive: "Solid Rock",
 		tier: "OU",
 		gmax: true,
 	},
@@ -9936,6 +10161,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Fighting"],
 		baseStats: { hp: 91, atk: 90, def: 129, spa: 90, spd: 72, spe: 108 },
 		abilities: { 0: "Justified" },
+		passive: "Intrepid Sword",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -10025,6 +10251,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 58, atk: 50, def: 145, spa: 95, spd: 105, spe: 30 },
 		abilities: { 0: "Mummy" },
+		passive: "Purifying Salt",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -10069,6 +10296,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 30, atk: 30, def: 42, spa: 30, spd: 42, spe: 70 },
 		abilities: { 0: "Honey Gather", H: "Hustle" },
+		passive: "Run Away",
 		tier: "LC",
 		learnset: {
 			aircutter: "9M",
@@ -10098,6 +10326,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 60, atk: 85, def: 60, spa: 85, spd: 60, spe: 55 },
 		abilities: { 0: "Blaze", H: "Speed Boost" },
+		passive: "Defiant",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9L20",
@@ -10148,6 +10377,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 51, atk: 52, def: 90, spa: 82, spd: 110, spe: 100 },
 		abilities: { 0: "Flower Veil", 1: "Triage", H: "Natural Cure" },
+		passive: "Friend Guard",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -10236,6 +10466,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 105, atk: 140, def: 95, spa: 55, spd: 65, spe: 45 },
 		abilities: { 0: "Guts", 1: "Sheer Force", H: "Iron Fist" },
+		passive: "Rocky Payload",
 		tier: "OU",
 		learnset: {
 			bide: "9L1",
@@ -10274,6 +10505,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 122, atk: 130, def: 69, spa: 80, spd: 69, spe: 30 },
 		abilities: { 0: "Sheer Force", H: "Heavy Metal" },
+		passive: "Earth Eater",
 		tier: "OU",
 		learnset: {
 			bulldoze: "9L15",
@@ -10313,6 +10545,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ground"],
 		baseStats: { hp: 177, atk: 155, def: 79, spa: 90, spd: 79, spe: 20 },
 		abilities: { 0: "Mold Breaker" },
+		passive: "Earth Eater",
 		tier: "OU",
 		gmax: true,
 	},
@@ -10320,6 +10553,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 43, atk: 80, def: 65, spa: 50, spd: 35, spe: 35 },
 		abilities: { 0: "Hyper Cutter", 1: "Shell Armor", H: "Adaptability" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -10404,6 +10638,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Rock"],
 		baseStats: { hp: 65, atk: 55, def: 95, spa: 65, spd: 95, spe: 35 },
 		abilities: { 0: "Hustle", 1: "Natural Cure", H: "Regenerator" },
+		passive: "Storm Drain",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -10494,6 +10729,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 60, atk: 55, def: 100, spa: 65, spd: 100, spe: 30 },
 		abilities: { 0: "Weak Armor", H: "Cursed Body" },
+		passive: "Shadow Shield",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -10576,6 +10812,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying", "Steel"],
 		baseStats: { hp: 98, atk: 87, def: 105, spa: 53, spd: 85, spe: 67 },
 		abilities: { 0: "Pressure", 1: "Unnerve", H: "Mirror Armor" },
+		passive: "Iron Barbs",
 		tier: "OU",
 		learnset: {
 			behemothbash: "9M",
@@ -10618,6 +10855,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying", "Steel"],
 		baseStats: { hp: 118, atk: 112, def: 135, spa: 63, spd: 90, spe: 77 },
 		abilities: { 0: "Mirror Armor" },
+		passive: "Iron Barbs",
 		tier: "OU",
 		gmax: true,
 	},
@@ -10625,6 +10863,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying"],
 		baseStats: { hp: 68, atk: 67, def: 55, spa: 43, spd: 55, spe: 77 },
 		abilities: { 0: "Keen Eye", 1: "Unnerve", H: "Big Pecks" },
+		passive: "Gale Wings",
 		tier: "NFE",
 		learnset: {
 			behemothbash: "9M",
@@ -10650,6 +10889,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 43, atk: 29, def: 131, spa: 29, spd: 131, spe: 37 },
 		abilities: { 0: "Sturdy" },
+		passive: "Power Spot",
 		tier: "NFE",
 		learnset: {
 			astralbarrage: "9M",
@@ -10668,6 +10908,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 43, atk: 29, def: 31, spa: 29, spd: 31, spe: 37 },
 		abilities: { 0: "Unaware" },
+		passive: "Power Spot",
 		tier: "LC",
 		learnset: {
 			astralbarrage: "9M",
@@ -10683,6 +10924,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fairy"],
 		baseStats: { hp: 40, atk: 27, def: 60, spa: 37, spd: 50, spe: 66 },
 		abilities: { 0: "Prankster", 1: "Infiltrator", H: "Chlorophyll" },
+		passive: "Fluffy",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -10749,6 +10991,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Ice"],
 		baseStats: { hp: 97, atk: 132, def: 77, spa: 62, spd: 67, spe: 43 },
 		abilities: { 0: "Hyper Cutter", 1: "Iron Fist", H: "Anger Point" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			avalanche: "9L29",
@@ -10792,12 +11035,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Ice"],
 		baseStats: { hp: 97, atk: 157, def: 122, spa: 62, spd: 107, spe: 33 },
 		abilities: { 0: "Iron Fist" },
+		passive: "Tough Claws",
 		tier: "OU",
 	},
 	crabrawler: {
 		types: ["Fighting"],
 		baseStats: { hp: 47, atk: 82, def: 57, spa: 42, spd: 47, spe: 63 },
 		abilities: { 0: "Hyper Cutter", 1: "Iron Fist", H: "Anger Point" },
+		passive: "Opportunist",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -10882,6 +11127,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Grass"],
 		baseStats: { hp: 86, atk: 81, def: 97, spa: 81, spd: 107, spe: 43 },
 		abilities: { 0: "Suction Cups", H: "Storm Drain" },
+		passive: "Seed Sower",
 		tier: "OU",
 		learnset: {
 			acid: "9L4",
@@ -10923,6 +11169,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying", "Water"],
 		baseStats: { hp: 70, atk: 85, def: 55, spa: 85, spd: 95, spe: 85 },
 		abilities: { 0: "Gulp Missile" },
+		passive: "Lightning Rod",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -10997,18 +11244,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying", "Water"],
 		baseStats: { hp: 70, atk: 85, def: 55, spa: 85, spd: 95, spe: 85 },
 		abilities: { 0: "Gulp Missile" },
+		passive: "Lightning Rod",
 		tier: "OU",
 	},
 	cramorantgulping: {
 		types: ["Flying", "Water"],
 		baseStats: { hp: 70, atk: 85, def: 55, spa: 85, spd: 95, spe: 85 },
 		abilities: { 0: "Gulp Missile" },
+		passive: "Lightning Rod",
 		tier: "OU",
 	},
 	cranidos: {
 		types: ["Rock"],
 		baseStats: { hp: 67, atk: 125, def: 40, spa: 30, spd: 30, spe: 58 },
 		abilities: { 0: "Mold Breaker", H: "Sheer Force" },
+		passive: "Rock Head",
 		tier: "LC",
 		learnset: {
 			accelerock: "9M",
@@ -11099,6 +11349,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 63, atk: 120, def: 85, spa: 90, spd: 55, spe: 55 },
 		abilities: { 0: "Hyper Cutter", 1: "Shell Armor", H: "Adaptability" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			avalanche: "9M",
@@ -11143,6 +11394,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 120, atk: 70, def: 110, spa: 75, spd: 120, spe: 85 },
 		abilities: { 0: "Levitate" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9L1",
@@ -11229,6 +11481,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Fighting"],
 		baseStats: { hp: 48, atk: 61, def: 40, spa: 61, spd: 40, spe: 50 },
 		abilities: { 0: "Anticipation", 1: "Dry Skin", H: "Poison Touch" },
+		passive: "Moxie",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -11334,6 +11587,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Flying"],
 		baseStats: { hp: 85, atk: 90, def: 80, spa: 70, spd: 80, spe: 130 },
 		abilities: { 0: "Inner Focus", H: "Infiltrator" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -11372,6 +11626,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 81, atk: 55, def: 78, spa: 90, spd: 58, spe: 49 },
 		abilities: { 0: "Blaze", H: "Unaware" },
+		passive: "Punk Rock",
 		tier: "NFE",
 		learnset: {
 			astralbarrage: "9M",
@@ -11398,6 +11653,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 65, atk: 80, def: 80, spa: 59, spd: 63, spe: 58 },
 		abilities: { 0: "Torrent", H: "Sheer Force" },
+		passive: "Strong Jaw",
 		tier: "NFE",
 		learnset: {
 			aquatail: "9L47",
@@ -11435,6 +11691,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Rock"],
 		baseStats: { hp: 70, atk: 105, def: 125, spa: 65, spd: 75, spe: 45 },
 		abilities: { 0: "Sturdy", 1: "Shell Armor", H: "Weak Armor" },
+		passive: "Rocky Payload",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -11469,6 +11726,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 80, atk: 50, def: 50, spa: 95, spd: 135, spe: 105 },
 		abilities: { 0: "Levitate" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L52",
@@ -11544,6 +11802,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 55, atk: 70, def: 40, spa: 60, spd: 40, spe: 40 },
 		abilities: { 0: "Snow Cloak", 1: "Slush Rush", H: "Rattled" },
+		passive: "Fur Coat",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -11636,6 +11895,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 50, atk: 50, def: 95, spa: 40, spd: 50, spe: 35 },
 		abilities: { 0: "Rock Head", 1: "Lightning Rod", H: "Battle Armor" },
+		passive: "Parental Bond",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -11727,6 +11987,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 72, atk: 80, def: 49, spa: 40, spd: 49, spe: 40 },
 		abilities: { 0: "Sheer Force", H: "Heavy Metal" },
+		passive: "Earth Eater",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -11794,6 +12055,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 60, atk: 95, def: 50, spa: 145, spd: 130, spe: 30 },
 		abilities: { 0: "Weak Armor", H: "Perish Body" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -11882,6 +12144,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fairy"],
 		baseStats: { hp: 40, atk: 45, def: 40, spa: 55, spd: 40, spe: 84 },
 		abilities: { 0: "Honey Gather", 1: "Shield Dust", H: "Sweet Veil" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -11964,6 +12227,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Normal"],
 		baseStats: { hp: 70, atk: 95, def: 65, spa: 85, spd: 65, spe: 121 },
 		abilities: { 0: "Shed Skin", H: "Regenerator" },
+		passive: "Protean",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -12037,6 +12301,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 39, atk: 52, def: 43, spa: 60, spd: 50, spe: 65 },
 		abilities: { 0: "Blaze", H: "Flash Fire" },
+		passive: "White Smoke",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -12110,6 +12375,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 57, atk: 80, def: 115, spa: 50, spd: 80, spe: 95 },
 		abilities: { 0: "Well-Baked Body", H: "Aroma Veil" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L15",
@@ -12143,6 +12409,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 70, atk: 90, def: 90, spa: 135, spd: 90, spe: 125 },
 		abilities: { 0: "Bad Dreams" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -12246,12 +12513,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 70, atk: 120, def: 130, spa: 165, spd: 130, spe: 85 },
 		abilities: { 0: "Bad Dreams" },
+		passive: "Unnerve",
 		tier: "OU",
 	},
 	darmanitan: {
 		types: ["Fire"],
 		baseStats: { hp: 105, atk: 140, def: 55, spa: 30, spd: 55, spe: 95 },
 		abilities: { 0: "Sheer Force", H: "Zen Mode" },
+		passive: "Gorilla Tactics",
 		tier: "OU",
 		learnset: {
 			bellydrum: "9L38",
@@ -12308,6 +12577,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 105, atk: 140, def: 55, spa: 30, spd: 55, spe: 95 },
 		abilities: { 0: "Gorilla Tactics", H: "Zen Mode" },
+		passive: "Flash Fire",
 		tier: "OU",
 		learnset: {
 			avalanche: "9L12",
@@ -12355,18 +12625,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Fire"],
 		baseStats: { hp: 105, atk: 160, def: 55, spa: 30, spd: 55, spe: 135 },
 		abilities: { 0: "Gorilla Tactics", H: "Zen Mode" },
+		passive: "Flash Fire",
 		tier: "OU",
 	},
 	darmanitanzen: {
 		types: ["Fire", "Psychic"],
 		baseStats: { hp: 105, atk: 30, def: 105, spa: 140, spd: 105, spe: 55 },
 		abilities: { 0: "Sheer Force", H: "Zen Mode" },
+		passive: "Psychic Surge",
 		tier: "OU",
 	},
 	dartrix: {
 		types: ["Grass", "Flying"],
 		baseStats: { hp: 78, atk: 75, def: 75, spa: 70, spd: 70, spe: 52 },
 		abilities: { 0: "Overgrow", H: "Long Reach" },
+		passive: "Wind Rider",
 		tier: "NFE",
 		learnset: {
 			astonish: "9L6",
@@ -12397,6 +12670,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 70, atk: 90, def: 45, spa: 15, spd: 45, spe: 50 },
 		abilities: { 0: "Hustle", H: "Inner Focus" },
+		passive: "Gorilla Tactics",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -12472,6 +12746,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 70, atk: 90, def: 45, spa: 15, spd: 45, spe: 50 },
 		abilities: { 0: "Hustle", H: "Inner Focus" },
+		passive: "Flash Fire",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -12546,6 +12821,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ghost"],
 		baseStats: { hp: 78, atk: 107, def: 75, spa: 100, spd: 100, spe: 70 },
 		abilities: { 0: "Overgrow", H: "Long Reach" },
+		passive: "Tinted Lens",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -12595,6 +12871,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fighting"],
 		baseStats: { hp: 88, atk: 112, def: 80, spa: 95, spd: 95, spe: 60 },
 		abilities: { 0: "Overgrow", H: "Scrappy" },
+		passive: "Super Luck",
 		tier: "OU",
 		learnset: {
 			astonish: "9L6",
@@ -12646,6 +12923,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Fairy"],
 		baseStats: { hp: 67, atk: 58, def: 57, spa: 81, spd: 67, spe: 101 },
 		abilities: { 0: "Cheek Pouch", 1: "Pickup", H: "Plus" },
+		passive: "Pixilate",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -12727,6 +13005,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 60, atk: 60, def: 50, spa: 40, spd: 50, spe: 75 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Flower Veil",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -12804,24 +13083,28 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 60, atk: 60, def: 50, spa: 40, spd: 50, spe: 75 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Harvest",
 		tier: "LC",
 	},
 	deerlingsummer: {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 60, atk: 60, def: 50, spa: 40, spd: 50, spe: 75 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Cud Chew",
 		tier: "LC",
 	},
 	deerlingwinter: {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 60, atk: 60, def: 50, spa: 40, spd: 50, spe: 75 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Fur Coat",
 		tier: "LC",
 	},
 	deino: {
 		types: ["Dark", "Dragon"],
 		baseStats: { hp: 52, atk: 65, def: 50, spa: 45, spd: 50, spe: 38 },
 		abilities: { 0: "Hustle" },
+		passive: "Sheer Force",
 		tier: "LC",
 		learnset: {
 			aquatail: "9M",
@@ -12896,6 +13179,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 70, atk: 65, def: 65, spa: 55, spd: 55, spe: 90 },
 		abilities: { 0: "Cute Charm", 1: "Normalize", H: "Wonder Skin" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			assist: "9L31",
@@ -12936,6 +13220,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Flying"],
 		baseStats: { hp: 45, atk: 55, def: 45, spa: 65, spd: 45, spe: 75 },
 		abilities: { 0: "Vital Spirit", 1: "Hustle", H: "Insomnia" },
+		passive: "Huge Power",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -13032,6 +13317,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Psychic"],
 		baseStats: { hp: 75, atk: 69, def: 72, spa: 114, spd: 100, spe: 104 },
 		abilities: { 0: "Blaze", H: "Magician" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			blastburn: "9M",
@@ -13082,12 +13368,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Psychic"],
 		baseStats: { hp: 75, atk: 69, def: 72, spa: 159, spd: 125, spe: 134 },
 		abilities: { 0: "Levitate" },
+		passive: "Magician",
 		tier: "OU",
 	},
 	deoxys: {
 		types: ["Psychic"],
 		baseStats: { hp: 50, atk: 150, def: 50, spa: 150, spd: 50, spe: 150 },
 		abilities: { 0: "Pressure" },
+		passive: "Protean",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -13206,6 +13494,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 50, atk: 180, def: 20, spa: 180, spd: 20, spe: 150 },
 		abilities: { 0: "Pressure" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -13325,6 +13614,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 50, atk: 70, def: 160, spa: 70, spd: 160, spe: 90 },
 		abilities: { 0: "Pressure" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -13447,6 +13737,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 50, atk: 95, def: 90, spa: 95, spd: 90, spe: 180 },
 		abilities: { 0: "Pressure" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -13567,6 +13858,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ice"],
 		baseStats: { hp: 90, atk: 70, def: 80, spa: 70, spd: 95, spe: 70 },
 		abilities: { 0: "Thick Fat", 1: "Hydration", H: "Ice Body" },
+		passive: "Water Bubble",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -13608,6 +13900,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 75, atk: 75, def: 60, spa: 83, spd: 60, spe: 60 },
 		abilities: { 0: "Torrent", H: "Shell Armor" },
+		passive: "Mold Breaker",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9L31",
@@ -13639,6 +13932,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Bug"],
 		baseStats: { hp: 38, atk: 40, def: 52, spa: 40, spd: 72, spe: 27 },
 		abilities: { 0: "Water Bubble", H: "Water Absorb" },
+		passive: "Tinted Lens",
 		tier: "LC",
 		learnset: {
 			aquajet: "9M",
@@ -13707,6 +14001,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 70, atk: 131, def: 100, spa: 86, spd: 90, spe: 40 },
 		abilities: { 0: "Steelworker" },
+		passive: "Water Bubble",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -13793,6 +14088,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Dragon"],
 		baseStats: { hp: 100, atk: 120, def: 120, spa: 150, spd: 100, spe: 90 },
 		abilities: { 0: "Pressure", H: "Telepathy" },
+		passive: "Berserk",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -13890,12 +14186,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Dragon"],
 		baseStats: { hp: 100, atk: 100, def: 120, spa: 150, spd: 120, spe: 90 },
 		abilities: { 0: "Pressure", H: "Telepathy" },
+		passive: "Berserk",
 		tier: "OU",
 	},
 	diancie: {
 		types: ["Rock", "Fairy"],
 		baseStats: { hp: 50, atk: 100, def: 150, spa: 100, spd: 150, spe: 50 },
 		abilities: { 0: "Clear Body" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -13993,12 +14291,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Fairy"],
 		baseStats: { hp: 50, atk: 160, def: 110, spa: 160, spd: 110, spe: 110 },
 		abilities: { 0: "Magic Bounce" },
+		passive: "Prism Armor",
 		tier: "OU",
 	},
 	diggersby: {
 		types: ["Normal", "Ground"],
 		baseStats: { hp: 85, atk: 56, def: 77, spa: 50, spd: 77, spe: 78 },
 		abilities: { 0: "Pickup", 1: "Cheek Pouch", H: "Huge Power" },
+		passive: "Thick Fat",
 		tier: "OU",
 		learnset: {
 			agility: "9L4",
@@ -14055,6 +14355,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 10, atk: 55, def: 25, spa: 35, spd: 45, spe: 95 },
 		abilities: { 0: "Sand Veil", 1: "Arena Trap", H: "Sand Force" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -14136,6 +14437,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Steel"],
 		baseStats: { hp: 10, atk: 55, def: 30, spa: 35, spd: 45, spe: 90 },
 		abilities: { 0: "Sand Veil", 1: "Tangling Hair", H: "Sand Force" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -14218,6 +14520,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 80, atk: 80, def: 110, spa: 95, spd: 80, spe: 40 },
 		abilities: { 0: "Supersweet Syrup", 1: "Gluttony", H: "Sticky Hold" },
+		passive: "Parental Bond",
 		tier: "NFE",
 		learnset: {
 			astonish: "9L1",
@@ -14272,6 +14575,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 48, atk: 48, def: 48, spa: 48, spd: 48, spe: 48 },
 		abilities: { 0: "Limber", H: "Imposter" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			imprison: "9M",
@@ -14285,6 +14589,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 60, atk: 110, def: 70, spa: 60, spd: 60, spe: 110 },
 		abilities: { 0: "Run Away", 1: "Early Bird", H: "Tangled Feet" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			acupressure: "9L30",
@@ -14326,6 +14631,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 35, atk: 85, def: 45, spa: 35, spd: 35, spe: 75 },
 		abilities: { 0: "Run Away", 1: "Early Bird", H: "Tangled Feet" },
+		passive: "Parental Bond",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -14402,6 +14708,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Normal"],
 		baseStats: { hp: 52, atk: 53, def: 60, spa: 78, spd: 78, spe: 33 },
 		abilities: { 0: "Early Bird", H: "Harvest" },
+		passive: "Ripen",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L5",
@@ -14427,6 +14734,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 150, atk: 100, def: 115, spa: 65, spd: 65, spe: 35 },
 		abilities: { 0: "Unaware", 1: "Oblivious", H: "Water Veil" },
+		passive: "Dragon's Maw",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -14489,6 +14797,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 90, atk: 120, def: 120, spa: 60, spd: 60, spe: 50 },
 		abilities: { 0: "Sturdy", H: "Sand Veil" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			assurance: "9L15",
@@ -14531,6 +14840,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Psychic"],
 		baseStats: { hp: 50, atk: 35, def: 80, spa: 50, spd: 90, spe: 30 },
 		abilities: { 0: "Swarm", 1: "Compound Eyes", H: "Telepathy" },
+		passive: "Psychic Surge",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9M",
@@ -14587,6 +14897,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ghost"],
 		baseStats: { hp: 59, atk: 110, def: 150, spa: 45, spd: 49, spe: 35 },
 		abilities: { 0: "No Guard" },
+		passive: "Sharpness",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9L12",
@@ -14617,6 +14928,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dragon"],
 		baseStats: { hp: 90, atk: 90, def: 100, spa: 70, spd: 80, spe: 75 },
 		abilities: { 0: "Water Absorb", 1: "Strong Jaw", H: "Sand Rush" },
+		passive: "Mold Breaker",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L21",
@@ -14684,6 +14996,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Dragon"],
 		baseStats: { hp: 90, atk: 100, def: 90, spa: 80, spd: 70, spe: 75 },
 		abilities: { 0: "Volt Absorb", 1: "Hustle", H: "Sand Rush" },
+		passive: "No Guard",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L14",
@@ -14759,6 +15072,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dragon"],
 		baseStats: { hp: 65, atk: 75, def: 90, spa: 97, spd: 123, spe: 44 },
 		abilities: { 0: "Poison Point", 1: "Poison Touch", H: "Adaptability" },
+		passive: "Toxic Chain",
 		tier: "OU",
 		learnset: {
 			acid: "9L5",
@@ -14795,12 +15109,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dragon"],
 		baseStats: { hp: 65, atk: 85, def: 105, spa: 132, spd: 163, spe: 44 },
 		abilities: { 0: "Regenerator" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	dragapult: {
 		types: ["Dragon", "Ghost"],
 		baseStats: { hp: 88, atk: 120, def: 75, spa: 100, spd: 75, spe: 142 },
 		abilities: { 0: "Clear Body", 1: "Infiltrator", H: "Cursed Body" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			agility: "9L24",
@@ -14840,6 +15156,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 61, atk: 84, def: 65, spa: 70, spd: 70, spe: 70 },
 		abilities: { 0: "Shed Skin", H: "Marvel Scale" },
+		passive: "Multiscale",
 		tier: "NFE",
 		learnset: {
 			agility: "9L21",
@@ -14869,6 +15186,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Flying"],
 		baseStats: { hp: 91, atk: 134, def: 95, spa: 100, spd: 100, spe: 80 },
 		abilities: { 0: "Inner Focus", H: "Multiscale" },
+		passive: "Aerilate",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -14946,12 +15264,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Flying"],
 		baseStats: { hp: 91, atk: 124, def: 115, spa: 145, spd: 125, spe: 100 },
 		abilities: { 0: "Multiscale" },
+		passive: "Aerilate",
 		tier: "OU",
 	},
 	drakloak: {
 		types: ["Dragon", "Ghost"],
 		baseStats: { hp: 68, atk: 80, def: 50, spa: 60, spd: 50, spe: 102 },
 		abilities: { 0: "Clear Body", 1: "Infiltrator", H: "Cursed Body" },
+		passive: "Parental Bond",
 		tier: "NFE",
 		learnset: {
 			acrobatics: "9M",
@@ -15006,6 +15326,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Dragon"],
 		baseStats: { hp: 78, atk: 60, def: 85, spa: 135, spd: 91, spe: 36 },
 		abilities: { 0: "Berserk", 1: "Sap Sipper", H: "Cloud Nine" },
+		passive: "Fluffy",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L1",
@@ -15105,12 +15426,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Dragon"],
 		baseStats: { hp: 78, atk: 85, def: 110, spa: 160, spd: 116, spe: 36 },
 		abilities: { 0: "Berserk" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	drapion: {
 		types: ["Poison", "Dark"],
 		baseStats: { hp: 70, atk: 90, def: 110, spa: 60, spd: 75, spe: 95 },
 		abilities: { 0: "Battle Armor", 1: "Sniper", H: "Keen Eye" },
+		passive: "Super Luck",
 		tier: "OU",
 		learnset: {
 			acupressure: "9L49",
@@ -15162,6 +15485,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 41, atk: 64, def: 45, spa: 50, spd: 50, spe: 50 },
 		abilities: { 0: "Shed Skin", H: "Marvel Scale" },
+		passive: "Multiscale",
 		tier: "LC",
 		learnset: {
 			agility: "9L20",
@@ -15243,6 +15567,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Rock"],
 		baseStats: { hp: 90, atk: 115, def: 90, spa: 48, spd: 68, spe: 74 },
 		abilities: { 0: "Strong Jaw", 1: "Shell Armor", H: "Swift Swim" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			bite: "9L7",
@@ -15298,6 +15623,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Rock"],
 		baseStats: { hp: 115, atk: 137, def: 115, spa: 61, spd: 83, spe: 74 },
 		abilities: { 0: "Strong Jaw" },
+		passive: "Solid Rock",
 		tier: "OU",
 		gmax: true,
 	},
@@ -15305,6 +15631,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ghost"],
 		baseStats: { hp: 28, atk: 60, def: 30, spa: 40, spd: 30, spe: 82 },
 		abilities: { 0: "Clear Body", 1: "Infiltrator", H: "Cursed Body" },
+		passive: "Technician",
 		tier: "LC",
 		learnset: {
 			astonish: "9L1",
@@ -15343,6 +15670,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Flying"],
 		baseStats: { hp: 150, atk: 80, def: 44, spa: 90, spd: 54, spe: 80 },
 		abilities: { 0: "Aftermath", 1: "Unburden", H: "Flare Boost" },
+		passive: "Magic Guard",
 		tier: "OU",
 		learnset: {
 			aeroblast: "9M",
@@ -15379,6 +15707,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Flying"],
 		baseStats: { hp: 90, atk: 50, def: 34, spa: 60, spd: 44, spe: 70 },
 		abilities: { 0: "Aftermath", 1: "Unburden", H: "Flare Boost" },
+		passive: "Magic Guard",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -15470,6 +15799,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 60, atk: 85, def: 40, spa: 30, spd: 45, spe: 68 },
 		abilities: { 0: "Sand Rush", 1: "Sand Force", H: "Mold Breaker" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -15543,6 +15873,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 65, atk: 60, def: 55, spa: 95, spd: 55, spe: 90 },
 		abilities: { 0: "Torrent", H: "Sniper" },
+		passive: "Super Luck",
 		tier: "NFE",
 		learnset: {
 			aeroblast: "9M",
@@ -15567,6 +15898,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 60, atk: 48, def: 45, spa: 43, spd: 90, spe: 42 },
 		abilities: { 0: "Insomnia", 1: "Forewarn", H: "Inner Focus" },
+		passive: "Magician",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -15673,6 +16005,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 77, atk: 120, def: 90, spa: 60, spd: 90, spe: 48 },
 		abilities: { 0: "Rough Skin", 1: "Sheer Force", H: "Mold Breaker" },
+		passive: "Dragonize",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -15768,6 +16101,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 72, atk: 80, def: 100, spa: 60, spd: 90, spe: 88 },
 		abilities: { 0: "Fluffy", 1: "Steadfast", H: "Bulletproof" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			batonpass: "9M",
@@ -15802,6 +16136,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Flying"],
 		baseStats: { hp: 62, atk: 44, def: 50, spa: 44, spd: 50, spe: 55 },
 		abilities: { 0: "Keen Eye", 1: "Big Pecks", H: "Hydration" },
+		passive: "Drizzle",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L15",
@@ -15867,6 +16202,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 125, atk: 100, def: 80, spa: 85, spd: 75, spe: 55 },
 		abilities: { 0: "Serene Grace", 1: "Run Away", H: "Rattled" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			airslash: "9L38",
@@ -15910,12 +16246,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 125, atk: 100, def: 80, spa: 85, spd: 75, spe: 55 },
 		abilities: { 0: "Serene Grace", 1: "Run Away", H: "Rattled" },
+		passive: "Unaware",
 		tier: "OU",
 	},
 	dugtrio: {
 		types: ["Ground"],
 		baseStats: { hp: 35, atk: 100, def: 50, spa: 50, spd: 70, spe: 120 },
 		abilities: { 0: "Sand Veil", 1: "Arena Trap", H: "Sand Force" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			astonish: "9L7",
@@ -15953,6 +16291,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Steel"],
 		baseStats: { hp: 35, atk: 100, def: 60, spa: 50, spd: 70, spe: 110 },
 		abilities: { 0: "Sand Veil", 1: "Tangling Hair", H: "Sand Force" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			astonish: "9L7",
@@ -15994,6 +16333,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 100, atk: 70, def: 70, spa: 65, spd: 65, spe: 45 },
 		abilities: { 0: "Serene Grace", 1: "Run Away", H: "Rattled" },
+		passive: "Unaware",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -16109,6 +16449,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 65, atk: 40, def: 50, spa: 125, spd: 60, spe: 30 },
 		abilities: { 0: "Overcoat", 1: "Magic Guard", H: "Regenerator" },
+		passive: "Psychic Surge",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9L46",
@@ -16141,6 +16482,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Dragon"],
 		baseStats: { hp: 70, atk: 95, def: 115, spa: 120, spd: 50, spe: 85 },
 		abilities: { 0: "Light Metal", 1: "Heavy Metal", H: "Stalwart" },
+		passive: "Filter",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -16214,6 +16556,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Dragon"],
 		baseStats: { hp: 100, atk: 110, def: 120, spa: 160, spd: 85, spe: 60 },
 		abilities: { 0: "Analytic" },
+		passive: "Filter",
 		tier: "OU",
 		gmax: true,
 	},
@@ -16221,6 +16564,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 58, atk: 109, def: 112, spa: 48, spd: 48, spe: 109 },
 		abilities: { 0: "Swarm", 1: "Hustle", H: "Truant" },
+		passive: "Compound Eyes",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -16293,6 +16637,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 40, atk: 70, def: 130, spa: 60, spd: 130, spe: 25 },
 		abilities: { 0: "Pressure", H: "Frisk" },
+		passive: "Unnerve",
 		tier: "NFE",
 		learnset: {
 			astonish: "9L1",
@@ -16341,6 +16686,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 45, atk: 100, def: 135, spa: 65, spd: 135, spe: 45 },
 		abilities: { 0: "Pressure", H: "Frisk" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -16379,6 +16725,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 20, atk: 40, def: 90, spa: 30, spd: 90, spe: 25 },
 		abilities: { 0: "Levitate", H: "Frisk" },
+		passive: "Unnerve",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -16461,6 +16808,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 60, atk: 50, def: 70, spa: 50, spd: 90, spe: 65 },
 		abilities: { 0: "Shield Dust", H: "Compound Eyes" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -16524,6 +16872,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Rock"],
 		baseStats: { hp: 50, atk: 65, def: 85, spa: 35, spd: 35, spe: 55 },
 		abilities: { 0: "Sturdy", 1: "Shell Armor", H: "Weak Armor" },
+		passive: "Rocky Payload",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -16592,6 +16941,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 65, atk: 85, def: 70, spa: 75, spd: 70, spe: 40 },
 		abilities: { 0: "Levitate" },
+		passive: "Poison Heal",
 		tier: "NFE",
 		learnset: {
 			acid: "9L19",
@@ -16661,6 +17011,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 85, atk: 115, def: 80, spa: 105, spd: 80, spe: 50 },
 		abilities: { 0: "Levitate" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			acid: "9L19",
@@ -16722,12 +17073,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 85, atk: 145, def: 80, spa: 135, spd: 90, spe: 80 },
 		abilities: { 0: "Eelevate" },
+		passive: "Poison Heal",
 		tier: "OU",
 	},
 	eevee: {
 		types: ["Normal"],
 		baseStats: { hp: 55, atk: 55, def: 50, spa: 45, spd: 65, spe: 55 },
 		abilities: { 0: "Run Away", 1: "Adaptability", H: "Anticipation" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -16799,6 +17152,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 110, atk: 95, def: 70, spa: 90, spd: 85, spe: 85 },
 		abilities: { 0: "Protean" },
+		passive: "Fluffy",
 		tier: "OU",
 		gmax: true,
 	},
@@ -16806,6 +17160,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 75, atk: 80, def: 110, spa: 65, spd: 90, spe: 50 },
 		abilities: { 0: "Ice Face" },
+		passive: "Ice Scales",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -16872,12 +17227,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 75, atk: 80, def: 70, spa: 65, spd: 50, spe: 130 },
 		abilities: { 0: "Ice Face" },
+		passive: "Ice Scales",
 		tier: "OU",
 	},
 	ekans: {
 		types: ["Poison"],
 		baseStats: { hp: 35, atk: 60, def: 44, spa: 40, spd: 54, spe: 55 },
 		abilities: { 0: "Intimidate", 1: "Shed Skin", H: "Unnerve" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			acid: "9L20",
@@ -16967,6 +17324,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 60, atk: 50, def: 90, spa: 80, spd: 120, spe: 60 },
 		abilities: { 0: "Cotton Down", 1: "Regenerator", H: "Effect Spore" },
+		passive: "Seed Sower",
 		tier: "OU",
 		learnset: {
 			aromatherapy: "9L40",
@@ -16996,6 +17354,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 65, atk: 83, def: 57, spa: 95, spd: 85, spe: 105 },
 		abilities: { 0: "Static", H: "Vital Spirit" },
+		passive: "Sheer Force",
 		tier: "NFE",
 		learnset: {
 			bulkup: "9M",
@@ -17033,6 +17392,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 75, atk: 123, def: 67, spa: 95, spd: 85, spe: 95 },
 		abilities: { 0: "Motor Drive", H: "Vital Spirit" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			bulldoze: "9M",
@@ -17075,6 +17435,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 40, atk: 45, def: 40, spa: 65, spd: 40, spe: 65 },
 		abilities: { 0: "Static", 1: "Lightning Rod", H: "Minus" },
+		passive: "Ball Fetch",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -17146,6 +17507,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 50, def: 70, spa: 80, spd: 80, spe: 150 },
 		abilities: { 0: "Soundproof", 1: "Static", H: "Aftermath" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			charge: "9L1",
@@ -17182,6 +17544,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Grass"],
 		baseStats: { hp: 60, atk: 50, def: 70, spa: 80, spd: 80, spe: 150 },
 		abilities: { 0: "Soundproof", 1: "Static", H: "Aftermath" },
+		passive: "Magic Guard",
 		tier: "OU",
 		learnset: {
 			appleacid: "9M",
@@ -17219,6 +17582,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 45, atk: 63, def: 37, spa: 65, spd: 55, spe: 95 },
 		abilities: { 0: "Static", H: "Vital Spirit" },
+		passive: "Sheer Force",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -17300,6 +17664,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 55, atk: 55, def: 55, spa: 85, spd: 55, spe: 30 },
 		abilities: { 0: "Telepathy", 1: "Synchronize", H: "Analytic" },
+		passive: "Beads of Ruin",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -17385,6 +17750,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 110, atk: 123, def: 65, spa: 100, spd: 65, spe: 65 },
 		abilities: { 0: "Blaze", H: "Reckless" },
+		passive: "Rock Head",
 		tier: "OU",
 		learnset: {
 			armthrust: "9L17",
@@ -17428,12 +17794,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 110, atk: 148, def: 75, spa: 110, spd: 110, spe: 75 },
 		abilities: { 0: "Mold Breaker" },
+		passive: "Magic Guard",
 		tier: "OU",
 	},
 	emolga: {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 55, atk: 75, def: 60, spa: 75, spd: 60, spe: 103 },
 		abilities: { 0: "Static", H: "Motor Drive" },
+		passive: "Serene Grace",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L30",
@@ -17509,6 +17877,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Steel"],
 		baseStats: { hp: 84, atk: 86, def: 88, spa: 111, spd: 101, spe: 60 },
 		abilities: { 0: "Torrent", H: "Competitive" },
+		passive: "Drizzle",
 		tier: "OU",
 		learnset: {
 			aircutter: "9M",
@@ -17562,6 +17931,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Flying"],
 		baseStats: { hp: 74, atk: 115, def: 70, spa: 135, spd: 80, spe: 106 },
 		abilities: { 0: "Cute Charm", H: "Contrary" },
+		passive: "Cloud Nine",
 		tier: "OU",
 		learnset: {
 			aeroblast: "9M",
@@ -17632,12 +18002,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Flying"],
 		baseStats: { hp: 74, atk: 115, def: 110, spa: 135, spd: 100, spe: 46 },
 		abilities: { 0: "Overcoat" },
+		passive: "Fairy Aura",
 		tier: "OU",
 	},
 	entei: {
 		types: ["Fire"],
 		baseStats: { hp: 115, atk: 115, def: 85, spa: 90, spd: 75, spe: 100 },
 		abilities: { 0: "Pressure", H: "Inner Focus" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -17724,6 +18096,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 70, atk: 135, def: 105, spa: 60, spd: 105, spe: 20 },
 		abilities: { 0: "Swarm", 1: "Shell Armor", H: "Overcoat" },
+		passive: "Quick Draw",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L17",
@@ -17765,6 +18138,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 95, atk: 60, def: 60, spa: 101, spd: 60, spe: 105 },
 		abilities: { 0: "Opportunist", 1: "Frisk", H: "Speed Boost" },
+		passive: "Dazzling",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -17808,6 +18182,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 65, atk: 65, def: 60, spa: 130, spd: 95, spe: 110 },
 		abilities: { 0: "Synchronize", H: "Magic Bounce" },
+		passive: "Magician",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -17866,6 +18241,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 62, atk: 48, def: 54, spa: 63, spd: 60, spe: 68 },
 		abilities: { 0: "Keen Eye", 1: "Infiltrator", H: "Own Tempo" },
+		passive: "Fluffy",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -17946,6 +18322,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dragon"],
 		baseStats: { hp: 140, atk: 85, def: 95, spa: 145, spd: 95, spe: 130 },
 		abilities: { 0: "Pressure" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 		learnset: {
 			agility: "9L1",
@@ -18016,12 +18393,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dragon"],
 		baseStats: { hp: 255, atk: 115, def: 250, spa: 125, spd: 250, spe: 130 },
 		abilities: { 0: "Pressure" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 	},
 	excadrill: {
 		types: ["Ground", "Steel"],
 		baseStats: { hp: 110, atk: 135, def: 60, spa: 50, spd: 65, spe: 88 },
 		abilities: { 0: "Sand Rush", 1: "Sand Force", H: "Mold Breaker" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			brutalswing: "9M",
@@ -18063,12 +18442,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Steel"],
 		baseStats: { hp: 110, atk: 165, def: 100, spa: 65, spd: 65, spe: 103 },
 		abilities: { 0: "Piercing Drill" },
+		passive: "Mold Breaker",
 		tier: "OU",
 	},
 	exeggcute: {
 		types: ["Grass", "Psychic"],
 		baseStats: { hp: 60, atk: 40, def: 80, spa: 60, spd: 45, spe: 40 },
 		abilities: { 0: "Chlorophyll", H: "Harvest" },
+		passive: "Ripen",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -18153,6 +18534,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Psychic"],
 		baseStats: { hp: 95, atk: 95, def: 85, spa: 125, spd: 75, spe: 55 },
 		abilities: { 0: "Chlorophyll", H: "Harvest" },
+		passive: "Ripen",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -18208,6 +18590,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 95, atk: 105, def: 85, spa: 125, spd: 75, spe: 45 },
 		abilities: { 0: "Frisk", H: "Harvest" },
+		passive: "Unburden",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -18273,6 +18656,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 104, atk: 91, def: 63, spa: 91, spd: 73, spe: 68 },
 		abilities: { 0: "Soundproof", H: "Scrappy" },
+		passive: "Punk Rock",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -18314,6 +18698,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 65, atk: 100, def: 100, spa: 70, spd: 60, spe: 75 },
 		abilities: { 0: "Battle Armor", H: "Defiant" },
+		passive: "Dauntless Shield",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -18388,12 +18773,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 65, atk: 135, def: 135, spa: 70, spd: 65, spe: 100 },
 		abilities: { 0: "Defiant" },
+		passive: "Dauntless Shield",
 		tier: "OU",
 	},
 	farfetchd: {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 52, atk: 90, def: 55, spa: 58, spd: 62, spe: 60 },
 		abilities: { 0: "Keen Eye", 1: "Inner Focus", H: "Defiant" },
+		passive: "Sniper",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L37",
@@ -18482,6 +18869,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 52, atk: 95, def: 55, spa: 58, spd: 62, spe: 55 },
 		abilities: { 0: "Steadfast", H: "Scrappy" },
+		passive: "Stakeout",
 		tier: "LC",
 		learnset: {
 			assurance: "9M",
@@ -18543,6 +18931,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Psychic"],
 		baseStats: { hp: 120, atk: 90, def: 70, spa: 110, spd: 70, spe: 60 },
 		abilities: { 0: "Cud Chew", 1: "Armor Tail", H: "Sap Sipper" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			agility: "9L23",
@@ -18576,6 +18965,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 65, atk: 90, def: 65, spa: 61, spd: 61, spe: 100 },
 		abilities: { 0: "Keen Eye", H: "Sniper" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L15",
@@ -18606,6 +18996,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 20, atk: 15, def: 20, spa: 10, spd: 55, spe: 80 },
 		abilities: { 0: "Swift Swim", 1: "Oblivious", H: "Adaptability" },
+		passive: "Multiscale",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -18661,6 +19052,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 40, atk: 45, def: 40, spa: 62, spd: 60, spe: 60 },
 		abilities: { 0: "Blaze", H: "Magician" },
+		passive: "Neuroforce",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -18741,6 +19133,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 85, atk: 105, def: 100, spa: 79, spd: 83, spe: 78 },
 		abilities: { 0: "Torrent", H: "Sheer Force" },
+		passive: "Strong Jaw",
 		tier: "OU",
 		learnset: {
 			agility: "9L1",
@@ -18790,12 +19183,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dragon"],
 		baseStats: { hp: 85, atk: 160, def: 125, spa: 89, spd: 93, spe: 78 },
 		abilities: { 0: "Dragonize" },
+		passive: "Strong Jaw",
 		tier: "OU",
 	},
 	ferroseed: {
 		types: ["Grass", "Steel"],
 		baseStats: { hp: 44, atk: 50, def: 91, spa: 24, spd: 86, spe: 10 },
 		abilities: { 0: "Iron Barbs", H: "Anticipation" },
+		passive: "Rough Skin",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -18866,6 +19261,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Steel"],
 		baseStats: { hp: 74, atk: 94, def: 131, spa: 54, spd: 116, spe: 20 },
 		abilities: { 0: "Iron Barbs", H: "Anticipation" },
+		passive: "Rough Skin",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -18908,6 +19304,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Fairy"],
 		baseStats: { hp: 88, atk: 91, def: 82, spa: 70, spd: 125, spe: 99 },
 		abilities: { 0: "Toxic Chain", H: "Technician" },
+		passive: "Pixilate",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -18987,6 +19384,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 37, atk: 55, def: 70, spa: 30, spd: 55, spe: 65 },
 		abilities: { 0: "Own Tempo", H: "Klutz" },
+		passive: "Water Absorb",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -19048,6 +19446,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 70, atk: 45, def: 40, spa: 45, spd: 40, spe: 75 },
 		abilities: { 0: "Water Veil" },
+		passive: "Friend Guard",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L29",
@@ -19107,6 +19506,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 49, atk: 49, def: 56, spa: 49, spd: 61, spe: 66 },
 		abilities: { 0: "Swift Swim", 1: "Storm Drain", H: "Water Veil" },
+		passive: "Water Bubble",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -19183,6 +19583,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 70, atk: 55, def: 55, spa: 80, spd: 60, spe: 45 },
 		abilities: { 0: "Static", H: "Plus" },
+		passive: "Electromorphosis",
 		tier: "NFE",
 		learnset: {
 			brickbreak: "9M",
@@ -19225,6 +19626,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 44, atk: 38, def: 39, spa: 61, spd: 79, spe: 42 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -19299,30 +19701,35 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 44, atk: 38, def: 39, spa: 61, spd: 79, spe: 42 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "LC",
 	},
 	flabebeorange: {
 		types: ["Fairy"],
 		baseStats: { hp: 44, atk: 38, def: 39, spa: 61, spd: 79, spe: 42 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "LC",
 	},
 	flabebewhite: {
 		types: ["Fairy"],
 		baseStats: { hp: 44, atk: 38, def: 39, spa: 61, spd: 79, spe: 42 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "LC",
 	},
 	flabebeyellow: {
 		types: ["Fairy"],
 		baseStats: { hp: 44, atk: 38, def: 39, spa: 61, spd: 79, spe: 42 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "LC",
 	},
 	flamigo: {
 		types: ["Flying", "Fighting"],
 		baseStats: { hp: 82, atk: 115, def: 74, spa: 75, spd: 64, spe: 90 },
 		abilities: { 0: "Scrappy", 1: "Tangled Feet", H: "Costar" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -19392,6 +19799,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 70, atk: 110, def: 80, spa: 95, spd: 60, spe: 70 },
 		abilities: { 0: "Ripen", 1: "Gluttony", H: "Hustle" },
+		passive: "No Guard",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L4",
@@ -19456,6 +19864,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 100, atk: 125, def: 90, spa: 105, spd: 70, spe: 95 },
 		abilities: { 0: "Hustle" },
+		passive: "No Guard",
 		tier: "OU",
 		gmax: true,
 	},
@@ -19463,6 +19872,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 65, atk: 130, def: 60, spa: 95, spd: 110, spe: 65 },
 		abilities: { 0: "Flash Fire", H: "Guts" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L9",
@@ -19511,6 +19921,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 62, atk: 73, def: 55, spa: 56, spd: 52, spe: 84 },
 		abilities: { 0: "Flame Body", H: "Gale Wings" },
+		passive: "Magic Guard",
 		tier: "NFE",
 		learnset: {
 			acrobatics: "9L22",
@@ -19548,6 +19959,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 45, atk: 50, def: 43, spa: 40, spd: 38, spe: 62 },
 		abilities: { 0: "Big Pecks", H: "Gale Wings" },
+		passive: "Flame Body",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L20",
@@ -19616,6 +20028,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 30, atk: 35, def: 30, spa: 55, spd: 30, spe: 75 },
 		abilities: { 0: "Anticipation", 1: "Frisk", H: "Speed Boost" },
+		passive: "Dazzling",
 		tier: "LC",
 		learnset: {
 			agility: "9L29",
@@ -19676,6 +20089,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 85, atk: 105, def: 55, spa: 85, spd: 50, spe: 115 },
 		abilities: { 0: "Swift Swim", H: "Water Veil" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			agility: "9L29",
@@ -19722,6 +20136,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 54, atk: 45, def: 47, spa: 75, spd: 98, spe: 52 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "NFE",
 		learnset: {
 			aromatherapy: "9L30",
@@ -19757,12 +20172,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 54, atk: 45, def: 47, spa: 75, spd: 98, spe: 52 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "NFE",
 	},
 	floetteeternal: {
 		types: ["Fairy"],
 		baseStats: { hp: 74, atk: 65, def: 67, spa: 125, spd: 128, spe: 92 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Magic Guard",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -19844,30 +20261,35 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 74, atk: 85, def: 87, spa: 155, spd: 148, spe: 102 },
 		abilities: { 0: "Fairy Aura" },
+		passive: "Magic Guard",
 		tier: "OU",
 	},
 	floetteorange: {
 		types: ["Fairy"],
 		baseStats: { hp: 54, atk: 45, def: 47, spa: 75, spd: 98, spe: 52 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "NFE",
 	},
 	floettewhite: {
 		types: ["Fairy"],
 		baseStats: { hp: 54, atk: 45, def: 47, spa: 75, spd: 98, spe: 52 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "NFE",
 	},
 	floetteyellow: {
 		types: ["Fairy"],
 		baseStats: { hp: 54, atk: 45, def: 47, spa: 75, spd: 98, spe: 52 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "NFE",
 	},
 	floragato: {
 		types: ["Grass"],
 		baseStats: { hp: 61, atk: 80, def: 63, spa: 60, spd: 63, spe: 83 },
 		abilities: { 0: "Overgrow", H: "Protean" },
+		passive: "Magician",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9M",
@@ -19899,6 +20321,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 78, atk: 65, def: 68, spa: 112, spd: 154, spe: 75 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "OU",
 		learnset: {
 			aromatherapy: "9L30",
@@ -19937,30 +20360,35 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 78, atk: 65, def: 68, spa: 112, spd: 154, spe: 75 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "OU",
 	},
 	florgesorange: {
 		types: ["Fairy"],
 		baseStats: { hp: 78, atk: 65, def: 68, spa: 112, spd: 154, spe: 75 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "OU",
 	},
 	florgeswhite: {
 		types: ["Fairy"],
 		baseStats: { hp: 78, atk: 65, def: 68, spa: 112, spd: 154, spe: 75 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "OU",
 	},
 	florgesyellow: {
 		types: ["Fairy"],
 		baseStats: { hp: 78, atk: 65, def: 68, spa: 112, spd: 154, spe: 75 },
 		abilities: { 0: "Flower Veil", H: "Symbiosis" },
+		passive: "Grassy Surge",
 		tier: "OU",
 	},
 	fluttermane: {
 		types: ["Ghost", "Fairy"],
 		baseStats: { hp: 55, atk: 55, def: 55, spa: 135, spd: 135, spe: 135 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Dazzling",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -20026,6 +20454,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Dragon"],
 		baseStats: { hp: 80, atk: 100, def: 80, spa: 80, spd: 80, spe: 100 },
 		abilities: { 0: "Levitate" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -20083,6 +20512,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 40, atk: 55, def: 35, spa: 50, spd: 35, spe: 35 },
 		abilities: { 0: "Leaf Guard", H: "Contrary" },
+		passive: "Sharpness",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -20152,6 +20582,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 69, atk: 55, def: 45, spa: 55, spd: 55, spe: 15 },
 		abilities: { 0: "Effect Spore", H: "Regenerator" },
+		passive: "Mycelium Might",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -20215,6 +20646,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 75, atk: 90, def: 140, spa: 60, spd: 60, spe: 40 },
 		abilities: { 0: "Sturdy", H: "Overcoat" },
+		passive: "Iron Barbs",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -20266,6 +20698,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 66, atk: 117, def: 70, spa: 40, spd: 50, spe: 67 },
 		abilities: { 0: "Rivalry", 1: "Mold Breaker", H: "Unnerve" },
+		passive: "Sharpness",
 		tier: "NFE",
 		learnset: {
 			assurance: "9L9",
@@ -20300,6 +20733,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ice"],
 		baseStats: { hp: 65, atk: 75, def: 45, spa: 35, spd: 45, spe: 55 },
 		abilities: { 0: "Thermal Exchange", H: "Ice Body" },
+		passive: "Heatproof",
 		tier: "LC",
 		learnset: {
 			aquatail: "9M",
@@ -20351,6 +20785,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ghost"],
 		baseStats: { hp: 55, atk: 40, def: 50, spa: 65, spd: 85, spe: 40 },
 		abilities: { 0: "Water Absorb", 1: "Cursed Body", H: "Damp" },
+		passive: "Poison Heal",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -20427,6 +20862,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 41, atk: 56, def: 40, spa: 62, spd: 44, spe: 71 },
 		abilities: { 0: "Torrent", H: "Protean" },
+		passive: "Stakeout",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -20506,6 +20942,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 54, atk: 63, def: 52, spa: 83, spd: 56, spe: 97 },
 		abilities: { 0: "Torrent", H: "Protean" },
+		passive: "Stakeout",
 		tier: "NFE",
 		learnset: {
 			bounce: "9L45",
@@ -20538,6 +20975,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Ghost"],
 		baseStats: { hp: 70, atk: 80, def: 70, spa: 80, spd: 70, spe: 110 },
 		abilities: { 0: "Snow Cloak", H: "Cursed Body" },
+		passive: "Dazzling",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -20600,12 +21038,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Ghost"],
 		baseStats: { hp: 70, atk: 80, def: 70, spa: 140, spd: 100, spe: 120 },
 		abilities: { 0: "Snow Warning" },
+		passive: "Queenly Majesty",
 		tier: "OU",
 	},
 	frosmoth: {
 		types: ["Ice", "Bug"],
 		baseStats: { hp: 70, atk: 65, def: 60, spa: 125, spd: 90, spe: 65 },
 		abilities: { 0: "Shield Dust", H: "Ice Scales" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -20660,6 +21100,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 67, atk: 45, def: 59, spa: 63, spd: 40, spe: 36 },
 		abilities: { 0: "Blaze", H: "Unaware" },
+		passive: "Flame Body",
 		tier: "LC",
 		learnset: {
 			astralbarrage: "9M",
@@ -20720,6 +21161,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -20791,60 +21233,70 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfroudebutante: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfroudiamond: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfrouheart: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfroukabuki: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfroulareine: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfroumatron: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfroupharaoh: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furfroustar: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 80, def: 60, spa: 65, spd: 90, spe: 102 },
 		abilities: { 0: "Fur Coat" },
+		passive: "Fluffy",
 		tier: "OU",
 	},
 	furret: {
 		types: ["Normal"],
 		baseStats: { hp: 85, atk: 76, def: 64, spa: 45, spd: 55, spe: 90 },
 		abilities: { 0: "Run Away", 1: "Keen Eye", H: "Frisk" },
+		passive: "Pickup",
 		tier: "OU",
 		learnset: {
 			agility: "9L1",
@@ -20882,6 +21334,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 68, atk: 90, def: 65, spa: 50, spd: 55, spe: 82 },
 		abilities: { 0: "Sand Veil", H: "Rough Skin" },
+		passive: "Arena Trap",
 		tier: "NFE",
 		learnset: {
 			bite: "9L27",
@@ -20911,6 +21364,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fighting"],
 		baseStats: { hp: 68, atk: 125, def: 65, spa: 65, spd: 115, spe: 80 },
 		abilities: { 0: "Steadfast", 1: "Sharpness", H: "Justified" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L17",
@@ -20985,12 +21439,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fighting"],
 		baseStats: { hp: 68, atk: 165, def: 95, spa: 65, spd: 115, spe: 110 },
 		abilities: { 0: "Inner Focus" },
+		passive: "Sharpness",
 		tier: "OU",
 	},
 	galvantula: {
 		types: ["Bug", "Electric"],
 		baseStats: { hp: 70, atk: 77, def: 60, spa: 97, spd: 60, spe: 108 },
 		abilities: { 0: "Compound Eyes", 1: "Unnerve", H: "Swarm" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -21025,6 +21481,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 80, atk: 95, def: 82, spa: 60, spd: 82, spe: 75 },
 		abilities: { 0: "Stench", 1: "Weak Armor", H: "Aftermath" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L6",
@@ -21072,6 +21529,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Steel"],
 		baseStats: { hp: 115, atk: 121, def: 102, spa: 81, spd: 102, spe: 53 },
 		abilities: { 0: "Toxic Debris" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 		gmax: true,
 	},
@@ -21079,6 +21537,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 },
 		abilities: { 0: "Sand Veil", H: "Rough Skin" },
+		passive: "Arena Trap",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -21121,18 +21580,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 108, atk: 170, def: 115, spa: 120, spd: 95, spe: 92 },
 		abilities: { 0: "Sand Force" },
+		passive: "Mold Breaker",
 		tier: "OU",
 	},
 	garchompmegaz: {
 		types: ["Dragon"],
 		baseStats: { hp: 108, atk: 130, def: 85, spa: 141, spd: 85, spe: 151 },
 		abilities: { 0: "Levitate" },
+		passive: "Intimidate",
 		tier: "OU",
 	},
 	gardevoir: {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 68, atk: 65, def: 65, spa: 125, spd: 115, spe: 80 },
 		abilities: { 0: "Synchronize", 1: "Trace", H: "Telepathy" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -21181,12 +21643,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 68, atk: 85, def: 65, spa: 165, spd: 135, spe: 100 },
 		abilities: { 0: "Pixilate" },
+		passive: "Psychic Surge",
 		tier: "OU",
 	},
 	garganacl: {
 		types: ["Rock"],
 		baseStats: { hp: 100, atk: 100, def: 130, spa: 45, spd: 90, spe: 35 },
 		abilities: { 0: "Purifying Salt", 1: "Sturdy", H: "Clear Body" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			avalanche: "9M",
@@ -21227,6 +21691,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Poison"],
 		baseStats: { hp: 30, atk: 35, def: 30, spa: 100, spd: 35, spe: 80 },
 		abilities: { 0: "Levitate" },
+		passive: "Prankster",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -21317,6 +21782,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 111, atk: 83, def: 68, spa: 92, spd: 82, spe: 39 },
 		abilities: { 0: "Sticky Hold", 1: "Storm Drain", H: "Sand Force" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L22",
@@ -21357,6 +21823,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 71, atk: 120, def: 95, spa: 120, spd: 95, spe: 99 },
 		abilities: { 0: "Download" },
+		passive: "Heatproof",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -21447,30 +21914,35 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 71, atk: 120, def: 95, spa: 120, spd: 95, spe: 99 },
 		abilities: { 0: "Download" },
+		passive: "Heatproof",
 		tier: "OU",
 	},
 	genesectchill: {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 71, atk: 120, def: 95, spa: 120, spd: 95, spe: 99 },
 		abilities: { 0: "Download" },
+		passive: "Heatproof",
 		tier: "OU",
 	},
 	genesectdouse: {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 71, atk: 120, def: 95, spa: 120, spd: 95, spe: 99 },
 		abilities: { 0: "Download" },
+		passive: "Heatproof",
 		tier: "OU",
 	},
 	genesectshock: {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 71, atk: 120, def: 95, spa: 120, spd: 95, spe: 99 },
 		abilities: { 0: "Download" },
+		passive: "Heatproof",
 		tier: "OU",
 	},
 	gengar: {
 		types: ["Ghost", "Poison"],
 		baseStats: { hp: 60, atk: 65, def: 60, spa: 130, spd: 75, spe: 110 },
 		abilities: { 0: "Cursed Body" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -21520,6 +21992,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Poison"],
 		baseStats: { hp: 150, atk: 50, def: 65, spa: 150, spd: 85, spe: 100 },
 		abilities: { 0: "Shadow Tag" },
+		passive: "Regenerator",
 		tier: "OU",
 		gmax: true,
 	},
@@ -21527,12 +22000,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Poison"],
 		baseStats: { hp: 60, atk: 65, def: 80, spa: 170, spd: 95, spe: 130 },
 		abilities: { 0: "Shadow Tag" },
+		passive: "Unnerve",
 		tier: "OU",
 	},
 	geodude: {
 		types: ["Rock", "Ground"],
 		baseStats: { hp: 40, atk: 80, def: 100, spa: 30, spd: 30, spe: 20 },
 		abilities: { 0: "Rock Head", 1: "Sturdy", H: "Sand Veil" },
+		passive: "Dry Skin",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9M",
@@ -21614,6 +22089,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Electric"],
 		baseStats: { hp: 40, atk: 80, def: 100, spa: 30, spd: 30, spe: 20 },
 		abilities: { 0: "Magnet Pull", 1: "Sturdy", H: "Galvanize" },
+		passive: "Dry Skin",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -21700,6 +22176,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ghost"],
 		baseStats: { hp: 87, atk: 60, def: 95, spa: 133, spd: 91, spe: 84 },
 		abilities: { 0: "Good as Gold" },
+		passive: "Honey Gather",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -21749,6 +22226,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 58, atk: 70, def: 45, spa: 40, spd: 45, spe: 42 },
 		abilities: { 0: "Sand Veil", H: "Rough Skin" },
+		passive: "Arena Trap",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -21830,6 +22308,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 85, atk: 135, def: 130, spa: 60, spd: 80, spe: 25 },
 		abilities: { 0: "Sturdy", 1: "Sand Stream", H: "Sand Force" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -21864,6 +22343,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 45, atk: 30, def: 70, spa: 75, spd: 70, spe: 10 },
 		abilities: { 0: "Rattled" },
+		passive: "Honey Gather",
 		tier: "LC",
 		learnset: {
 			astonish: "9L1",
@@ -21898,12 +22378,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 45, atk: 30, def: 25, spa: 75, spd: 45, spe: 80 },
 		abilities: { 0: "Run Away" },
+		passive: "Honey Gather",
 		tier: "LC",
 	},
 	girafarig: {
 		types: ["Normal", "Psychic"],
 		baseStats: { hp: 70, atk: 80, def: 65, spa: 90, spd: 65, spe: 85 },
 		abilities: { 0: "Inner Focus", 1: "Early Bird", H: "Sap Sipper" },
+		passive: "Parental Bond",
 		tier: "LC",
 		learnset: {
 			agility: "9L23",
@@ -22013,6 +22495,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Dragon"],
 		baseStats: { hp: 150, atk: 100, def: 120, spa: 100, spd: 120, spe: 90 },
 		abilities: { 0: "Pressure", H: "Telepathy" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -22114,12 +22597,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Dragon"],
 		baseStats: { hp: 150, atk: 120, def: 100, spa: 120, spd: 100, spe: 90 },
 		abilities: { 0: "Levitate" },
+		passive: "Shadow Shield",
 		tier: "OU",
 	},
 	glaceon: {
 		types: ["Ice"],
 		baseStats: { hp: 65, atk: 60, def: 110, spa: 130, spd: 95, spe: 65 },
 		abilities: { 0: "Snow Cloak", H: "Ice Body" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -22168,6 +22653,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 80, atk: 80, def: 80, spa: 80, spd: 80, spe: 80 },
 		abilities: { 0: "Inner Focus", 1: "Ice Body", H: "Moody" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -22216,12 +22702,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 80, atk: 120, def: 80, spa: 120, spd: 80, spe: 100 },
 		abilities: { 0: "Refrigerate" },
+		passive: "Moody",
 		tier: "OU",
 	},
 	glameow: {
 		types: ["Normal"],
 		baseStats: { hp: 49, atk: 55, def: 42, spa: 42, spd: 37, spe: 85 },
 		abilities: { 0: "Limber", 1: "Own Tempo", H: "Keen Eye" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L17",
@@ -22296,6 +22784,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 100, atk: 145, def: 130, spa: 65, spd: 110, spe: 30 },
 		abilities: { 0: "Chilling Neigh" },
+		passive: "Filter",
 		tier: "OU",
 		learnset: {
 			assurance: "9M",
@@ -22366,6 +22855,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Flying"],
 		baseStats: { hp: 65, atk: 75, def: 105, spa: 35, spd: 65, spe: 85 },
 		abilities: { 0: "Hyper Cutter", 1: "Sand Veil", H: "Immunity" },
+		passive: "Poison Touch",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L22",
@@ -22478,6 +22968,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Poison"],
 		baseStats: { hp: 48, atk: 35, def: 42, spa: 105, spd: 60, spe: 60 },
 		abilities: { 0: "Toxic Debris", H: "Corrosion" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			acidarmor: "9L41",
@@ -22535,6 +23026,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Poison"],
 		baseStats: { hp: 83, atk: 55, def: 90, spa: 130, spd: 81, spe: 86 },
 		abilities: { 0: "Toxic Debris", H: "Corrosion" },
+		passive: "Tera Shell",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L44",
@@ -22569,12 +23061,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Poison"],
 		baseStats: { hp: 83, atk: 90, def: 105, spa: 150, spd: 96, spe: 101 },
 		abilities: { 0: "Adaptability" },
+		passive: "Tera Shell",
 		tier: "OU",
 	},
 	gliscor: {
 		types: ["Ground", "Flying"],
 		baseStats: { hp: 75, atk: 95, def: 125, spa: 45, spd: 75, spe: 95 },
 		abilities: { 0: "Hyper Cutter", 1: "Sand Veil", H: "Poison Heal" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L22",
@@ -22612,6 +23106,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 60, atk: 65, def: 70, spa: 85, spd: 75, spe: 40 },
 		abilities: { 0: "Chlorophyll", H: "Stench" },
+		passive: "Triage",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L1",
@@ -22644,6 +23139,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 123, atk: 100, def: 62, spa: 97, spd: 81, spe: 68 },
 		abilities: { 0: "Sap Sipper", H: "Grass Pelt" },
+		passive: "Seed Sower",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L1",
@@ -22680,6 +23176,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Flying"],
 		baseStats: { hp: 75, atk: 80, def: 70, spa: 65, spd: 75, spe: 90 },
 		abilities: { 0: "Inner Focus", H: "Infiltrator" },
+		passive: "Intimidate",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L1",
@@ -22713,6 +23210,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 45, atk: 67, def: 60, spa: 35, spd: 50, spe: 63 },
 		abilities: { 0: "Swift Swim", 1: "Water Veil", H: "Lightning Rod" },
+		passive: "Multiscale",
 		tier: "LC",
 		learnset: {
 			agility: "9L29",
@@ -22788,6 +23286,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 80, atk: 82, def: 78, spa: 95, spd: 80, spe: 85 },
 		abilities: { 0: "Damp", 1: "Cloud Nine", H: "Swift Swim" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L36",
@@ -22825,6 +23324,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Ground"],
 		baseStats: { hp: 80, atk: 120, def: 130, spa: 55, spd: 65, spe: 45 },
 		abilities: { 0: "Rock Head", 1: "Sturdy", H: "Sand Veil" },
+		passive: "Dry Skin",
 		tier: "OU",
 		learnset: {
 			bide: "9L8",
@@ -22863,6 +23363,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Electric"],
 		baseStats: { hp: 80, atk: 120, def: 130, spa: 55, spd: 65, spe: 45 },
 		abilities: { 0: "Magnet Pull", 1: "Sturdy", H: "Galvanize" },
+		passive: "Dry Skin",
 		tier: "OU",
 		learnset: {
 			bide: "9L8",
@@ -22905,6 +23406,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Ghost"],
 		baseStats: { hp: 59, atk: 74, def: 50, spa: 35, spd: 50, spe: 35 },
 		abilities: { 0: "Iron Fist", 1: "Klutz", H: "No Guard" },
+		passive: "Shadow Shield",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -23002,6 +23504,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Water"],
 		baseStats: { hp: 75, atk: 125, def: 140, spa: 60, spd: 90, spe: 40 },
 		abilities: { 0: "Emergency Exit", H: "Anticipation" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -23073,12 +23576,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 75, atk: 150, def: 175, spa: 70, spd: 120, spe: 40 },
 		abilities: { 0: "Tough Claws" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	golurk: {
 		types: ["Ground", "Ghost"],
 		baseStats: { hp: 89, atk: 124, def: 80, spa: 55, spd: 80, spe: 55 },
 		abilities: { 0: "Iron Fist", 1: "Klutz", H: "No Guard" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -23126,12 +23631,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Ghost"],
 		baseStats: { hp: 89, atk: 159, def: 105, spa: 70, spd: 105, spe: 55 },
 		abilities: { 0: "Unseen Fist" },
+		passive: "Shadow Shield",
 		tier: "OU",
 	},
 	goodra: {
 		types: ["Dragon"],
 		baseStats: { hp: 90, atk: 100, def: 70, spa: 110, spd: 150, spe: 80 },
 		abilities: { 0: "Sap Sipper", 1: "Hydration", H: "Gooey" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -23194,6 +23701,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Dragon"],
 		baseStats: { hp: 80, atk: 100, def: 100, spa: 110, spd: 150, spe: 60 },
 		abilities: { 0: "Sap Sipper", 1: "Shell Armor", H: "Gooey" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -23250,6 +23758,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 45, atk: 50, def: 35, spa: 55, spd: 75, spe: 40 },
 		abilities: { 0: "Sap Sipper", 1: "Hydration", H: "Gooey" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			absorb: "9L5",
@@ -23308,6 +23817,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 84, def: 105, spa: 114, spd: 75, spe: 52 },
 		abilities: { 0: "Swift Swim", H: "Hydration" },
+		passive: "Arena Trap",
 		tier: "OU",
 		learnset: {
 			agility: "9L9",
@@ -23346,6 +23856,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 40, atk: 40, def: 60, spa: 40, spd: 60, spe: 10 },
 		abilities: { 0: "Cotton Down", 1: "Regenerator", H: "Effect Spore" },
+		passive: "Seed Sower",
 		tier: "LC",
 		learnset: {
 			aromatherapy: "9L32",
@@ -23396,6 +23907,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 45, atk: 30, def: 50, spa: 55, spd: 65, spe: 45 },
 		abilities: { 0: "Frisk", 1: "Competitive", H: "Shadow Tag" },
+		passive: "Unnerve",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -23487,6 +23999,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 70, atk: 55, def: 95, spa: 95, spd: 110, spe: 65 },
 		abilities: { 0: "Frisk", 1: "Competitive", H: "Shadow Tag" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -23526,6 +24039,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 60, atk: 45, def: 70, spa: 75, spd: 85, spe: 55 },
 		abilities: { 0: "Frisk", 1: "Competitive", H: "Shadow Tag" },
+		passive: "Unnerve",
 		tier: "NFE",
 		learnset: {
 			aurasphere: "9M",
@@ -23558,6 +24072,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Dragon"],
 		baseStats: { hp: 105, atk: 115, def: 121, spa: 65, spd: 93, spe: 91 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L1",
@@ -23635,6 +24150,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 65, atk: 90, def: 122, spa: 58, spd: 75, spe: 84 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Illuminate",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -23674,24 +24190,28 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 75, atk: 95, def: 122, spa: 58, spd: 75, spe: 69 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Well-Baked Body",
 		tier: "OU",
 	},
 	gourgeistsmall: {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 55, atk: 85, def: 122, spa: 58, spd: 75, spe: 99 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	gourgeistsuper: {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 85, atk: 100, def: 122, spa: 58, spd: 75, spe: 54 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Seed Sower",
 		tier: "OU",
 	},
 	grafaiai: {
 		types: ["Poison", "Normal"],
 		baseStats: { hp: 63, atk: 95, def: 65, spa: 80, spd: 72, spe: 110 },
 		abilities: { 0: "Unburden", 1: "Poison Touch", H: "Prankster" },
+		passive: "Corrosion",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L5",
@@ -23728,6 +24248,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 90, atk: 120, def: 75, spa: 60, spd: 60, spe: 45 },
 		abilities: { 0: "Intimidate", 1: "Quick Feet", H: "Rattled" },
+		passive: "Pixilate",
 		tier: "OU",
 		learnset: {
 			bite: "9L7",
@@ -23769,6 +24290,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 80, atk: 118, def: 90, spa: 70, spd: 80, spe: 42 },
 		abilities: { 0: "Limber", H: "Technician" },
+		passive: "Water Bubble",
 		tier: "OU",
 		learnset: {
 			bind: "9L10",
@@ -23808,6 +24330,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Ground"],
 		baseStats: { hp: 55, atk: 95, def: 115, spa: 45, spd: 45, spe: 35 },
 		abilities: { 0: "Rock Head", 1: "Sturdy", H: "Sand Veil" },
+		passive: "Dry Skin",
 		tier: "NFE",
 		learnset: {
 			bide: "9L8",
@@ -23845,6 +24368,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Electric"],
 		baseStats: { hp: 55, atk: 95, def: 115, spa: 45, spd: 45, spe: 35 },
 		abilities: { 0: "Magnet Pull", 1: "Sturdy", H: "Galvanize" },
+		passive: "Dry Skin",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9M",
@@ -23885,6 +24409,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Fighting"],
 		baseStats: { hp: 115, atk: 131, def: 131, spa: 53, spd: 53, spe: 87 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -23959,6 +24484,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 50, atk: 61, def: 60, spa: 30, spd: 55, spe: 34 },
 		abilities: { 0: "Pickup", H: "Fluffy" },
+		passive: "Unaware",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -24025,6 +24551,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 120, atk: 95, def: 95, spa: 55, spd: 75, spe: 20 },
 		abilities: { 0: "Cheek Pouch", H: "Gluttony" },
+		passive: "Harvest",
 		tier: "OU",
 		learnset: {
 			belch: "9L55",
@@ -24068,6 +24595,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 72, atk: 95, def: 67, spa: 103, spd: 71, spe: 122 },
 		abilities: { 0: "Torrent", H: "Protean" },
+		passive: "Stakeout",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L33",
@@ -24114,12 +24642,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 72, atk: 145, def: 67, spa: 153, spd: 71, spe: 132 },
 		abilities: { 0: "Battle Bond" },
+		passive: "Super Luck",
 		tier: "OU",
 	},
 	greninjabond: {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 72, atk: 95, def: 67, spa: 103, spd: 71, spe: 122 },
 		abilities: { 0: "Battle Bond" },
+		passive: "Stakeout",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -24221,12 +24751,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 72, atk: 125, def: 77, spa: 133, spd: 81, spe: 142 },
 		abilities: { 0: "Protean" },
+		passive: "Levitate",
 		tier: "OU",
 	},
 	grimer: {
 		types: ["Poison"],
 		baseStats: { hp: 80, atk: 80, def: 50, spa: 40, spd: 50, spe: 25 },
 		abilities: { 0: "Stench", 1: "Sticky Hold", H: "Poison Touch" },
+		passive: "Water Absorb",
 		tier: "LC",
 		learnset: {
 			acidarmor: "9L43",
@@ -24317,6 +24849,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dark"],
 		baseStats: { hp: 80, atk: 80, def: 50, spa: 40, spd: 50, spe: 25 },
 		abilities: { 0: "Poison Touch", 1: "Gluttony", H: "Power of Alchemy" },
+		passive: "Toxic Debris",
 		tier: "LC",
 		learnset: {
 			acidarmor: "9L43",
@@ -24421,6 +24954,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fairy"],
 		baseStats: { hp: 95, atk: 120, def: 65, spa: 95, spd: 75, spe: 60 },
 		abilities: { 0: "Prankster", 1: "Frisk", H: "Pickpocket" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			assurance: "9L16",
@@ -24470,6 +25004,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fairy"],
 		baseStats: { hp: 130, atk: 140, def: 75, spa: 105, spd: 90, spe: 70 },
 		abilities: { 0: "Prankster" },
+		passive: "Intimidate",
 		tier: "OU",
 		gmax: true,
 	},
@@ -24477,6 +25012,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 50, atk: 65, def: 50, spa: 40, spd: 40, spe: 65 },
 		abilities: { 0: "Overgrow", H: "Grassy Surge" },
+		passive: "Pickpocket",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -24546,6 +25082,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 75, atk: 89, def: 85, spa: 55, spd: 65, spe: 36 },
 		abilities: { 0: "Overgrow", H: "Shell Armor" },
+		passive: "Solid Rock",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L1",
@@ -24572,6 +25109,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 100, atk: 150, def: 140, spa: 100, spd: 90, spe: 90 },
 		abilities: { 0: "Drought" },
+		passive: "Mold Breaker",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -24682,12 +25220,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Fire"],
 		baseStats: { hp: 100, atk: 180, def: 160, spa: 150, spd: 90, spe: 90 },
 		abilities: { 0: "Desolate Land" },
+		passive: "Turboblaze",
 		tier: "OU",
 	},
 	grovyle: {
 		types: ["Grass"],
 		baseStats: { hp: 50, atk: 65, def: 45, spa: 85, spd: 65, spe: 95 },
 		abilities: { 0: "Overgrow", H: "Unburden" },
+		passive: "Tinted Lens",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L6",
@@ -24725,6 +25265,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 55, atk: 70, def: 45, spa: 70, spd: 50, spe: 60 },
 		abilities: { 0: "Intimidate", 1: "Flash Fire", H: "Justified" },
+		passive: "Fluffy",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -24803,6 +25344,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Rock"],
 		baseStats: { hp: 60, atk: 75, def: 45, spa: 65, spd: 50, spe: 55 },
 		abilities: { 0: "Intimidate", 1: "Flash Fire", H: "Rock Head" },
+		passive: "Reckless",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -24878,6 +25420,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 47, atk: 62, def: 45, spa: 55, spd: 45, spe: 46 },
 		abilities: { 0: "Swarm" },
+		passive: "Shield Dust",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L18",
@@ -24939,6 +25482,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 80, atk: 45, def: 65, spa: 90, spd: 110, spe: 80 },
 		abilities: { 0: "Thick Fat", 1: "Own Tempo", H: "Gluttony" },
+		passive: "Psychic Surge",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -25001,6 +25545,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 70, atk: 43, def: 53, spa: 43, spd: 53, spe: 40 },
 		abilities: { 0: "Liquid Ooze", 1: "Sticky Hold", H: "Gluttony" },
+		passive: "Earth Eater",
 		tier: "LC",
 		learnset: {
 			acidspray: "9L17",
@@ -25086,6 +25631,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 88, atk: 110, def: 60, spa: 55, spd: 60, spe: 45 },
 		abilities: { 0: "Stakeout", 1: "Strong Jaw", H: "Adaptability" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			bide: "9L16",
@@ -25130,6 +25676,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 85, atk: 105, def: 85, spa: 40, spd: 50, spe: 40 },
 		abilities: { 0: "Guts", 1: "Sheer Force", H: "Iron Fist" },
+		passive: "Rocky Payload",
 		tier: "NFE",
 		learnset: {
 			bide: "9L1",
@@ -25160,6 +25707,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Dragon"],
 		baseStats: { hp: 223, atk: 101, def: 53, spa: 97, spd: 53, spe: 43 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -25247,6 +25795,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Flying"],
 		baseStats: { hp: 95, atk: 125, def: 79, spa: 60, spd: 100, spe: 81 },
 		abilities: { 0: "Intimidate", H: "Moxie" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			aquatail: "9L30",
@@ -25348,12 +25897,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 95, atk: 155, def: 109, spa: 70, spd: 130, spe: 81 },
 		abilities: { 0: "Mold Breaker" },
+		passive: "Multiscale",
 		tier: "OU",
 	},
 	hakamoo: {
 		types: ["Dragon", "Fighting"],
 		baseStats: { hp: 55, atk: 75, def: 90, spa: 65, spd: 70, spe: 65 },
 		abilities: { 0: "Bulletproof", 1: "Soundproof", H: "Overcoat" },
+		passive: "Dauntless Shield",
 		tier: "NFE",
 		learnset: {
 			autotomize: "9L1",
@@ -25394,6 +25945,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 100, atk: 5, def: 5, spa: 15, spd: 65, spe: 30 },
 		abilities: { 0: "Natural Cure", 1: "Serene Grace", H: "Friend Guard" },
+		passive: "Hospitality",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -25469,6 +26021,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 144, atk: 120, def: 60, spa: 40, spd: 60, spe: 50 },
 		abilities: { 0: "Thick Fat", 1: "Guts", H: "Sheer Force" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			armthrust: "9L7",
@@ -25512,6 +26065,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 42, atk: 30, def: 45, spa: 56, spd: 53, spe: 39 },
 		abilities: { 0: "Healer", 1: "Anticipation", H: "Magic Bounce" },
+		passive: "Fairy Aura",
 		tier: "LC",
 		learnset: {
 			aromatherapy: "9L15",
@@ -25577,6 +26131,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 57, atk: 90, def: 95, spa: 136, spd: 103, spe: 29 },
 		abilities: { 0: "Healer", 1: "Anticipation", H: "Magic Bounce" },
+		passive: "Fairy Aura",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -25619,6 +26174,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 87, atk: 110, def: 110, spa: 146, spd: 118, spe: 39 },
 		abilities: { 0: "Magic Bounce" },
+		passive: "Fairy Aura",
 		tier: "OU",
 		gmax: true,
 	},
@@ -25626,6 +26182,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 57, atk: 40, def: 65, spa: 86, spd: 73, spe: 49 },
 		abilities: { 0: "Healer", 1: "Anticipation", H: "Magic Bounce" },
+		passive: "Fairy Aura",
 		tier: "NFE",
 		learnset: {
 			aromatherapy: "9L15",
@@ -25651,6 +26208,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Poison"],
 		baseStats: { hp: 45, atk: 50, def: 45, spa: 115, spd: 55, spe: 95 },
 		abilities: { 0: "Levitate" },
+		passive: "Prankster",
 		tier: "NFE",
 		learnset: {
 			aurasphere: "9M",
@@ -25689,6 +26247,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Flying"],
 		baseStats: { hp: 78, atk: 92, def: 75, spa: 74, spd: 63, spe: 118 },
 		abilities: { 0: "Limber", 1: "Unburden", H: "Mold Breaker" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -25799,12 +26358,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Flying"],
 		baseStats: { hp: 78, atk: 137, def: 100, spa: 74, spd: 93, spe: 118 },
 		abilities: { 0: "No Guard" },
+		passive: "Stamina",
 		tier: "OU",
 	},
 	haxorus: {
 		types: ["Dragon"],
 		baseStats: { hp: 76, atk: 147, def: 90, spa: 60, spd: 70, spe: 97 },
 		abilities: { 0: "Rivalry", 1: "Mold Breaker", H: "Unnerve" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			assurance: "9L9",
@@ -25848,6 +26409,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 85, atk: 97, def: 66, spa: 105, spd: 66, spe: 65 },
 		abilities: { 0: "Gluttony", 1: "Flash Fire", H: "White Smoke" },
+		passive: "Spicy Spray",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -25933,6 +26495,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Steel"],
 		baseStats: { hp: 91, atk: 90, def: 106, spa: 130, spd: 106, spe: 77 },
 		abilities: { 0: "Flash Fire", H: "Flame Body" },
+		passive: "Filter",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L12",
@@ -26026,12 +26589,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Steel"],
 		baseStats: { hp: 91, atk: 120, def: 106, spa: 175, spd: 141, spe: 67 },
 		abilities: { 0: "Water Compaction" },
+		passive: "Filter",
 		tier: "OU",
 	},
 	heliolisk: {
 		types: ["Electric", "Normal"],
 		baseStats: { hp: 62, atk: 55, def: 52, spa: 109, spd: 94, spe: 109 },
 		abilities: { 0: "Dry Skin", 1: "Sand Veil", H: "Solar Power" },
+		passive: "Flare Boost",
 		tier: "OU",
 		learnset: {
 			boomburst: "9M",
@@ -26078,6 +26643,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Normal"],
 		baseStats: { hp: 44, atk: 38, def: 33, spa: 61, spd: 43, spe: 70 },
 		abilities: { 0: "Dry Skin", 1: "Sand Veil", H: "Solar Power" },
+		passive: "Flare Boost",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -26149,6 +26715,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fighting"],
 		baseStats: { hp: 80, atk: 125, def: 75, spa: 40, spd: 95, spe: 85 },
 		abilities: { 0: "Swarm", 1: "Guts", H: "Moxie" },
+		passive: "Technician",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L13",
@@ -26246,12 +26813,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fighting"],
 		baseStats: { hp: 80, atk: 185, def: 115, spa: 40, spd: 105, spe: 75 },
 		abilities: { 0: "Skill Link" },
+		passive: "Technician",
 		tier: "OU",
 	},
 	herdier: {
 		types: ["Normal"],
 		baseStats: { hp: 65, atk: 80, def: 65, spa: 35, spd: 65, spe: 60 },
 		abilities: { 0: "Intimidate", 1: "Sand Rush", H: "Scrappy" },
+		passive: "Fur Coat",
 		tier: "NFE",
 		learnset: {
 			babydolleyes: "9L19",
@@ -26281,6 +26850,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 68, atk: 72, def: 78, spa: 38, spd: 42, spe: 32 },
 		abilities: { 0: "Sand Stream", H: "Sand Force" },
+		passive: "Unaware",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -26352,6 +26922,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 108, atk: 112, def: 118, spa: 68, spd: 72, spe: 47 },
 		abilities: { 0: "Sand Stream", H: "Sand Force" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			bite: "9L4",
@@ -26388,6 +26959,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 50, atk: 105, def: 79, spa: 35, spd: 110, spe: 76 },
 		abilities: { 0: "Keen Eye", 1: "Iron Fist", H: "Inner Focus" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			agility: "9L28",
@@ -26446,6 +27018,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 50, atk: 120, def: 53, spa: 35, spd: 110, spe: 87 },
 		abilities: { 0: "Limber", 1: "Reckless", H: "Unburden" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -26505,6 +27078,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 50, atk: 95, def: 95, spa: 35, spd: 110, spe: 70 },
 		abilities: { 0: "Intimidate", 1: "Technician", H: "Steadfast" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -26551,6 +27125,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Flying"],
 		baseStats: { hp: 100, atk: 125, def: 52, spa: 105, spd: 52, spe: 71 },
 		abilities: { 0: "Insomnia", 1: "Super Luck", H: "Moxie" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			aircutter: "9L1",
@@ -26590,6 +27165,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ghost"],
 		baseStats: { hp: 45, atk: 80, def: 100, spa: 35, spd: 37, spe: 28 },
 		abilities: { 0: "No Guard" },
+		passive: "Sharpness",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L12",
@@ -26652,6 +27228,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 106, atk: 130, def: 90, spa: 110, spd: 154, spe: 90 },
 		abilities: { 0: "Pressure", H: "Regenerator" },
+		passive: "Serene Grace",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -26759,6 +27336,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Ghost"],
 		baseStats: { hp: 80, atk: 110, def: 60, spa: 150, spd: 130, spe: 70 },
 		abilities: { 0: "Magician" },
+		passive: "Opportunist",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9L4",
@@ -26862,6 +27440,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Dark"],
 		baseStats: { hp: 80, atk: 160, def: 60, spa: 170, spd: 130, spe: 80 },
 		abilities: { 0: "Magician" },
+		passive: "Opportunist",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9L4",
@@ -26965,6 +27544,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 60, atk: 30, def: 30, spa: 36, spd: 56, spe: 50 },
 		abilities: { 0: "Insomnia", 1: "Keen Eye", H: "Tinted Lens" },
+		passive: "Aerilate",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -27054,6 +27634,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Flying"],
 		baseStats: { hp: 35, atk: 35, def: 40, spa: 35, spd: 55, spe: 50 },
 		abilities: { 0: "Chlorophyll", 1: "Leaf Guard", H: "Infiltrator" },
+		passive: "Wind Rider",
 		tier: "LC",
 		learnset: {
 			absorb: "9L6",
@@ -27136,6 +27717,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 30, atk: 40, def: 70, spa: 70, spd: 25, spe: 60 },
 		abilities: { 0: "Swift Swim", 1: "Sniper", H: "Damp" },
+		passive: "Dragon's Maw",
 		tier: "LC",
 		learnset: {
 			agility: "9L28",
@@ -27206,6 +27788,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fire"],
 		baseStats: { hp: 75, atk: 90, def: 50, spa: 110, spd: 80, spe: 95 },
 		abilities: { 0: "Early Bird", 1: "Flash Fire", H: "Unnerve" },
+		passive: "Lightning Rod",
 		tier: "OU",
 		learnset: {
 			beatup: "9L26",
@@ -27249,12 +27832,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fire"],
 		baseStats: { hp: 75, atk: 90, def: 90, spa: 140, spd: 90, spe: 115 },
 		abilities: { 0: "Solar Power" },
+		passive: "Lightning Rod",
 		tier: "OU",
 	},
 	houndour: {
 		types: ["Dark", "Fire"],
 		baseStats: { hp: 45, atk: 60, def: 30, spa: 80, spd: 50, spe: 65 },
 		abilities: { 0: "Early Bird", 1: "Flash Fire", H: "Unnerve" },
+		passive: "Ball Fetch",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -27346,6 +27931,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 72, atk: 101, def: 100, spa: 50, spd: 97, spe: 68 },
 		abilities: { 0: "Sand Rush", H: "Fluffy" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			bite: "9L6",
@@ -27378,6 +27964,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 104, def: 105, spa: 94, spd: 75, spe: 52 },
 		abilities: { 0: "Swift Swim", H: "Water Veil" },
+		passive: "Arena Trap",
 		tier: "OU",
 		learnset: {
 			aquatail: "9L39",
@@ -27414,6 +28001,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 106, atk: 80, def: 110, spa: 120, spd: 80, spe: 44 },
 		abilities: { 0: "Supersweet Syrup", 1: "Regenerator", H: "Sticky Hold" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -27460,6 +28048,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Dragon"],
 		baseStats: { hp: 92, atk: 105, def: 90, spa: 125, spd: 90, spe: 98 },
 		abilities: { 0: "Levitate" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -27527,6 +28116,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 85, atk: 73, def: 70, spa: 73, spd: 115, spe: 67 },
 		abilities: { 0: "Insomnia", 1: "Forewarn", H: "Inner Focus" },
+		passive: "Magician",
 		tier: "OU",
 		learnset: {
 			baddybad: "9M",
@@ -27567,6 +28157,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fairy"],
 		baseStats: { hp: 90, atk: 30, def: 15, spa: 40, spd: 20, spe: 15 },
 		abilities: { 0: "Cute Charm", 1: "Competitive", H: "Friend Guard" },
+		passive: "Huge Power",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -27657,6 +28248,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 65, atk: 47, def: 75, spa: 73, spd: 85, spe: 85 },
 		abilities: { 0: "Oblivious", 1: "Tinted Lens", H: "Prankster" },
+		passive: "Honey Gather",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -27759,6 +28351,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fairy"],
 		baseStats: { hp: 45, atk: 45, def: 30, spa: 55, spd: 40, spe: 50 },
 		abilities: { 0: "Prankster", 1: "Frisk", H: "Pickpocket" },
+		passive: "Intimidate",
 		tier: "LC",
 		learnset: {
 			assurance: "9L16",
@@ -27824,6 +28417,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Dark"],
 		baseStats: { hp: 95, atk: 115, def: 90, spa: 80, spd: 90, spe: 60 },
 		abilities: { 0: "Blaze", H: "Intimidate" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -27892,6 +28486,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Normal"],
 		baseStats: { hp: 60, atk: 65, def: 55, spa: 105, spd: 95, spe: 95 },
 		abilities: { 0: "Inner Focus", 1: "Synchronize", H: "Psychic Surge" },
+		passive: "Hospitality",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L25",
@@ -27963,6 +28558,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Normal"],
 		baseStats: { hp: 70, atk: 55, def: 65, spa: 95, spd: 105, spe: 85 },
 		abilities: { 0: "Own Tempo", 1: "Synchronize", H: "Psychic Surge" },
+		passive: "Friend Guard",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -28040,6 +28636,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 76, atk: 104, def: 71, spa: 104, spd: 71, spe: 108 },
 		abilities: { 0: "Blaze", H: "Iron Fist" },
+		passive: "Battle Bond",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L52",
@@ -28084,6 +28681,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Psychic"],
 		baseStats: { hp: 53, atk: 54, def: 53, spa: 37, spd: 46, spe: 45 },
 		abilities: { 0: "Contrary", 1: "Suction Cups", H: "Infiltrator" },
+		passive: "Gooey",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -28169,6 +28767,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 70, atk: 85, def: 65, spa: 125, spd: 65, spe: 120 },
 		abilities: { 0: "Torrent", H: "Sniper" },
+		passive: "Super Luck",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L1",
@@ -28220,6 +28819,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 95, atk: 117, def: 67, spa: 147, spd: 67, spe: 137 },
 		abilities: { 0: "Sniper" },
+		passive: "Super Luck",
 		tier: "OU",
 		gmax: true,
 	},
@@ -28227,6 +28827,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Psychic"],
 		baseStats: { hp: 90, atk: 120, def: 80, spa: 68, spd: 108, spe: 124 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -28293,6 +28894,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Water"],
 		baseStats: { hp: 56, atk: 80, def: 114, spa: 124, spd: 60, spe: 136 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -28352,6 +28954,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 90, atk: 72, def: 100, spa: 122, spd: 108, spe: 98 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -28418,6 +29021,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Electric"],
 		baseStats: { hp: 154, atk: 140, def: 108, spa: 50, spd: 68, spe: 50 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			armthrust: "9L1",
@@ -28489,6 +29093,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Flying"],
 		baseStats: { hp: 94, atk: 80, def: 86, spa: 122, spd: 80, spe: 108 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Lightning Rod",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -28561,6 +29166,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Psychic"],
 		baseStats: { hp: 90, atk: 130, def: 88, spa: 70, spd: 108, spe: 104 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -28634,6 +29240,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Poison"],
 		baseStats: { hp: 80, atk: 70, def: 60, spa: 140, spd: 110, spe: 110 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L1",
@@ -28702,6 +29309,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Electric"],
 		baseStats: { hp: 100, atk: 134, def: 110, spa: 70, spd: 84, spe: 72 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Sand Stream",
 		tier: "OU",
 		learnset: {
 			bite: "9L28",
@@ -28794,6 +29402,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Steel"],
 		baseStats: { hp: 90, atk: 112, def: 120, spa: 72, spd: 70, spe: 106 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Dauntless Shield",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -28862,6 +29471,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Fighting"],
 		baseStats: { hp: 74, atk: 130, def: 90, spa: 120, spd: 60, spe: 116 },
 		abilities: { 0: "Quark Drive" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -28957,6 +29567,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 60, atk: 62, def: 63, spa: 80, spd: 80, spe: 60 },
 		abilities: { 0: "Overgrow", H: "Chlorophyll" },
+		passive: "Grassy Surge",
 		tier: "NFE",
 		learnset: {
 			doubleedge: "9L39",
@@ -28987,6 +29598,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 45, atk: 55, def: 65, spa: 45, spd: 45, spe: 45 },
 		abilities: { 0: "Bulletproof", 1: "Soundproof", H: "Overcoat" },
+		passive: "Dauntless Shield",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -29064,6 +29676,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ghost"],
 		baseStats: { hp: 100, atk: 60, def: 70, spa: 85, spd: 105, spe: 60 },
 		abilities: { 0: "Water Absorb", 1: "Cursed Body", H: "Damp" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -29098,6 +29711,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fairy"],
 		baseStats: { hp: 115, atk: 45, def: 20, spa: 45, spd: 25, spe: 20 },
 		abilities: { 0: "Cute Charm", 1: "Competitive", H: "Friend Guard" },
+		passive: "Huge Power",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9M",
@@ -29174,6 +29788,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
 		abilities: { 0: "Serene Grace" },
+		passive: "Purifying Salt",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -29285,6 +29900,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 65, atk: 65, def: 60, spa: 110, spd: 95, spe: 130 },
 		abilities: { 0: "Volt Absorb", H: "Quick Feet" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			agility: "9L29",
@@ -29334,6 +29950,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Electric"],
 		baseStats: { hp: 50, atk: 47, def: 50, spa: 57, spd: 50, spe: 65 },
 		abilities: { 0: "Compound Eyes", 1: "Unnerve", H: "Swarm" },
+		passive: "Transistor",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -29407,6 +30024,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Flying"],
 		baseStats: { hp: 75, atk: 55, def: 70, spa: 55, spd: 95, spe: 110 },
 		abilities: { 0: "Chlorophyll", 1: "Leaf Guard", H: "Infiltrator" },
+		passive: "Fluffy",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -29441,6 +30059,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Psychic"],
 		baseStats: { hp: 65, atk: 50, def: 35, spa: 115, spd: 95, spe: 95 },
 		abilities: { 0: "Oblivious", 1: "Forewarn", H: "Dry Skin" },
+		passive: "Psychic Surge",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -29493,6 +30112,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Water"],
 		baseStats: { hp: 30, atk: 80, def: 90, spa: 55, spd: 45, spe: 55 },
 		abilities: { 0: "Swift Swim", 1: "Battle Armor", H: "Weak Armor" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -29575,6 +30195,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Water"],
 		baseStats: { hp: 60, atk: 115, def: 105, spa: 65, spd: 70, spe: 80 },
 		abilities: { 0: "Swift Swim", 1: "Battle Armor", H: "Weak Armor" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -29626,6 +30247,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 40, atk: 35, def: 30, spa: 120, spd: 70, spe: 105 },
 		abilities: { 0: "Synchronize", 1: "Inner Focus", H: "Magic Guard" },
+		passive: "Magician",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9L1",
@@ -29661,6 +30283,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 45, atk: 25, def: 50, spa: 25, spd: 25, spe: 35 },
 		abilities: { 0: "Shed Skin" },
+		passive: "Sturdy",
 		tier: "NFE",
 		learnset: {
 			attackorder: "9M",
@@ -29678,6 +30301,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 105, atk: 95, def: 80, spa: 40, spd: 80, spe: 90 },
 		abilities: { 0: "Early Bird", 1: "Scrappy", H: "Inner Focus" },
+		passive: "Technician",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -29790,12 +30414,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 105, atk: 125, def: 100, spa: 60, spd: 100, spe: 100 },
 		abilities: { 0: "Parental Bond" },
+		passive: "Technician",
 		tier: "OU",
 	},
 	karrablast: {
 		types: ["Bug"],
 		baseStats: { hp: 50, atk: 75, def: 45, spa: 40, spd: 45, spe: 60 },
 		abilities: { 0: "Swarm", 1: "Shed Skin", H: "No Guard" },
+		passive: "Quick Draw",
 		tier: "LC",
 		learnset: {
 			acidspray: "9L17",
@@ -29857,6 +30483,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Steel"],
 		baseStats: { hp: 59, atk: 181, def: 131, spa: 59, spd: 31, spe: 109 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Technician",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L23",
@@ -29915,6 +30542,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 60, atk: 90, def: 70, spa: 60, spd: 120, spe: 40 },
 		abilities: { 0: "Color Change", H: "Protean" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -30024,6 +30652,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fighting"],
 		baseStats: { hp: 91, atk: 72, def: 90, spa: 129, spd: 90, spe: 108 },
 		abilities: { 0: "Justified" },
+		passive: "Grim Neigh",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -30115,12 +30744,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fighting"],
 		baseStats: { hp: 91, atk: 72, def: 90, spa: 129, spd: 90, spe: 108 },
 		abilities: { 0: "Justified" },
+		passive: "Grim Neigh",
 		tier: "OU",
 	},
 	kilowattrel: {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 70, atk: 70, def: 60, spa: 105, spd: 60, spe: 125 },
 		abilities: { 0: "Wind Power", 1: "Volt Absorb", H: "Competitive" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			agility: "9L36",
@@ -30151,6 +30782,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Steel"],
 		baseStats: { hp: 100, atk: 135, def: 120, spa: 60, spd: 85, spe: 50 },
 		abilities: { 0: "Defiant", 1: "Supreme Overlord", H: "Pressure" },
+		passive: "Sword of Ruin",
 		tier: "OU",
 		learnset: {
 			assurance: "9L25",
@@ -30184,6 +30816,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dragon"],
 		baseStats: { hp: 75, atk: 95, def: 95, spa: 95, spd: 95, spe: 85 },
 		abilities: { 0: "Swift Swim", 1: "Sniper", H: "Damp" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			agility: "9L28",
@@ -30222,6 +30855,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 130, def: 115, spa: 50, spd: 50, spe: 75 },
 		abilities: { 0: "Hyper Cutter", 1: "Shell Armor", H: "Sheer Force" },
+		passive: "Unburden",
 		tier: "OU",
 		learnset: {
 			brine: "9L51",
@@ -30260,6 +30894,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 90, atk: 145, def: 140, spa: 60, spd: 70, spe: 70 },
 		abilities: { 0: "Tough Claws" },
+		passive: "Unburden",
 		tier: "OU",
 		gmax: true,
 	},
@@ -30267,6 +30902,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 38, atk: 35, def: 35, spa: 65, spd: 55, spe: 50 },
 		abilities: { 0: "Synchronize", 1: "Trace", H: "Telepathy" },
+		passive: "Neuroforce",
 		tier: "NFE",
 		learnset: {
 			calmmind: "9L26",
@@ -30300,6 +30936,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 60, atk: 80, def: 95, spa: 70, spd: 85, spe: 50 },
 		abilities: { 0: "Plus", 1: "Minus", H: "Clear Body" },
+		passive: "Steely Spirit",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9M",
@@ -30328,6 +30965,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 70, atk: 100, def: 115, spa: 35, spd: 55, spe: 75 },
 		abilities: { 0: "Anger Shell", 1: "Shell Armor", H: "Regenerator" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9M",
@@ -30397,6 +31035,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Rock"],
 		baseStats: { hp: 70, atk: 135, def: 95, spa: 45, spd: 70, spe: 85 },
 		abilities: { 0: "Swarm", 1: "Sheer Force", H: "Sharpness" },
+		passive: "Weak Armor",
 		tier: "OU",
 		learnset: {
 			agility: "9L24",
@@ -30435,6 +31074,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Fairy"],
 		baseStats: { hp: 57, atk: 80, def: 91, spa: 80, spd: 87, spe: 75 },
 		abilities: { 0: "Prankster", H: "Magician" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			astonish: "9L8",
@@ -30507,6 +31147,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 40, atk: 55, def: 70, spa: 45, spd: 60, spe: 30 },
 		abilities: { 0: "Plus", 1: "Minus", H: "Clear Body" },
+		passive: "Steely Spirit",
 		tier: "LC",
 		learnset: {
 			assurance: "9M",
@@ -30569,6 +31210,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 60, atk: 100, def: 115, spa: 70, spd: 85, spe: 90 },
 		abilities: { 0: "Plus", 1: "Minus", H: "Clear Body" },
+		passive: "Steely Spirit",
 		tier: "OU",
 		learnset: {
 			aurawheel: "9M",
@@ -30602,6 +31244,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 40, atk: 65, def: 95, spa: 60, spd: 45, spe: 35 },
 		abilities: { 0: "Levitate", 1: "Neutralizing Gas", H: "Stench" },
+		passive: "White Smoke",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -30680,6 +31323,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 65, atk: 115, def: 65, spa: 75, spd: 95, spe: 65 },
 		abilities: { 0: "Comatose" },
+		passive: "Guts",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -30761,6 +31405,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Fighting"],
 		baseStats: { hp: 75, atk: 110, def: 125, spa: 100, spd: 105, spe: 85 },
 		abilities: { 0: "Bulletproof", 1: "Soundproof", H: "Overcoat" },
+		passive: "Dauntless Shield",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -30815,6 +31460,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Dragon"],
 		baseStats: { hp: 100, atk: 135, def: 115, spa: 85, spd: 100, spe: 135 },
 		abilities: { 0: "Orichalcum Pulse" },
+		passive: "Thermal Exchange",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -30903,6 +31549,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 30, atk: 105, def: 90, spa: 25, spd: 25, spe: 50 },
 		abilities: { 0: "Hyper Cutter", 1: "Shell Armor", H: "Sheer Force" },
+		passive: "Unburden",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -30984,6 +31631,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 37, atk: 25, def: 41, spa: 25, spd: 41, spe: 25 },
 		abilities: { 0: "Shed Skin", H: "Run Away" },
+		passive: "Honey Gather",
 		tier: "LC",
 		learnset: {
 			bide: "9L1",
@@ -31008,6 +31656,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 77, atk: 85, def: 51, spa: 55, spd: 51, spe: 65 },
 		abilities: { 0: "Swarm", H: "Technician" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			absorb: "9L14",
@@ -31078,6 +31727,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Dark"],
 		baseStats: { hp: 60, atk: 82, def: 45, spa: 45, spd: 45, spe: 74 },
 		abilities: { 0: "Intimidate", 1: "Moxie", H: "Anger Point" },
+		passive: "Tough Claws",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9M",
@@ -31126,6 +31776,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Dark"],
 		baseStats: { hp: 95, atk: 117, def: 80, spa: 65, spd: 70, spe: 92 },
 		abilities: { 0: "Intimidate", 1: "Moxie", H: "Anger Point" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			assurance: "9L16",
@@ -31171,6 +31822,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 60, atk: 90, def: 60, spa: 53, spd: 50, spe: 72 },
 		abilities: { 0: "Inner Focus" },
+		passive: "Iron Fist",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -31235,6 +31887,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 100, atk: 100, def: 90, spa: 150, spd: 140, spe: 90 },
 		abilities: { 0: "Drizzle" },
+		passive: "Mold Breaker",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L1",
@@ -31314,12 +31967,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 100, atk: 150, def: 90, spa: 180, spd: 160, spe: 90 },
 		abilities: { 0: "Primordial Sea" },
+		passive: "Teravolt",
 		tier: "OU",
 	},
 	kyurem: {
 		types: ["Dragon", "Ice"],
 		baseStats: { hp: 125, atk: 130, def: 90, spa: 130, spd: 90, spe: 95 },
 		abilities: { 0: "Pressure" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -31415,6 +32070,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ice"],
 		baseStats: { hp: 125, atk: 170, def: 100, spa: 120, spd: 90, spe: 95 },
 		abilities: { 0: "Teravolt" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -31511,6 +32167,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ice"],
 		baseStats: { hp: 125, atk: 120, def: 90, spa: 170, spd: 100, spe: 95 },
 		abilities: { 0: "Turboblaze" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -31607,6 +32264,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Rock"],
 		baseStats: { hp: 60, atk: 90, def: 140, spa: 50, spd: 50, spe: 40 },
 		abilities: { 0: "Sturdy", 1: "Rock Head", H: "Heavy Metal" },
+		passive: "Earth Eater",
 		tier: "NFE",
 		learnset: {
 			autotomize: "9L47",
@@ -31641,6 +32299,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Fire"],
 		baseStats: { hp: 60, atk: 40, def: 60, spa: 95, spd: 60, spe: 55 },
 		abilities: { 0: "Flash Fire", 1: "Flame Body", H: "Infiltrator" },
+		passive: "Shadow Tag",
 		tier: "NFE",
 		learnset: {
 			astonish: "9L1",
@@ -31674,6 +32333,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Flying"],
 		baseStats: { hp: 89, atk: 125, def: 90, spa: 115, spd: 80, spe: 101 },
 		abilities: { 0: "Sand Force", H: "Sheer Force" },
+		passive: "Storm Drain",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -31762,12 +32422,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Flying"],
 		baseStats: { hp: 89, atk: 145, def: 90, spa: 105, spd: 80, spe: 91 },
 		abilities: { 0: "Intimidate" },
+		passive: "Storm Drain",
 		tier: "OU",
 	},
 	lanturn: {
 		types: ["Water", "Electric"],
 		baseStats: { hp: 125, atk: 58, def: 58, spa: 76, spd: 76, spe: 67 },
 		abilities: { 0: "Volt Absorb", 1: "Illuminate", H: "Water Absorb" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			aquaring: "9L37",
@@ -31804,6 +32466,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ice"],
 		baseStats: { hp: 130, atk: 85, def: 80, spa: 85, spd: 95, spe: 60 },
 		abilities: { 0: "Water Absorb", 1: "Shell Armor", H: "Hydration" },
+		passive: "Filter",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -31906,6 +32569,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ice"],
 		baseStats: { hp: 170, atk: 97, def: 85, spa: 107, spd: 111, spe: 65 },
 		abilities: { 0: "Shield Dust" },
+		passive: "Filter",
 		tier: "OU",
 		gmax: true,
 	},
@@ -31913,6 +32577,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fire"],
 		baseStats: { hp: 55, atk: 85, def: 55, spa: 50, spd: 55, spe: 60 },
 		abilities: { 0: "Flame Body", H: "Swarm" },
+		passive: "Flash Fire",
 		tier: "LC",
 		learnset: {
 			absorb: "9L9",
@@ -31981,6 +32646,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Ground"],
 		baseStats: { hp: 50, atk: 64, def: 50, spa: 45, spd: 50, spe: 41 },
 		abilities: { 0: "Guts", H: "Sand Veil" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9M",
@@ -32064,6 +32730,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Psychic"],
 		baseStats: { hp: 80, atk: 80, def: 90, spa: 110, spd: 130, spe: 110 },
 		abilities: { 0: "Levitate" },
+		passive: "Prism Armor",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -32186,12 +32853,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Psychic"],
 		baseStats: { hp: 80, atk: 100, def: 120, spa: 140, spd: 150, spe: 110 },
 		abilities: { 0: "Levitate" },
+		passive: "Prism Armor",
 		tier: "OU",
 	},
 	latios: {
 		types: ["Dragon", "Psychic"],
 		baseStats: { hp: 80, atk: 90, def: 80, spa: 130, spd: 110, spe: 110 },
 		abilities: { 0: "Levitate" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -32313,12 +32982,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Psychic"],
 		baseStats: { hp: 80, atk: 130, def: 100, spa: 160, spd: 120, spe: 110 },
 		abilities: { 0: "Levitate" },
+		passive: "Neuroforce",
 		tier: "OU",
 	},
 	leafeon: {
 		types: ["Grass"],
 		baseStats: { hp: 65, atk: 110, def: 130, spa: 60, spd: 65, spe: 95 },
 		abilities: { 0: "Leaf Guard", H: "Chlorophyll" },
+		passive: "Grassy Surge",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -32367,6 +33038,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Grass"],
 		baseStats: { hp: 75, atk: 103, def: 80, spa: 70, spd: 80, spe: 92 },
 		abilities: { 0: "Swarm", 1: "Chlorophyll", H: "Overcoat" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -32409,6 +33081,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 54, atk: 45, def: 40, spa: 35, spd: 45, spe: 35 },
 		abilities: { 0: "Aroma Veil", 1: "Gluttony", H: "Thick Fat" },
+		passive: "Simple",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -32464,6 +33137,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 55, atk: 35, def: 50, spa: 55, spd: 110, spe: 85 },
 		abilities: { 0: "Swarm", 1: "Early Bird", H: "Iron Fist" },
+		passive: "Prankster",
 		tier: "OU",
 		learnset: {
 			agility: "9L33",
@@ -32498,6 +33172,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 40, atk: 20, def: 30, spa: 40, spd: 80, spe: 55 },
 		abilities: { 0: "Swarm", 1: "Early Bird", H: "Rattled" },
+		passive: "Prankster",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -32573,6 +33248,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 110, atk: 85, def: 95, spa: 80, spd: 95, spe: 50 },
 		abilities: { 0: "Own Tempo", 1: "Oblivious", H: "Cloud Nine" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			acid: "9L1",
@@ -32610,6 +33286,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 90, atk: 55, def: 75, spa: 60, spd: 75, spe: 30 },
 		abilities: { 0: "Own Tempo", 1: "Oblivious", H: "Cloud Nine" },
+		passive: "Poison Heal",
 		tier: "LC",
 		learnset: {
 			acid: "9L1",
@@ -32719,6 +33396,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 64, atk: 88, def: 50, spa: 88, spd: 50, spe: 106 },
 		abilities: { 0: "Limber", 1: "Unburden", H: "Prankster" },
+		passive: "Pickup",
 		tier: "OU",
 		learnset: {
 			assist: "9L6",
@@ -32764,6 +33442,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Grass"],
 		baseStats: { hp: 66, atk: 41, def: 77, spa: 61, spd: 87, spe: 23 },
 		abilities: { 0: "Suction Cups", H: "Storm Drain" },
+		passive: "Seed Sower",
 		tier: "LC",
 		learnset: {
 			acid: "9L4",
@@ -32837,6 +33516,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 70, atk: 60, def: 75, spa: 110, spd: 75, spe: 90 },
 		abilities: { 0: "Chlorophyll", 1: "Own Tempo", H: "Leaf Guard" },
+		passive: "Grassy Surge",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -32880,6 +33560,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fighting"],
 		baseStats: { hp: 70, atk: 105, def: 75, spa: 50, spd: 75, spe: 105 },
 		abilities: { 0: "Chlorophyll", 1: "Hustle", H: "Leaf Guard" },
+		passive: "Flower Veil",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -32941,6 +33622,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 45, atk: 60, def: 45, spa: 25, spd: 45, spe: 55 },
 		abilities: { 0: "Vital Spirit", 1: "Pickup", H: "Run Away" },
+		passive: "Ball Fetch",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -33007,6 +33689,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 78, atk: 70, def: 61, spa: 50, spd: 61, spe: 100 },
 		abilities: { 0: "Pickup", 1: "Gluttony", H: "Quick Feet" },
+		passive: "Run Away",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L1",
@@ -33049,6 +33732,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Normal"],
 		baseStats: { hp: 78, atk: 70, def: 61, spa: 50, spd: 61, spe: 100 },
 		abilities: { 0: "Pickup", 1: "Gluttony", H: "Quick Feet" },
+		passive: "Poison Heal",
 		tier: "NFE",
 		learnset: {
 			babydolleyes: "9L1",
@@ -33089,6 +33773,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Normal"],
 		baseStats: { hp: 62, atk: 50, def: 58, spa: 73, spd: 54, spe: 72 },
 		abilities: { 0: "Rivalry", 1: "Unnerve", H: "Moxie" },
+		passive: "Intimidate",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -33164,6 +33849,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 45, atk: 65, def: 40, spa: 60, spd: 40, spe: 70 },
 		abilities: { 0: "Blaze", H: "Intimidate" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -33237,6 +33923,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Fire"],
 		baseStats: { hp: 50, atk: 30, def: 55, spa: 65, spd: 55, spe: 20 },
 		abilities: { 0: "Flash Fire", 1: "Flame Body", H: "Infiltrator" },
+		passive: "Shadow Tag",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -33315,6 +34002,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Dark"],
 		baseStats: { hp: 71, atk: 102, def: 78, spa: 52, spd: 55, spe: 92 },
 		abilities: { 0: "Swarm", H: "Tinted Lens" },
+		passive: "Guts",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -33359,6 +34047,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Grass"],
 		baseStats: { hp: 60, atk: 50, def: 50, spa: 60, spd: 70, spe: 50 },
 		abilities: { 0: "Swift Swim", 1: "Rain Dish", H: "Own Tempo" },
+		passive: "Drizzle",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L3",
@@ -33410,6 +34099,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 65, atk: 76, def: 84, spa: 54, spd: 96, spe: 105 },
 		abilities: { 0: "Cute Charm", 1: "Klutz", H: "Limber" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -33463,12 +34153,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fighting"],
 		baseStats: { hp: 65, atk: 136, def: 94, spa: 54, spd: 96, spe: 135 },
 		abilities: { 0: "Scrappy" },
+		passive: "Long Reach",
 		tier: "OU",
 	},
 	lotad: {
 		types: ["Water", "Grass"],
 		baseStats: { hp: 40, atk: 30, def: 30, spa: 40, spd: 50, spe: 30 },
 		abilities: { 0: "Swift Swim", 1: "Rain Dish", H: "Own Tempo" },
+		passive: "Drizzle",
 		tier: "LC",
 		learnset: {
 			absorb: "9L3",
@@ -33543,6 +34235,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 84, atk: 71, def: 43, spa: 71, spd: 43, spe: 48 },
 		abilities: { 0: "Soundproof", H: "Scrappy" },
+		passive: "Punk Rock",
 		tier: "NFE",
 		learnset: {
 			alluringvoice: "9M",
@@ -33583,6 +34276,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Steel"],
 		baseStats: { hp: 70, atk: 110, def: 70, spa: 115, spd: 70, spe: 90 },
 		abilities: { 0: "Steadfast", 1: "Inner Focus", H: "Justified" },
+		passive: "Mind's Eye",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9L1",
@@ -33635,18 +34329,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Steel"],
 		baseStats: { hp: 70, atk: 145, def: 88, spa: 140, spd: 70, spe: 112 },
 		abilities: { 0: "Adaptability" },
+		passive: "Mind's Eye",
 		tier: "OU",
 	},
 	lucariomegaz: {
 		types: ["Fighting", "Steel"],
 		baseStats: { hp: 70, atk: 100, def: 70, spa: 164, spd: 70, spe: 151 },
 		abilities: { 0: "Aura Guard" },
+		passive: "Neuroforce",
 		tier: "OU",
 	},
 	ludicolo: {
 		types: ["Water", "Grass"],
 		baseStats: { hp: 80, atk: 70, def: 70, spa: 90, spd: 100, spe: 70 },
 		abilities: { 0: "Swift Swim", 1: "Rain Dish", H: "Own Tempo" },
+		passive: "Drizzle",
 		tier: "OU",
 		learnset: {
 			absorb: "9L3",
@@ -33688,6 +34385,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 106, atk: 90, def: 130, spa: 90, spd: 154, spe: 110 },
 		abilities: { 0: "Pressure", H: "Multiscale" },
+		passive: "Delta Stream",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -33809,6 +34507,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 69, atk: 69, def: 76, spa: 69, spd: 86, spe: 91 },
 		abilities: { 0: "Swift Swim", 1: "Storm Drain", H: "Water Veil" },
+		passive: "Water Bubble",
 		tier: "OU",
 		learnset: {
 			airslash: "9M",
@@ -33842,6 +34541,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Ghost"],
 		baseStats: { hp: 137, atk: 113, def: 89, spa: 137, spd: 107, spe: 97 },
 		abilities: { 0: "Shadow Shield" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -33939,6 +34639,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Psychic"],
 		baseStats: { hp: 90, atk: 55, def: 65, spa: 95, spd: 85, spe: 70 },
 		abilities: { 0: "Levitate" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -34038,6 +34739,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 70, atk: 105, def: 90, spa: 80, spd: 90, spe: 45 },
 		abilities: { 0: "Leaf Guard", H: "Contrary" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -34075,6 +34777,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 43, atk: 30, def: 55, spa: 40, spd: 65, spe: 97 },
 		abilities: { 0: "Swift Swim", H: "Hydration" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			agility: "9L7",
@@ -34143,6 +34846,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 85, def: 49, spa: 60, spd: 49, spe: 60 },
 		abilities: { 0: "Rivalry", 1: "Intimidate", H: "Guts" },
+		passive: "Speed Boost",
 		tier: "NFE",
 		learnset: {
 			bite: "9L18",
@@ -34170,6 +34874,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 80, atk: 120, def: 79, spa: 95, spd: 79, spe: 70 },
 		abilities: { 0: "Rivalry", 1: "Intimidate", H: "Guts" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -34205,6 +34910,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 75, atk: 115, def: 65, spa: 55, spd: 65, spe: 112 },
 		abilities: { 0: "Keen Eye", 1: "Sand Rush", H: "Steadfast" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			accelerock: "9L1",
@@ -34250,6 +34956,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 75, atk: 117, def: 65, spa: 55, spd: 65, spe: 110 },
 		abilities: { 0: "Tough Claws" },
+		passive: "Defiant",
 		tier: "OU",
 		learnset: {
 			accelerock: "9L1",
@@ -34302,6 +35009,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 85, atk: 115, def: 75, spa: 55, spd: 75, spe: 82 },
 		abilities: { 0: "Keen Eye", 1: "Vital Spirit", H: "No Guard" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -34362,6 +35070,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 80, atk: 120, def: 90, spa: 60, spd: 70, spe: 85 },
 		abilities: { 0: "Intimidate", 1: "Guard Dog", H: "Stakeout" },
+		passive: "Strong Jaw",
 		tier: "OU",
 		learnset: {
 			bite: "9L14",
@@ -34398,6 +35107,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 90, atk: 130, def: 80, spa: 65, spd: 85, spe: 55 },
 		abilities: { 0: "Guts", 1: "No Guard", H: "Steadfast" },
+		passive: "Quick Feet",
 		tier: "OU",
 		learnset: {
 			assurance: "9M",
@@ -34441,6 +35151,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 120, atk: 170, def: 95, spa: 80, spd: 85, spe: 55 },
 		abilities: { 0: "Guts" },
+		passive: "Quick Feet",
 		tier: "OU",
 		gmax: true,
 	},
@@ -34448,6 +35159,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 80, atk: 100, def: 70, spa: 50, spd: 60, spe: 45 },
 		abilities: { 0: "Guts", 1: "No Guard", H: "Steadfast" },
+		passive: "Quick Feet",
 		tier: "NFE",
 		learnset: {
 			bide: "9L5",
@@ -34482,6 +35194,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 70, atk: 80, def: 50, spa: 35, spd: 35, spe: 35 },
 		abilities: { 0: "Guts", 1: "No Guard", H: "Steadfast" },
+		passive: "Quick Feet",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -34575,6 +35288,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 45, atk: 75, def: 37, spa: 70, spd: 55, spe: 83 },
 		abilities: { 0: "Flame Body", H: "Vital Spirit" },
+		passive: "Sheer Force",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -34655,6 +35369,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Rock"],
 		baseStats: { hp: 60, atk: 50, def: 120, spa: 90, spd: 80, spe: 30 },
 		abilities: { 0: "Magma Armor", 1: "Flame Body", H: "Weak Armor" },
+		passive: "Desolate Land",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L36",
@@ -34695,6 +35410,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Fairy"],
 		baseStats: { hp: 80, atk: 95, def: 115, spa: 130, spd: 115, spe: 65 },
 		abilities: { 0: "Soul-Heart" },
+		passive: "Mirror Armor",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -34807,24 +35523,28 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Fairy"],
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
 		abilities: { 0: "Soul-Heart" },
+		passive: "Mirror Armor",
 		tier: "OU",
 	},
 	magearnaoriginal: {
 		types: ["Steel", "Fairy"],
 		baseStats: { hp: 80, atk: 95, def: 115, spa: 130, spd: 115, spe: 65 },
 		abilities: { 0: "Soul-Heart" },
+		passive: "Mirror Armor",
 		tier: "OU",
 	},
 	magearnaoriginalmega: {
 		types: ["Steel", "Fairy"],
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
 		abilities: { 0: "Soul-Heart" },
+		passive: "Mirror Armor",
 		tier: "OU",
 	},
 	magikarp: {
 		types: ["Water"],
 		baseStats: { hp: 20, atk: 10, def: 55, spa: 15, spd: 20, spe: 80 },
 		abilities: { 0: "Swift Swim", H: "Rattled" },
+		passive: "Multiscale",
 		tier: "LC",
 		learnset: {
 			bounce: "9M",
@@ -34842,6 +35562,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 65, atk: 95, def: 57, spa: 100, spd: 85, spe: 93 },
 		abilities: { 0: "Flame Body", H: "Vital Spirit" },
+		passive: "Sheer Force",
 		tier: "NFE",
 		learnset: {
 			blueflare: "9M",
@@ -34883,6 +35604,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 75, atk: 95, def: 67, spa: 125, spd: 95, spe: 83 },
 		abilities: { 0: "Flame Body", H: "Vital Spirit" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			blueflare: "9M",
@@ -34925,6 +35647,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Steel"],
 		baseStats: { hp: 25, atk: 35, def: 70, spa: 95, spd: 55, spe: 45 },
 		abilities: { 0: "Magnet Pull", 1: "Sturdy", H: "Analytic" },
+		passive: "Levitate",
 		tier: "LC",
 		learnset: {
 			charge: "9M",
@@ -35002,6 +35725,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Steel"],
 		baseStats: { hp: 50, atk: 60, def: 95, spa: 120, spd: 70, spe: 70 },
 		abilities: { 0: "Magnet Pull", 1: "Sturdy", H: "Analytic" },
+		passive: "Levitate",
 		tier: "NFE",
 		learnset: {
 			discharge: "9L43",
@@ -35039,6 +35763,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Steel"],
 		baseStats: { hp: 70, atk: 70, def: 115, spa: 130, spd: 90, spe: 60 },
 		abilities: { 0: "Magnet Pull", 1: "Sturdy", H: "Analytic" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -35084,6 +35809,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 72, atk: 60, def: 30, spa: 20, spd: 30, spe: 25 },
 		abilities: { 0: "Thick Fat", 1: "Guts", H: "Sheer Force" },
+		passive: "Stamina",
 		tier: "LC",
 		learnset: {
 			armthrust: "9L7",
@@ -35181,6 +35907,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Psychic"],
 		baseStats: { hp: 86, atk: 92, def: 88, spa: 68, spd: 75, spe: 73 },
 		abilities: { 0: "Contrary", 1: "Suction Cups", H: "Infiltrator" },
+		passive: "Psychic Surge",
 		tier: "OU",
 		learnset: {
 			brutalswing: "9M",
@@ -35223,12 +35950,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Psychic"],
 		baseStats: { hp: 86, atk: 102, def: 88, spa: 98, spd: 120, spe: 88 },
 		abilities: { 0: "Contrary" },
+		passive: "Psychic Surge",
 		tier: "OU",
 	},
 	mamoswine: {
 		types: ["Ice", "Ground"],
 		baseStats: { hp: 110, atk: 130, def: 80, spa: 70, spd: 60, spe: 80 },
 		abilities: { 0: "Oblivious", 1: "Snow Cloak", H: "Thick Fat" },
+		passive: "Slush Rush",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L1",
@@ -35270,6 +35999,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
 		abilities: { 0: "Hydration" },
+		passive: "Primordial Sea",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L24",
@@ -35359,6 +36089,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Flying"],
 		baseStats: { hp: 110, atk: 65, def: 105, spa: 55, spd: 95, spe: 80 },
 		abilities: { 0: "Big Pecks", 1: "Overcoat", H: "Weak Armor" },
+		passive: "Thick Fat",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -35398,6 +36129,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 70, atk: 75, def: 60, spa: 105, spd: 60, spe: 105 },
 		abilities: { 0: "Static", 1: "Lightning Rod", H: "Minus" },
+		passive: "Flash Fire",
 		tier: "OU",
 		learnset: {
 			bite: "9L20",
@@ -35438,12 +36170,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 70, atk: 75, def: 80, spa: 135, spd: 80, spe: 135 },
 		abilities: { 0: "Intimidate" },
+		passive: "Flash Fire",
 		tier: "OU",
 	},
 	mankey: {
 		types: ["Fighting"],
 		baseStats: { hp: 40, atk: 80, def: 35, spa: 35, spd: 45, spe: 70 },
 		abilities: { 0: "Vital Spirit", 1: "Anger Point", H: "Defiant" },
+		passive: "Iron Fist",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -35558,6 +36292,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Flying"],
 		baseStats: { hp: 85, atk: 40, def: 70, spa: 80, spd: 140, spe: 70 },
 		abilities: { 0: "Swift Swim", 1: "Water Absorb", H: "Water Veil" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			agility: "9L19",
@@ -35607,6 +36342,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Flying"],
 		baseStats: { hp: 45, atk: 20, def: 50, spa: 60, spd: 120, spe: 50 },
 		abilities: { 0: "Swift Swim", 1: "Water Absorb", H: "Water Veil" },
+		passive: "Unaware",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -35674,6 +36410,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 75, atk: 86, def: 67, spa: 106, spd: 67, spe: 60 },
 		abilities: { 0: "Water Absorb", 1: "Chlorophyll", H: "Storm Drain" },
+		passive: "Well-Baked Body",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -35749,6 +36486,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Water"],
 		baseStats: { hp: 50, atk: 53, def: 62, spa: 43, spd: 52, spe: 45 },
 		abilities: { 0: "Merciless", 1: "Limber", H: "Regenerator" },
+		passive: "Toxic Debris",
 		tier: "LC",
 		learnset: {
 			acidspray: "9L29",
@@ -35821,6 +36559,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 55, atk: 40, def: 40, spa: 65, spd: 45, spe: 35 },
 		abilities: { 0: "Static", H: "Plus" },
+		passive: "Electromorphosis",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -35894,6 +36633,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fairy"],
 		baseStats: { hp: 70, atk: 20, def: 50, spa: 20, spd: 50, spe: 40 },
 		abilities: { 0: "Thick Fat", 1: "Huge Power", H: "Sap Sipper" },
+		passive: "Misty Surge",
 		tier: "NFE",
 		learnset: {
 			amnesia: "9M",
@@ -35951,6 +36691,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 60, atk: 80, def: 110, spa: 50, spd: 80, spe: 45 },
 		abilities: { 0: "Rock Head", 1: "Lightning Rod", H: "Battle Armor" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -35996,6 +36737,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Ghost"],
 		baseStats: { hp: 60, atk: 80, def: 110, spa: 50, spd: 80, spe: 45 },
 		abilities: { 0: "Cursed Body", 1: "Lightning Rod", H: "Rock Head" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -36047,6 +36789,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Ghost"],
 		baseStats: { hp: 90, atk: 125, def: 80, spa: 90, spd: 90, spe: 125 },
 		abilities: { 0: "Technician" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -36145,6 +36888,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 70, atk: 85, def: 70, spa: 60, spd: 70, spe: 50 },
 		abilities: { 0: "Torrent", H: "Damp" },
+		passive: "Regenerator",
 		tier: "NFE",
 		learnset: {
 			amnesia: "9L32",
@@ -36193,6 +36937,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 60, atk: 78, def: 60, spa: 40, spd: 51, spe: 51 },
 		abilities: { 0: "Intimidate", 1: "Run Away", H: "Stakeout" },
+		passive: "Strong Jaw",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -36252,6 +36997,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 70, atk: 60, def: 62, spa: 100, spd: 82, spe: 80 },
 		abilities: { 0: "Intimidate", H: "Unnerve" },
+		passive: "Water Bubble",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -36293,6 +37039,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 74, atk: 75, def: 70, spa: 65, spd: 75, spe: 111 },
 		abilities: { 0: "Friend Guard", 1: "Cheek Pouch", H: "Technician" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L1",
@@ -36325,6 +37072,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Fairy"],
 		baseStats: { hp: 50, atk: 85, def: 85, spa: 55, spd: 55, spe: 50 },
 		abilities: { 0: "Hyper Cutter", 1: "Intimidate", H: "Sheer Force" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9M",
@@ -36432,12 +37180,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Fairy"],
 		baseStats: { hp: 50, atk: 105, def: 125, spa: 55, spd: 95, spe: 50 },
 		abilities: { 0: "Huge Power" },
+		passive: "Intimidate",
 		tier: "OU",
 	},
 	medicham: {
 		types: ["Fighting", "Psychic"],
 		baseStats: { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 },
 		abilities: { 0: "Pure Power", H: "Telepathy" },
+		passive: "Mind's Eye",
 		tier: "OU",
 		learnset: {
 			acupressure: "9L33",
@@ -36483,12 +37233,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Psychic"],
 		baseStats: { hp: 60, atk: 100, def: 85, spa: 80, spd: 85, spe: 100 },
 		abilities: { 0: "Pure Power" },
+		passive: "Mind's Eye",
 		tier: "OU",
 	},
 	meditite: {
 		types: ["Fighting", "Psychic"],
 		baseStats: { hp: 30, atk: 40, def: 55, spa: 40, spd: 55, spe: 60 },
 		abilities: { 0: "Pure Power", H: "Telepathy" },
+		passive: "Mind's Eye",
 		tier: "LC",
 		learnset: {
 			acupressure: "9L33",
@@ -36597,6 +37349,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 80, atk: 82, def: 100, spa: 83, spd: 100, spe: 80 },
 		abilities: { 0: "Overgrow", H: "Leaf Guard" },
+		passive: "Thick Fat",
 		tier: "OU",
 		learnset: {
 			aromatherapy: "9L62",
@@ -36644,12 +37397,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fairy"],
 		baseStats: { hp: 80, atk: 92, def: 115, spa: 143, spd: 115, spe: 80 },
 		abilities: { 0: "Mega Sol" },
+		passive: "Thick Fat",
 		tier: "OU",
 	},
 	melmetal: {
 		types: ["Steel"],
 		baseStats: { hp: 135, atk: 143, def: 143, spa: 80, spd: 65, spe: 34 },
 		abilities: { 0: "Iron Fist" },
+		passive: "Heatproof",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L27",
@@ -36699,6 +37454,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 161, atk: 169, def: 154, spa: 106, spd: 76, spe: 34 },
 		abilities: { 0: "Iron Fist" },
+		passive: "Full Metal Body",
 		tier: "OU",
 		gmax: true,
 	},
@@ -36706,6 +37462,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Psychic"],
 		baseStats: { hp: 100, atk: 77, def: 77, spa: 128, spd: 128, spe: 90 },
 		abilities: { 0: "Serene Grace" },
+		passive: "Punk Rock",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L26",
@@ -36817,12 +37574,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fighting"],
 		baseStats: { hp: 100, atk: 128, def: 90, spa: 77, spd: 77, spe: 128 },
 		abilities: { 0: "Serene Grace" },
+		passive: "Scrappy",
 		tier: "OU",
 	},
 	meltan: {
 		types: ["Steel"],
 		baseStats: { hp: 46, atk: 65, def: 65, spa: 55, spd: 35, spe: 34 },
 		abilities: { 0: "Magnet Pull" },
+		passive: "Heatproof",
 		tier: "LC",
 		learnset: {
 			acidarmor: "9L27",
@@ -36862,6 +37621,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dark"],
 		baseStats: { hp: 76, atk: 110, def: 70, spa: 81, spd: 70, spe: 123 },
 		abilities: { 0: "Overgrow", H: "Protean" },
+		passive: "Magician",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -36913,6 +37673,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 74, atk: 48, def: 76, spa: 83, spd: 81, spe: 104 },
 		abilities: { 0: "Keen Eye", 1: "Infiltrator", H: "Prankster" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -36961,6 +37722,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 74, atk: 48, def: 76, spa: 83, spd: 81, spe: 104 },
 		abilities: { 0: "Keen Eye", 1: "Infiltrator", H: "Competitive" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -37008,12 +37770,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 74, atk: 48, def: 76, spa: 143, spd: 101, spe: 124 },
 		abilities: { 0: "Trace" },
+		passive: "Psychic Surge",
 		tier: "OU",
 	},
 	meowth: {
 		types: ["Normal"],
 		baseStats: { hp: 40, atk: 45, def: 35, spa: 40, spd: 40, spe: 90 },
 		abilities: { 0: "Pickup", 1: "Technician", H: "Unnerve" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -37114,6 +37878,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 40, atk: 35, def: 35, spa: 50, spd: 40, spe: 90 },
 		abilities: { 0: "Pickup", 1: "Technician", H: "Rattled" },
+		passive: "Dazzling",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -37212,6 +37977,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 50, atk: 65, def: 55, spa: 40, spd: 40, spe: 40 },
 		abilities: { 0: "Pickup", 1: "Tough Claws", H: "Unnerve" },
+		passive: "Unburden",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -37309,6 +38075,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 115, atk: 110, def: 65, spa: 65, spd: 70, spe: 115 },
 		abilities: { 0: "Technician" },
+		passive: "Tough Claws",
 		tier: "OU",
 		gmax: true,
 	},
@@ -37316,6 +38083,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 80, atk: 105, def: 105, spa: 105, spd: 105, spe: 80 },
 		abilities: { 0: "Levitate" },
+		passive: "Moody",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -37419,6 +38187,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 80, atk: 135, def: 130, spa: 95, spd: 90, spe: 70 },
 		abilities: { 0: "Clear Body", H: "Light Metal" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			agility: "9L41",
@@ -37457,12 +38226,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 80, atk: 145, def: 150, spa: 105, spd: 110, spe: 110 },
 		abilities: { 0: "Tough Claws" },
+		passive: "Full Metal Body",
 		tier: "OU",
 	},
 	metang: {
 		types: ["Steel", "Psychic"],
 		baseStats: { hp: 60, atk: 75, def: 100, spa: 55, spd: 80, spe: 50 },
 		abilities: { 0: "Clear Body", H: "Light Metal" },
+		passive: "Iron Fist",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9M",
@@ -37555,6 +38326,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 50, atk: 20, def: 55, spa: 25, spd: 25, spe: 30 },
 		abilities: { 0: "Shed Skin" },
+		passive: "Sturdy",
 		tier: "NFE",
 		learnset: {
 			bleakwindstorm: "9M",
@@ -37569,6 +38341,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
 		abilities: { 0: "Synchronize" },
+		passive: "Protean",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -37910,6 +38683,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 106, atk: 110, def: 90, spa: 154, spd: 90, spe: 130 },
 		abilities: { 0: "Pressure", H: "Unnerve" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -38072,18 +38846,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fighting"],
 		baseStats: { hp: 106, atk: 190, def: 100, spa: 154, spd: 100, spe: 130 },
 		abilities: { 0: "Steadfast" },
+		passive: "Neuroforce",
 		tier: "OU",
 	},
 	mewtwomegay: {
 		types: ["Psychic"],
 		baseStats: { hp: 106, atk: 150, def: 70, spa: 194, spd: 120, spe: 140 },
 		abilities: { 0: "Insomnia" },
+		passive: "Neuroforce",
 		tier: "OU",
 	},
 	mienfoo: {
 		types: ["Fighting"],
 		baseStats: { hp: 45, atk: 85, def: 50, spa: 55, spd: 50, spe: 65 },
 		abilities: { 0: "Inner Focus", 1: "Regenerator", H: "Reckless" },
+		passive: "No Guard",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -38173,6 +38950,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 65, atk: 125, def: 60, spa: 95, spd: 60, spe: 105 },
 		abilities: { 0: "Inner Focus", 1: "Regenerator", H: "Reckless" },
+		passive: "No Guard",
 		tier: "OU",
 		learnset: {
 			assurance: "9M",
@@ -38212,6 +38990,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 70, atk: 90, def: 70, spa: 60, spd: 60, spe: 70 },
 		abilities: { 0: "Intimidate", 1: "Quick Feet", H: "Moxie" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			assurance: "9L24",
@@ -38252,6 +39031,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 45, atk: 40, def: 40, spa: 50, spd: 61, spe: 34 },
 		abilities: { 0: "Sweet Veil", H: "Aroma Veil" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			acidarmor: "9L30",
@@ -38293,6 +39073,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 95, atk: 60, def: 79, spa: 100, spd: 125, spe: 81 },
 		abilities: { 0: "Marvel Scale", 1: "Competitive", H: "Cute Charm" },
+		passive: "Magic Guard",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -38345,6 +39126,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 95, atk: 80, def: 105, spa: 40, spd: 70, spe: 100 },
 		abilities: { 0: "Thick Fat", 1: "Scrappy", H: "Sap Sipper" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -38442,6 +39224,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 20, atk: 25, def: 45, spa: 70, spd: 90, spe: 60 },
 		abilities: { 0: "Soundproof", 1: "Filter", H: "Technician" },
+		passive: "Prankster",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -38534,6 +39317,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Fairy"],
 		baseStats: { hp: 55, atk: 90, def: 80, spa: 50, spd: 105, spe: 96 },
 		abilities: { 0: "Disguise" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -38627,12 +39411,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Fairy"],
 		baseStats: { hp: 55, atk: 90, def: 80, spa: 50, spd: 105, spe: 96 },
 		abilities: { 0: "Disguise" },
+		passive: "Tough Claws",
 		tier: "OU",
 	},
 	minccino: {
 		types: ["Normal"],
 		baseStats: { hp: 55, atk: 50, def: 40, spa: 40, spd: 40, spe: 75 },
 		abilities: { 0: "Cute Charm", 1: "Technician", H: "Skill Link" },
+		passive: "Fur Coat",
 		tier: "LC",
 		learnset: {
 			afteryou: "9L49",
@@ -38713,6 +39499,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 60, atk: 60, def: 100, spa: 60, spd: 100, spe: 60 },
 		abilities: { 0: "Shields Down" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -38785,42 +39572,49 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 60, atk: 100, def: 60, spa: 100, spd: 60, spe: 120 },
 		abilities: { 0: "Shields Down" },
+		passive: "Aerilate",
 		tier: "OU",
 	},
 	miniorgreen: {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 60, atk: 100, def: 60, spa: 100, spd: 60, spe: 120 },
 		abilities: { 0: "Shields Down" },
+		passive: "Aerilate",
 		tier: "OU",
 	},
 	miniorindigo: {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 60, atk: 100, def: 60, spa: 100, spd: 60, spe: 120 },
 		abilities: { 0: "Shields Down" },
+		passive: "Aerilate",
 		tier: "OU",
 	},
 	miniororange: {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 60, atk: 100, def: 60, spa: 100, spd: 60, spe: 120 },
 		abilities: { 0: "Shields Down" },
+		passive: "Aerilate",
 		tier: "OU",
 	},
 	miniorviolet: {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 60, atk: 100, def: 60, spa: 100, spd: 60, spe: 120 },
 		abilities: { 0: "Shields Down" },
+		passive: "Aerilate",
 		tier: "OU",
 	},
 	minioryellow: {
 		types: ["Rock", "Flying"],
 		baseStats: { hp: 60, atk: 100, def: 60, spa: 100, spd: 60, spe: 120 },
 		abilities: { 0: "Shields Down" },
+		passive: "Aerilate",
 		tier: "OU",
 	},
 	minun: {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 40, def: 50, spa: 75, spd: 85, spe: 95 },
 		abilities: { 0: "Minus", H: "Volt Absorb" },
+		passive: "Friend Guard",
 		tier: "OU",
 		learnset: {
 			agility: "9L37",
@@ -38903,6 +39697,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Dragon"],
 		baseStats: { hp: 100, atk: 85, def: 100, spa: 135, spd: 115, spe: 135 },
 		abilities: { 0: "Hadron Engine" },
+		passive: "Compound Eyes",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -38975,6 +39770,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 60, atk: 60, def: 60, spa: 85, spd: 85, spe: 85 },
 		abilities: { 0: "Levitate" },
+		passive: "Beads of Ruin",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -39078,6 +39874,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 60, atk: 60, def: 60, spa: 105, spd: 105, spe: 105 },
 		abilities: { 0: "Levitate" },
+		passive: "Beads of Ruin",
 		tier: "OU",
 		learnset: {
 			astonish: "9L10",
@@ -39110,6 +39907,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 90, atk: 100, def: 90, spa: 125, spd: 85, spe: 90 },
 		abilities: { 0: "Pressure", H: "Flame Body" },
+		passive: "Drought",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -39192,6 +39990,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Flying"],
 		baseStats: { hp: 90, atk: 85, def: 90, spa: 100, spd: 125, spe: 90 },
 		abilities: { 0: "Berserk" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -39262,6 +40061,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 64, atk: 78, def: 52, spa: 78, spd: 52, spe: 81 },
 		abilities: { 0: "Blaze", H: "Iron Fist" },
+		passive: "Defiant",
 		tier: "NFE",
 		learnset: {
 			acrobatics: "9L46",
@@ -39297,6 +40097,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fairy"],
 		baseStats: { hp: 40, atk: 35, def: 55, spa: 65, spd: 75, spe: 15 },
 		abilities: { 0: "Illuminate", 1: "Effect Spore", H: "Rain Dish" },
+		passive: "Triage",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -39359,6 +40160,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fairy"],
 		baseStats: { hp: 65, atk: 60, def: 45, spa: 75, spd: 55, spe: 70 },
 		abilities: { 0: "Prankster", 1: "Frisk", H: "Pickpocket" },
+		passive: "Intimidate",
 		tier: "NFE",
 		learnset: {
 			assurance: "9L16",
@@ -39387,6 +40189,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Dark"],
 		baseStats: { hp: 58, atk: 95, def: 58, spa: 70, spd: 58, spe: 97 },
 		abilities: { 0: "Hunger Switch" },
+		passive: "Moody",
 		tier: "OU",
 		learnset: {
 			agility: "9L40",
@@ -39473,12 +40276,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Dark"],
 		baseStats: { hp: 58, atk: 95, def: 58, spa: 70, spd: 58, spe: 97 },
 		abilities: { 0: "Hunger Switch" },
+		passive: "Moody",
 		tier: "OU",
 	},
 	mothim: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 70, atk: 94, def: 50, spa: 94, spd: 50, spe: 66 },
 		abilities: { 0: "Swarm", H: "Tinted Lens" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -39551,6 +40356,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 40, atk: 45, def: 65, spa: 100, spd: 120, spe: 90 },
 		abilities: { 0: "Soundproof", 1: "Filter", H: "Technician" },
+		passive: "Prankster",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -39616,6 +40422,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Psychic"],
 		baseStats: { hp: 50, atk: 65, def: 65, spa: 90, spd: 90, spe: 100 },
 		abilities: { 0: "Vital Spirit", 1: "Screen Cleaner", H: "Ice Body" },
+		passive: "Prankster",
 		tier: "NFE",
 		learnset: {
 			allyswitch: "9L15",
@@ -39681,6 +40488,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Psychic"],
 		baseStats: { hp: 80, atk: 85, def: 75, spa: 110, spd: 100, spe: 70 },
 		abilities: { 0: "Tangled Feet", 1: "Screen Cleaner", H: "Ice Body" },
+		passive: "Prankster",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L1",
@@ -39796,6 +40604,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 70, atk: 100, def: 70, spa: 45, spd: 55, spe: 45 },
 		abilities: { 0: "Own Tempo", 1: "Stamina", H: "Inner Focus" },
+		passive: "Sap Sipper",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -39862,6 +40671,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 70, def: 50, spa: 50, spd: 50, spe: 40 },
 		abilities: { 0: "Torrent", H: "Damp" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L30",
@@ -39942,6 +40752,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 100, atk: 125, def: 100, spa: 55, spd: 85, spe: 35 },
 		abilities: { 0: "Own Tempo", 1: "Stamina", H: "Inner Focus" },
+		passive: "Sap Sipper",
 		tier: "OU",
 		learnset: {
 			bide: "9L22",
@@ -39977,6 +40788,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 105, atk: 105, def: 75, spa: 65, spd: 100, spe: 50 },
 		abilities: { 0: "Stench", 1: "Sticky Hold", H: "Poison Touch" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L46",
@@ -40022,6 +40834,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dark"],
 		baseStats: { hp: 105, atk: 105, def: 75, spa: 65, spd: 100, spe: 50 },
 		abilities: { 0: "Poison Touch", 1: "Gluttony", H: "Power of Alchemy" },
+		passive: "Toxic Debris",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L46",
@@ -40058,6 +40871,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 135, atk: 85, def: 40, spa: 40, spd: 85, spe: 5 },
 		abilities: { 0: "Pickup", 1: "Thick Fat", H: "Gluttony" },
+		passive: "Cheek Pouch",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L22",
@@ -40167,6 +40981,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Psychic"],
 		baseStats: { hp: 88, atk: 75, def: 66, spa: 130, spd: 90, spe: 106 },
 		abilities: { 0: "Toxic Chain", H: "Frisk" },
+		passive: "Magician",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -40240,6 +41055,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 76, atk: 25, def: 45, spa: 67, spd: 55, spe: 24 },
 		abilities: { 0: "Forewarn", 1: "Synchronize", H: "Telepathy" },
+		passive: "Neutralizing Gas",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -40326,6 +41142,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Flying"],
 		baseStats: { hp: 60, atk: 85, def: 42, spa: 85, spd: 42, spe: 91 },
 		abilities: { 0: "Insomnia", 1: "Super Luck", H: "Prankster" },
+		passive: "Unnerve",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -40419,6 +41236,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 116, atk: 55, def: 85, spa: 107, spd: 95, spe: 29 },
 		abilities: { 0: "Forewarn", 1: "Synchronize", H: "Telepathy" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 		learnset: {
 			aurasphere: "9M",
@@ -40456,6 +41274,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 55, atk: 55, def: 75, spa: 35, spd: 35, spe: 25 },
 		abilities: { 0: "Purifying Salt", 1: "Sturdy", H: "Clear Body" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9M",
@@ -40511,6 +41330,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 60, atk: 60, def: 100, spa: 35, spd: 65, spe: 35 },
 		abilities: { 0: "Purifying Salt", 1: "Sturdy", H: "Clear Body" },
+		passive: "Solid Rock",
 		tier: "NFE",
 		learnset: {
 			bodypress: "9M",
@@ -40542,6 +41362,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dragon"],
 		baseStats: { hp: 73, atk: 73, def: 73, spa: 127, spd: 73, spe: 121 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			acid: "9L1",
@@ -40608,6 +41429,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 40, atk: 50, def: 45, spa: 70, spd: 45, spe: 70 },
 		abilities: { 0: "Synchronize", 1: "Early Bird", H: "Magic Bounce" },
+		passive: "Tinted Lens",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -40697,6 +41519,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 97, atk: 107, def: 101, spa: 127, spd: 89, spe: 79 },
 		abilities: { 0: "Prism Armor" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -40797,6 +41620,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Ghost"],
 		baseStats: { hp: 97, atk: 113, def: 109, spa: 157, spd: 127, spe: 77 },
 		abilities: { 0: "Prism Armor" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -40898,6 +41722,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Steel"],
 		baseStats: { hp: 97, atk: 157, def: 127, spa: 113, spd: 109, spe: 77 },
 		abilities: { 0: "Prism Armor" },
+		passive: "Full Metal Body",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -40999,6 +41824,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Dragon"],
 		baseStats: { hp: 97, atk: 167, def: 97, spa: 167, spd: 97, spe: 129 },
 		abilities: { 0: "Neuroforce" },
+		passive: "Dazzling",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -41101,6 +41927,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 40, atk: 28, def: 28, spa: 47, spd: 52, spe: 50 },
 		abilities: { 0: "Run Away", 1: "Unburden", H: "Stakeout" },
+		passive: "Magician",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -41155,6 +41982,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Ground"],
 		baseStats: { hp: 81, atk: 102, def: 77, spa: 85, spd: 75, spe: 85 },
 		abilities: { 0: "Poison Point", 1: "Rivalry", H: "Sheer Force" },
+		passive: "Guts",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -41235,6 +42063,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Ground"],
 		baseStats: { hp: 90, atk: 92, def: 87, spa: 75, spd: 85, spe: 76 },
 		abilities: { 0: "Poison Point", 1: "Rivalry", H: "Sheer Force" },
+		passive: "Toxic Debris",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -41315,6 +42144,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 55, atk: 47, def: 52, spa: 40, spd: 40, spe: 41 },
 		abilities: { 0: "Poison Point", 1: "Rivalry", H: "Hustle" },
+		passive: "Toxic Debris",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -41391,6 +42221,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 46, atk: 57, def: 40, spa: 40, spd: 40, spe: 50 },
 		abilities: { 0: "Poison Point", 1: "Rivalry", H: "Hustle" },
+		passive: "Guts",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -41466,6 +42297,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 70, atk: 62, def: 67, spa: 55, spd: 55, spe: 56 },
 		abilities: { 0: "Poison Point", 1: "Rivalry", H: "Hustle" },
+		passive: "Toxic Debris",
 		tier: "NFE",
 		learnset: {
 			banefulbunker: "9M",
@@ -41495,6 +42327,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 61, atk: 72, def: 57, spa: 55, spd: 55, spe: 65 },
 		abilities: { 0: "Poison Point", 1: "Rivalry", H: "Hustle" },
+		passive: "Guts",
 		tier: "NFE",
 		learnset: {
 			captivate: "9L50",
@@ -41524,6 +42357,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Poison"],
 		baseStats: { hp: 109, atk: 53, def: 47, spa: 127, spd: 131, spe: 103 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			acid: "9L1",
@@ -41605,6 +42439,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Ground"],
 		baseStats: { hp: 31, atk: 45, def: 90, spa: 30, spd: 30, spe: 40 },
 		abilities: { 0: "Compound Eyes", H: "Run Away" },
+		passive: "Technician",
 		tier: "LC",
 		learnset: {
 			absorb: "9L5",
@@ -41662,6 +42497,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 73, atk: 76, def: 75, spa: 81, spd: 100, spe: 100 },
 		abilities: { 0: "Flash Fire", H: "Drought" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L9",
@@ -41709,6 +42545,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Fairy"],
 		baseStats: { hp: 73, atk: 67, def: 75, spa: 81, spd: 100, spe: 109 },
 		abilities: { 0: "Snow Cloak", H: "Snow Warning" },
+		passive: "Ice Body",
 		tier: "OU",
 		learnset: {
 			aurorabeam: "9L28",
@@ -41756,6 +42593,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 61, atk: 90, def: 45, spa: 50, spd: 50, spe: 160 },
 		abilities: { 0: "Speed Boost", H: "Infiltrator" },
+		passive: "Technician",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -41799,6 +42637,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 100, atk: 50, def: 50, spa: 86, spd: 96, spe: 70 },
 		abilities: { 0: "Insomnia", 1: "Keen Eye", H: "Tinted Lens" },
+		passive: "Aerilate",
 		tier: "OU",
 		learnset: {
 			aeroblast: "9M",
@@ -41837,6 +42676,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying", "Dragon"],
 		baseStats: { hp: 40, atk: 30, def: 35, spa: 45, spd: 40, spe: 55 },
 		abilities: { 0: "Frisk", 1: "Infiltrator", H: "Telepathy" },
+		passive: "Cheek Pouch",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -41915,6 +42755,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying", "Dragon"],
 		baseStats: { hp: 85, atk: 70, def: 80, spa: 97, spd: 80, spe: 123 },
 		abilities: { 0: "Frisk", 1: "Infiltrator", H: "Telepathy" },
+		passive: "Punk Rock",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -41961,6 +42802,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 30, atk: 45, def: 135, spa: 45, spd: 90, spe: 30 },
 		abilities: { 0: "Sturdy", 1: "Magnet Pull", H: "Sand Force" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9M",
@@ -42044,6 +42886,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Ground"],
 		baseStats: { hp: 60, atk: 60, def: 40, spa: 65, spd: 45, spe: 35 },
 		abilities: { 0: "Oblivious", 1: "Simple", H: "Own Tempo" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L19",
@@ -42131,6 +42974,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dark"],
 		baseStats: { hp: 70, atk: 70, def: 40, spa: 60, spd: 40, spe: 60 },
 		abilities: { 0: "Chlorophyll", 1: "Early Bird", H: "Pickpocket" },
+		passive: "Sharpness",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L3",
@@ -42187,6 +43031,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 33, atk: 46, def: 40, spa: 21, spd: 25, spe: 45 },
 		abilities: { 0: "Swarm", H: "Tinted Lens" },
+		passive: "Technician",
 		tier: "LC",
 		learnset: {
 			agility: "9L30",
@@ -42235,6 +43080,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Normal"],
 		baseStats: { hp: 93, atk: 90, def: 101, spa: 60, spd: 81, spe: 95 },
 		abilities: { 0: "Reckless", 1: "Guts", H: "Defiant" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			assurance: "9M",
@@ -42337,6 +43183,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 75, atk: 105, def: 75, spa: 105, spd: 75, spe: 45 },
 		abilities: { 0: "Suction Cups", 1: "Sniper", H: "Moody" },
+		passive: "Special Order",
 		tier: "OU",
 		learnset: {
 			aurorabeam: "9L12",
@@ -42376,6 +43223,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 45, atk: 50, def: 55, spa: 75, spd: 65, spe: 30 },
 		abilities: { 0: "Chlorophyll", H: "Run Away" },
+		passive: "Triage",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -42446,6 +43294,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Defiant" },
+		passive: "Opportunist",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -42525,48 +43374,56 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Rock"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Sturdy" },
+		passive: "Magic Guard",
 		tier: "OU",
 	},
 	ogerponcornerstonetera: {
 		types: ["Grass", "Rock"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Embody Aspect (Cornerstone)" },
+		passive: "Magic Guard",
 		tier: "OU",
 	},
 	ogerponhearthflame: {
 		types: ["Grass", "Fire"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Mold Breaker" },
+		passive: "Flash Fire",
 		tier: "OU",
 	},
 	ogerponhearthflametera: {
 		types: ["Grass", "Fire"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Embody Aspect (Hearthflame)" },
+		passive: "Flash Fire",
 		tier: "OU",
 	},
 	ogerpontealtera: {
 		types: ["Grass"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Embody Aspect (Teal)" },
+		passive: "Opportunist",
 		tier: "OU",
 	},
 	ogerponwellspring: {
 		types: ["Grass", "Water"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Water Absorb" },
+		passive: "Super Luck",
 		tier: "OU",
 	},
 	ogerponwellspringtera: {
 		types: ["Grass", "Water"],
 		baseStats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 },
 		abilities: { 0: "Embody Aspect (Wellspring)" },
+		passive: "Super Luck",
 		tier: "OU",
 	},
 	oinkologne: {
 		types: ["Normal"],
 		baseStats: { hp: 110, atk: 100, def: 75, spa: 59, spd: 80, spe: 65 },
 		abilities: { 0: "Lingering Aroma", 1: "Gluttony", H: "Thick Fat" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			belch: "9L54",
@@ -42601,6 +43458,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 115, atk: 90, def: 70, spa: 59, spd: 90, spe: 65 },
 		abilities: { 0: "Aroma Veil", 1: "Gluttony", H: "Thick Fat" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			belch: "9L51",
@@ -42635,6 +43493,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Fighting"],
 		baseStats: { hp: 88, atk: 128, def: 115, spa: 58, spd: 86, spe: 80 },
 		abilities: { 0: "Toxic Chain", H: "Guard Dog" },
+		passive: "Dark Aura",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -42717,6 +43576,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Water"],
 		baseStats: { hp: 35, atk: 40, def: 100, spa: 90, spd: 55, spe: 35 },
 		abilities: { 0: "Swift Swim", 1: "Shell Armor", H: "Weak Armor" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9L37",
@@ -42795,6 +43655,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Water"],
 		baseStats: { hp: 70, atk: 60, def: 125, spa: 115, spd: 70, spe: 55 },
 		abilities: { 0: "Swift Swim", 1: "Shell Armor", H: "Weak Armor" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L37",
@@ -42834,6 +43695,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Ground"],
 		baseStats: { hp: 35, atk: 45, def: 160, spa: 30, spd: 45, spe: 70 },
 		abilities: { 0: "Rock Head", 1: "Sturdy", H: "Weak Armor" },
+		passive: "Rocky Payload",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9M",
@@ -42919,6 +43781,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Psychic"],
 		baseStats: { hp: 90, atk: 60, def: 80, spa: 90, spd: 110, spe: 60 },
 		abilities: { 0: "Inner Focus", 1: "Telepathy", H: "Symbiosis" },
+		passive: "Power Spot",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L5",
@@ -43015,6 +43878,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Psychic"],
 		baseStats: { hp: 60, atk: 45, def: 110, spa: 80, spd: 120, spe: 90 },
 		abilities: { 0: "Swarm", 1: "Frisk", H: "Telepathy" },
+		passive: "Psychic Surge",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L40",
@@ -43049,6 +43913,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Psychic"],
 		baseStats: { hp: 75, atk: 50, def: 140, spa: 100, spd: 150, spe: 90 },
 		abilities: { 0: "Trace" },
+		passive: "Psychic Surge",
 		tier: "OU",
 		gmax: true,
 	},
@@ -43056,6 +43921,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 75, atk: 70, def: 70, spa: 98, spd: 70, spe: 93 },
 		abilities: { 0: "Dancer" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L23",
@@ -43130,24 +43996,28 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 75, atk: 70, def: 70, spa: 98, spd: 70, spe: 93 },
 		abilities: { 0: "Dancer" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	oricoriopompom: {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 75, atk: 70, def: 70, spa: 98, spd: 70, spe: 93 },
 		abilities: { 0: "Dancer" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	oricoriosensu: {
 		types: ["Ghost", "Flying"],
 		baseStats: { hp: 75, atk: 70, def: 70, spa: 98, spd: 70, spe: 93 },
 		abilities: { 0: "Dancer" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	orthworm: {
 		types: ["Steel"],
 		baseStats: { hp: 70, atk: 85, def: 145, spa: 60, spd: 55, spe: 65 },
 		abilities: { 0: "Earth Eater", H: "Sand Veil" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -43206,6 +44076,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 55, def: 45, spa: 63, spd: 45, spe: 45 },
 		abilities: { 0: "Torrent", H: "Shell Armor" },
+		passive: "Mold Breaker",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L27",
@@ -43288,6 +44159,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Poison"],
 		baseStats: { hp: 85, atk: 115, def: 95, spa: 65, spd: 65, spe: 85 },
 		abilities: { 0: "Poison Point", 1: "Swift Swim", H: "Intimidate" },
+		passive: "Merciless",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -43373,6 +44245,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 45, def: 70, spa: 45, spd: 90, spe: 95 },
 		abilities: { 0: "Run Away", 1: "Pickup", H: "Volt Absorb" },
+		passive: "Honey Gather",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -43458,6 +44331,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 100, atk: 70, def: 72, spa: 53, spd: 62, spe: 100 },
 		abilities: { 0: "Zero to Hero" },
+		passive: "Emergency Exit",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L29",
@@ -43504,12 +44378,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 100, atk: 160, def: 97, spa: 106, spd: 87, spe: 100 },
 		abilities: { 0: "Zero to Hero" },
+		passive: "Iron Fist",
 		tier: "OU",
 	},
 	palkia: {
 		types: ["Water", "Dragon"],
 		baseStats: { hp: 90, atk: 120, def: 100, spa: 150, spd: 120, spe: 100 },
 		abilities: { 0: "Pressure", H: "Telepathy" },
+		passive: "Berserk",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -43614,12 +44490,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dragon"],
 		baseStats: { hp: 90, atk: 100, def: 100, spa: 150, spd: 120, spe: 120 },
 		abilities: { 0: "Pressure", H: "Telepathy" },
+		passive: "Berserk",
 		tier: "OU",
 	},
 	palossand: {
 		types: ["Ghost", "Ground"],
 		baseStats: { hp: 85, atk: 75, def: 110, spa: 100, spd: 75, spe: 35 },
 		abilities: { 0: "Water Compaction", H: "Sand Veil" },
+		passive: "Sand Spit",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -43654,6 +44532,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 75, atk: 65, def: 55, spa: 65, spd: 55, spe: 69 },
 		abilities: { 0: "Swift Swim", 1: "Hydration", H: "Water Absorb" },
+		passive: "Poison Heal",
 		tier: "NFE",
 		learnset: {
 			acid: "9L1",
@@ -43687,6 +44566,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 67, atk: 82, def: 62, spa: 46, spd: 48, spe: 43 },
 		abilities: { 0: "Iron Fist", 1: "Mold Breaker", H: "Scrappy" },
+		passive: "Technician",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -43782,6 +44662,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Dark"],
 		baseStats: { hp: 95, atk: 124, def: 78, spa: 69, spd: 71, spe: 58 },
 		abilities: { 0: "Iron Fist", 1: "Mold Breaker", H: "Scrappy" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			armthrust: "9L6",
@@ -43836,6 +44717,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 53, def: 48, spa: 53, spd: 48, spe: 64 },
 		abilities: { 0: "Gluttony", H: "Torrent" },
+		passive: "Sap Sipper",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L31",
@@ -43921,6 +44803,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 50, atk: 53, def: 48, spa: 53, spd: 48, spe: 64 },
 		abilities: { 0: "Gluttony", H: "Overgrow" },
+		passive: "Well-Baked Body",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L31",
@@ -44002,6 +44885,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 50, atk: 53, def: 48, spa: 53, spd: 48, spe: 64 },
 		abilities: { 0: "Gluttony", H: "Blaze" },
+		passive: "Water Absorb",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L31",
@@ -44083,6 +44967,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Grass"],
 		baseStats: { hp: 35, atk: 70, def: 55, spa: 45, spd: 55, spe: 25 },
 		abilities: { 0: "Effect Spore", 1: "Dry Skin", H: "Damp" },
+		passive: "Triage",
 		tier: "LC",
 		learnset: {
 			absorb: "9L9",
@@ -44163,6 +45048,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Grass"],
 		baseStats: { hp: 60, atk: 95, def: 80, spa: 60, spd: 80, spe: 30 },
 		abilities: { 0: "Effect Spore", 1: "Dry Skin", H: "Damp" },
+		passive: "Triage",
 		tier: "OU",
 		learnset: {
 			absorb: "9L9",
@@ -44194,6 +45080,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 100, atk: 120, def: 90, spa: 40, spd: 60, spe: 80 },
 		abilities: { 0: "Receiver", H: "Defiant" },
+		passive: "Libero",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -44289,6 +45176,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 45, atk: 55, def: 39, spa: 35, spd: 39, spe: 42 },
 		abilities: { 0: "Run Away", 1: "Keen Eye", H: "Analytic" },
+		passive: "No Guard",
 		tier: "LC",
 		learnset: {
 			afteryou: "9L23",
@@ -44359,6 +45247,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 45, atk: 50, def: 20, spa: 40, spd: 25, spe: 60 },
 		abilities: { 0: "Static", 1: "Natural Cure", H: "Iron Fist" },
+		passive: "Transistor",
 		tier: "LC",
 		learnset: {
 			agility: "9L40",
@@ -44421,6 +45310,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Fighting"],
 		baseStats: { hp: 60, atk: 75, def: 40, spa: 50, spd: 40, spe: 85 },
 		abilities: { 0: "Volt Absorb", 1: "Natural Cure", H: "Iron Fist" },
+		passive: "Transistor",
 		tier: "NFE",
 		learnset: {
 			agility: "9L46",
@@ -44456,6 +45346,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Fighting"],
 		baseStats: { hp: 70, atk: 115, def: 70, spa: 70, spd: 60, spe: 105 },
 		abilities: { 0: "Volt Absorb", 1: "Natural Cure", H: "Iron Fist" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			agility: "9L54",
@@ -44502,6 +45393,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Steel"],
 		baseStats: { hp: 45, atk: 85, def: 70, spa: 40, spd: 40, spe: 60 },
 		abilities: { 0: "Defiant", 1: "Inner Focus", H: "Pressure" },
+		passive: "Sword of Ruin",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -44588,6 +45480,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Ghost"],
 		baseStats: { hp: 88, atk: 88, def: 160, spa: 88, spd: 88, spe: 88 },
 		abilities: { 0: "Poison Puppeteer" },
+		passive: "Toxic Chain",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -44642,6 +45535,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Flying"],
 		baseStats: { hp: 60, atk: 50, def: 100, spa: 95, spd: 70, spe: 65 },
 		abilities: { 0: "Keen Eye", 1: "Drizzle", H: "Rain Dish" },
+		passive: "Swift Swim",
 		tier: "OU",
 		learnset: {
 			bodyslam: "9M",
@@ -44680,6 +45574,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 70, atk: 110, def: 100, spa: 50, spd: 60, spe: 50 },
 		abilities: { 0: "Battle Armor", 1: "Tough Claws", H: "Steely Spirit" },
+		passive: "Unburden",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -44785,6 +45680,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 65, atk: 70, def: 60, spa: 65, spd: 65, spe: 115 },
 		abilities: { 0: "Limber", 1: "Technician", H: "Unnerve" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			assurance: "9L49",
@@ -44823,6 +45719,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 65, atk: 60, def: 60, spa: 75, spd: 65, spe: 115 },
 		abilities: { 0: "Fur Coat", 1: "Technician", H: "Rattled" },
+		passive: "Dazzling",
 		tier: "OU",
 		learnset: {
 			assurance: "9L49",
@@ -44866,6 +45763,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 45, atk: 35, def: 50, spa: 70, spd: 50, spe: 30 },
 		abilities: { 0: "Chlorophyll", 1: "Own Tempo", H: "Leaf Guard" },
+		passive: "Flower Veil",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -44927,6 +45825,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 90, atk: 60, def: 60, spa: 40, spd: 40, spe: 40 },
 		abilities: { 0: "Pickup", H: "Sand Veil" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9M",
@@ -45008,6 +45907,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 43, atk: 70, def: 48, spa: 50, spd: 60, spe: 38 },
 		abilities: { 0: "Natural Cure", 1: "Frisk", H: "Harvest" },
+		passive: "Shadow Tag",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -45095,6 +45995,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fighting"],
 		baseStats: { hp: 71, atk: 137, def: 37, spa: 137, spd: 37, spe: 151 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Tinted Lens",
 		tier: "OU",
 		learnset: {
 			agility: "9L37",
@@ -45171,6 +46072,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 80, atk: 80, def: 80, spa: 80, spd: 80, spe: 80 },
 		abilities: { 0: "Hydration" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L24",
@@ -45245,6 +46147,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 20, atk: 40, def: 15, spa: 35, spd: 35, spe: 60 },
 		abilities: { 0: "Static", H: "Lightning Rod" },
+		passive: "Transistor",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -45322,12 +46225,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 20, atk: 40, def: 15, spa: 35, spd: 35, spe: 60 },
 		abilities: { 0: "Static", H: "Lightning Rod" },
+		passive: "Sturdy",
 		tier: "LC",
 	},
 	pidgeot: {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 83, atk: 80, def: 75, spa: 70, spd: 70, spe: 101 },
 		abilities: { 0: "Keen Eye", 1: "Tangled Feet", H: "Big Pecks" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L1",
@@ -45361,12 +46266,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 83, atk: 80, def: 80, spa: 135, spd: 80, spe: 121 },
 		abilities: { 0: "No Guard" },
+		passive: "Sheer Force",
 		tier: "OU",
 	},
 	pidgeotto: {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 63, atk: 60, def: 55, spa: 50, spd: 50, spe: 71 },
 		abilities: { 0: "Keen Eye", 1: "Tangled Feet", H: "Big Pecks" },
+		passive: "Gale Wings",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9L45",
@@ -45396,6 +46303,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 40, atk: 45, def: 40, spa: 35, spd: 35, spe: 56 },
 		abilities: { 0: "Keen Eye", 1: "Tangled Feet", H: "Big Pecks" },
+		passive: "Gale Wings",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L37",
@@ -45463,6 +46371,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 50, atk: 55, def: 50, spa: 36, spd: 30, spe: 43 },
 		abilities: { 0: "Big Pecks", 1: "Super Luck", H: "Rivalry" },
+		passive: "Sniper",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -45522,6 +46431,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Fighting"],
 		baseStats: { hp: 90, atk: 93, def: 55, spa: 70, spd: 55, spe: 55 },
 		abilities: { 0: "Blaze", H: "Thick Fat" },
+		passive: "Rock Head",
 		tier: "NFE",
 		learnset: {
 			armthrust: "9L1",
@@ -45571,6 +46481,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 },
 		abilities: { 0: "Static", H: "Lightning Rod" },
+		passive: "Transistor",
 		tier: "NFE",
 		learnset: {
 			agility: "9L45",
@@ -45624,6 +46535,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 45, atk: 80, def: 50, spa: 75, spd: 60, spe: 120 },
 		abilities: { 0: "Static", H: "Lightning Rod" },
+		passive: "Costar",
 		tier: "NFE",
 		learnset: {
 			agility: "9L45",
@@ -45678,6 +46590,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 125, atk: 95, def: 60, spa: 90, spd: 70, spe: 90 },
 		abilities: { 0: "Lightning Rod" },
+		passive: "Thick Fat",
 		tier: "OU",
 		gmax: true,
 	},
@@ -45685,6 +46598,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 45, atk: 80, def: 50, spa: 75, spd: 60, spe: 120 },
 		abilities: { 0: "Static", H: "Lightning Rod" },
+		passive: "Sturdy",
 		tier: "NFE",
 		learnset: {
 			agility: "9L45",
@@ -45742,6 +46656,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 35, atk: 75, def: 30, spa: 30, spd: 30, spe: 65 },
 		abilities: { 0: "Keen Eye", 1: "Skill Link", H: "Pickup" },
+		passive: "Technician",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -45809,6 +46724,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Ground"],
 		baseStats: { hp: 100, atk: 100, def: 80, spa: 60, spd: 60, spe: 50 },
 		abilities: { 0: "Oblivious", 1: "Snow Cloak", H: "Thick Fat" },
+		passive: "Unaware",
 		tier: "NFE",
 		learnset: {
 			amnesia: "9L58",
@@ -45845,6 +46761,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 48, atk: 101, def: 95, spa: 91, spd: 85, spe: 15 },
 		abilities: { 0: "Lightning Rod", H: "Electric Surge" },
+		passive: "Electromorphosis",
 		tier: "OU",
 		learnset: {
 			acupressure: "9L55",
@@ -45919,6 +46836,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 50, atk: 65, def: 90, spa: 35, spd: 35, spe: 15 },
 		abilities: { 0: "Sturdy", H: "Overcoat" },
+		passive: "Rough Skin",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -46001,6 +46919,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 65, atk: 125, def: 100, spa: 55, spd: 70, spe: 85 },
 		abilities: { 0: "Hyper Cutter", 1: "Mold Breaker", H: "Moxie" },
+		passive: "Tinted Lens",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -46087,12 +47006,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 65, atk: 155, def: 120, spa: 65, spd: 90, spe: 105 },
 		abilities: { 0: "Aerilate" },
+		passive: "Mold Breaker",
 		tier: "OU",
 	},
 	piplup: {
 		types: ["Water"],
 		baseStats: { hp: 53, atk: 51, def: 53, spa: 61, spd: 56, spe: 40 },
 		abilities: { 0: "Torrent", H: "Competitive" },
+		passive: "Cute Charm",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -46178,6 +47099,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 50, def: 40, spa: 85, spd: 75, spe: 95 },
 		abilities: { 0: "Plus", H: "Lightning Rod" },
+		passive: "Power Spot",
 		tier: "OU",
 		learnset: {
 			agility: "9L37",
@@ -46262,6 +47184,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 67, atk: 73, def: 67, spa: 73, spd: 67, spe: 73 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Levitate",
 		tier: "LC",
 		learnset: {
 			acid: "9L1",
@@ -46311,6 +47234,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 90, atk: 75, def: 75, spa: 90, spd: 100, spe: 70 },
 		abilities: { 0: "Water Absorb", 1: "Damp", H: "Drizzle" },
+		passive: "No Guard",
 		tier: "OU",
 		learnset: {
 			bellydrum: "9L56",
@@ -46349,6 +47273,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 40, atk: 50, def: 40, spa: 40, spd: 40, spe: 90 },
 		abilities: { 0: "Water Absorb", 1: "Damp", H: "Swift Swim" },
+		passive: "No Guard",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -46423,6 +47348,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 65, atk: 65, def: 65, spa: 50, spd: 50, spe: 90 },
 		abilities: { 0: "Water Absorb", 1: "Damp", H: "Swift Swim" },
+		passive: "No Guard",
 		tier: "NFE",
 		learnset: {
 			bellydrum: "9L56",
@@ -46465,6 +47391,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fighting"],
 		baseStats: { hp: 90, atk: 95, def: 95, spa: 70, spd: 90, spe: 70 },
 		abilities: { 0: "Water Absorb", 1: "Damp", H: "Swift Swim" },
+		passive: "No Guard",
 		tier: "OU",
 		learnset: {
 			batonpass: "9M",
@@ -46521,6 +47448,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ghost"],
 		baseStats: { hp: 40, atk: 45, def: 45, spa: 74, spd: 54, spe: 50 },
 		abilities: { 0: "Hospitality", H: "Heatproof" },
+		passive: "Triage",
 		tier: "LC",
 		learnset: {
 			absorb: "9L5",
@@ -46575,12 +47503,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ghost"],
 		baseStats: { hp: 40, atk: 45, def: 45, spa: 74, spd: 54, spe: 50 },
 		abilities: { 0: "Hospitality", H: "Heatproof" },
+		passive: "Triage",
 		tier: "LC",
 	},
 	polteageist: {
 		types: ["Ghost"],
 		baseStats: { hp: 60, atk: 65, def: 65, spa: 134, spd: 114, spe: 70 },
 		abilities: { 0: "Weak Armor", H: "Cursed Body" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -46616,12 +47546,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 60, atk: 65, def: 65, spa: 134, spd: 114, spe: 70 },
 		abilities: { 0: "Weak Armor", H: "Cursed Body" },
+		passive: "Sturdy",
 		tier: "OU",
 	},
 	ponyta: {
 		types: ["Fire"],
 		baseStats: { hp: 50, atk: 85, def: 55, spa: 65, spd: 65, spe: 90 },
 		abilities: { 0: "Run Away", 1: "Flash Fire", H: "Flame Body" },
+		passive: "Fire Mane",
 		tier: "LC",
 		learnset: {
 			agility: "9L37",
@@ -46690,6 +47622,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 50, atk: 85, def: 55, spa: 65, spd: 65, spe: 90 },
 		abilities: { 0: "Run Away", 1: "Pastel Veil", H: "Anticipation" },
+		passive: "Chilling Neigh",
 		tier: "LC",
 		learnset: {
 			agility: "9L37",
@@ -46750,6 +47683,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 35, atk: 55, def: 35, spa: 30, spd: 30, spe: 35 },
 		abilities: { 0: "Run Away", 1: "Quick Feet", H: "Rattled" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			assurance: "9L22",
@@ -46831,6 +47765,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 54, def: 54, spa: 66, spd: 56, spe: 40 },
 		abilities: { 0: "Torrent", H: "Liquid Voice" },
+		passive: "Punk Rock",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -46906,6 +47841,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 65, atk: 60, def: 70, spa: 85, spd: 75, spe: 40 },
 		abilities: { 0: "Trace", 1: "Download", H: "Analytic" },
+		passive: "Transistor",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -46993,6 +47929,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 85, atk: 80, def: 90, spa: 105, spd: 95, spe: 60 },
 		abilities: { 0: "Trace", 1: "Download", H: "Analytic" },
+		passive: "Transistor",
 		tier: "NFE",
 		learnset: {
 			agility: "9L16",
@@ -47027,6 +47964,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 85, atk: 80, def: 70, spa: 135, spd: 75, spe: 90 },
 		abilities: { 0: "Adaptability", 1: "Download", H: "Analytic" },
+		passive: "Protean",
 		tier: "OU",
 		learnset: {
 			agility: "9L16",
@@ -47067,6 +48005,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fairy"],
 		baseStats: { hp: 80, atk: 74, def: 74, spa: 126, spd: 116, spe: 60 },
 		abilities: { 0: "Torrent", H: "Liquid Voice" },
+		passive: "Punk Rock",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -47114,6 +48053,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 65, atk: 105, def: 60, spa: 60, spd: 70, spe: 95 },
 		abilities: { 0: "Vital Spirit", 1: "Anger Point", H: "Defiant" },
+		passive: "Iron Fist",
 		tier: "NFE",
 		learnset: {
 			assurance: "9L26",
@@ -47155,6 +48095,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 64, atk: 66, def: 68, spa: 81, spd: 76, spe: 50 },
 		abilities: { 0: "Torrent", H: "Competitive" },
+		passive: "Drizzle",
 		tier: "NFE",
 		learnset: {
 			bide: "9L22",
@@ -47187,6 +48128,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Steel"],
 		baseStats: { hp: 60, atk: 55, def: 145, spa: 75, spd: 150, spe: 40 },
 		abilities: { 0: "Sturdy", 1: "Magnet Pull", H: "Sand Force" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -47230,6 +48172,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 52, def: 48, spa: 65, spd: 50, spe: 55 },
 		abilities: { 0: "Damp", 1: "Cloud Nine", H: "Swift Swim" },
+		passive: "Simple",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -47338,6 +48281,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 49, atk: 66, def: 70, spa: 44, spd: 55, spe: 51 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Illuminate",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -47421,24 +48365,28 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 54, atk: 66, def: 70, spa: 44, spd: 55, spe: 46 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Well-Baked Body",
 		tier: "LC",
 	},
 	pumpkaboosmall: {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 44, atk: 66, def: 70, spa: 44, spd: 55, spe: 56 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Adaptability",
 		tier: "LC",
 	},
 	pumpkaboosuper: {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 59, atk: 66, def: 70, spa: 44, spd: 55, spe: 41 },
 		abilities: { 0: "Pickup", 1: "Frisk", H: "Insomnia" },
+		passive: "Seed Sower",
 		tier: "LC",
 	},
 	pupitar: {
 		types: ["Rock", "Ground"],
 		baseStats: { hp: 70, atk: 84, def: 70, spa: 65, spd: 70, spe: 51 },
 		abilities: { 0: "Shed Skin" },
+		passive: "Solid Rock",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9M",
@@ -47473,6 +48421,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 41, atk: 50, def: 37, spa: 50, spd: 37, spe: 66 },
 		abilities: { 0: "Limber", 1: "Unburden", H: "Prankster" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -47554,6 +48503,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 71, atk: 82, def: 64, spa: 64, spd: 59, spe: 112 },
 		abilities: { 0: "Thick Fat", 1: "Own Tempo", H: "Defiant" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L17",
@@ -47589,6 +48539,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Normal"],
 		baseStats: { hp: 86, atk: 68, def: 72, spa: 109, spd: 66, spe: 106 },
 		abilities: { 0: "Rivalry", 1: "Unnerve", H: "Moxie" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			boomburst: "9M",
@@ -47624,12 +48575,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Normal"],
 		baseStats: { hp: 86, atk: 88, def: 92, spa: 129, spd: 86, spe: 126 },
 		abilities: { 0: "Fire Mane" },
+		passive: "Intimidate",
 		tier: "OU",
 	},
 	pyukumuku: {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 60, def: 130, spa: 30, spd: 130, spe: 5 },
 		abilities: { 0: "Innards Out", H: "Unaware" },
+		passive: "Purifying Salt",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -47679,6 +48632,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 95, atk: 85, def: 85, spa: 65, spd: 65, spe: 35 },
 		abilities: { 0: "Damp", 1: "Water Absorb", H: "Unaware" },
+		passive: "Comatose",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L40",
@@ -47720,6 +48674,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fighting"],
 		baseStats: { hp: 85, atk: 120, def: 80, spa: 85, spd: 75, spe: 85 },
 		abilities: { 0: "Torrent", H: "Moxie" },
+		passive: "Opportunist",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L43",
@@ -47771,6 +48726,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 65, def: 45, spa: 50, spd: 45, spe: 50 },
 		abilities: { 0: "Torrent", H: "Moxie" },
+		passive: "Opportunist",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9L31",
@@ -47825,6 +48781,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 70, atk: 85, def: 65, spa: 65, spd: 60, spe: 65 },
 		abilities: { 0: "Torrent", H: "Moxie" },
+		passive: "Opportunist",
 		tier: "NFE",
 		learnset: {
 			acrobatics: "9L38",
@@ -47853,6 +48810,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 58, atk: 64, def: 58, spa: 80, spd: 65, spe: 80 },
 		abilities: { 0: "Blaze", H: "Flash Fire" },
+		passive: "Drought",
 		tier: "NFE",
 		learnset: {
 			brickbreak: "9M",
@@ -47887,6 +48845,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 61, atk: 78, def: 95, spa: 56, spd: 58, spe: 57 },
 		abilities: { 0: "Overgrow", H: "Bulletproof" },
+		passive: "Rough Skin",
 		tier: "NFE",
 		learnset: {
 			bite: "9L11",
@@ -47916,6 +48875,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Poison"],
 		baseStats: { hp: 65, atk: 95, def: 85, spa: 55, spd: 55, spe: 85 },
 		abilities: { 0: "Poison Point", 1: "Swift Swim", H: "Intimidate" },
+		passive: "Toxic Debris",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -48017,6 +48977,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Poison"],
 		baseStats: { hp: 65, atk: 95, def: 85, spa: 55, spd: 55, spe: 85 },
 		abilities: { 0: "Poison Point", 1: "Swift Swim", H: "Intimidate" },
+		passive: "Merciless",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -48100,6 +49061,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 65, atk: 86, def: 60, spa: 55, spd: 60, spe: 94 },
 		abilities: { 0: "Blaze", H: "Libero" },
+		passive: "Opportunist",
 		tier: "NFE",
 		learnset: {
 			agility: "9L24",
@@ -48126,6 +49088,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Psychic"],
 		baseStats: { hp: 75, atk: 50, def: 85, spa: 115, spd: 100, spe: 45 },
 		abilities: { 0: "Synchronize", H: "Telepathy" },
+		passive: "Prankster",
 		tier: "OU",
 		learnset: {
 			bugbite: "9L20",
@@ -48185,6 +49148,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Dragon"],
 		baseStats: { hp: 125, atk: 73, def: 91, spa: 137, spd: 89, spe: 75 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L1",
@@ -48257,6 +49221,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 90, def: 55, spa: 90, spd: 80, spe: 110 },
 		abilities: { 0: "Static", H: "Lightning Rod" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			agility: "9L45",
@@ -48299,6 +49264,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Psychic"],
 		baseStats: { hp: 60, atk: 85, def: 50, spa: 95, spd: 85, spe: 110 },
 		abilities: { 0: "Surge Surfer" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			agility: "9L45",
@@ -48349,18 +49315,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 135, def: 95, spa: 90, spd: 95, spe: 110 },
 		abilities: { 0: "Electric Surge" },
+		passive: "Magic Guard",
 		tier: "OU",
 	},
 	raichumegay: {
 		types: ["Electric"],
 		baseStats: { hp: 60, atk: 100, def: 55, spa: 160, spd: 80, spe: 130 },
 		abilities: { 0: "No Guard" },
+		passive: "Teravolt",
 		tier: "OU",
 	},
 	raikou: {
 		types: ["Electric"],
 		baseStats: { hp: 90, atk: 85, def: 75, spa: 115, spd: 100, spe: 115 },
 		abilities: { 0: "Pressure", H: "Inner Focus" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -48451,6 +49420,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 28, atk: 25, def: 25, spa: 45, spd: 35, spe: 40 },
 		abilities: { 0: "Synchronize", 1: "Trace", H: "Telepathy" },
+		passive: "Neuroforce",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -48549,6 +49519,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 97, atk: 165, def: 60, spa: 65, spd: 50, spe: 58 },
 		abilities: { 0: "Mold Breaker", H: "Sheer Force" },
+		passive: "Rock Head",
 		tier: "OU",
 		learnset: {
 			accelerock: "9M",
@@ -48596,6 +49567,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 65, atk: 100, def: 70, spa: 80, spd: 80, spe: 105 },
 		abilities: { 0: "Run Away", 1: "Flash Fire", H: "Flame Body" },
+		passive: "Fire Mane",
 		tier: "OU",
 		learnset: {
 			agility: "9L37",
@@ -48636,6 +49608,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 65, atk: 100, def: 70, spa: 80, spd: 80, spe: 105 },
 		abilities: { 0: "Run Away", 1: "Pastel Veil", H: "Anticipation" },
+		passive: "Chilling Neigh",
 		tier: "OU",
 		learnset: {
 			agility: "9L37",
@@ -48679,6 +49652,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 55, atk: 81, def: 60, spa: 50, spd: 70, spe: 97 },
 		abilities: { 0: "Run Away", 1: "Guts", H: "Hustle" },
+		passive: "Strong Jaw",
 		tier: "OU",
 		learnset: {
 			assurance: "9L19",
@@ -48714,6 +49688,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Normal"],
 		baseStats: { hp: 75, atk: 71, def: 70, spa: 40, spd: 80, spe: 77 },
 		abilities: { 0: "Gluttony", 1: "Hustle", H: "Thick Fat" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			assurance: "9L19",
@@ -48753,6 +49728,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 30, atk: 56, def: 35, spa: 25, spd: 35, spe: 72 },
 		abilities: { 0: "Run Away", 1: "Guts", H: "Hustle" },
+		passive: "Strong Jaw",
 		tier: "LC",
 		learnset: {
 			assurance: "9L19",
@@ -48831,6 +49807,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Normal"],
 		baseStats: { hp: 30, atk: 56, def: 35, spa: 25, spd: 35, spe: 72 },
 		abilities: { 0: "Gluttony", 1: "Hustle", H: "Thick Fat" },
+		passive: "Adaptability",
 		tier: "LC",
 		learnset: {
 			assurance: "9L19",
@@ -48902,6 +49879,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Flying"],
 		baseStats: { hp: 105, atk: 150, def: 90, spa: 150, spd: 90, spe: 95 },
 		abilities: { 0: "Air Lock" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -49014,12 +49992,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Flying"],
 		baseStats: { hp: 105, atk: 180, def: 100, spa: 180, spd: 100, spe: 115 },
 		abilities: { 0: "Delta Stream" },
+		passive: "Unnerve",
 		tier: "OU",
 	},
 	regice: {
 		types: ["Ice"],
 		baseStats: { hp: 80, atk: 50, def: 100, spa: 100, spd: 200, spe: 50 },
 		abilities: { 0: "Clear Body", H: "Ice Body" },
+		passive: "Snow Warning",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L36",
@@ -49108,6 +50088,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 200, atk: 100, def: 50, spa: 100, spd: 50, spe: 80 },
 		abilities: { 0: "Dragon's Maw" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L12",
@@ -49168,6 +50149,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 80, atk: 100, def: 50, spa: 100, spd: 50, spe: 200 },
 		abilities: { 0: "Transistor" },
+		passive: "Electric Surge",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -49232,6 +50214,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 110, atk: 160, def: 110, spa: 80, spd: 110, spe: 100 },
 		abilities: { 0: "Slow Start", H: "Normalize" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -49323,6 +50306,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 80, atk: 100, def: 200, spa: 50, spd: 100, spe: 50 },
 		abilities: { 0: "Clear Body", H: "Sturdy" },
+		passive: "Sand Stream",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L12",
@@ -49412,6 +50396,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel"],
 		baseStats: { hp: 80, atk: 75, def: 150, spa: 75, spd: 150, spe: 50 },
 		abilities: { 0: "Clear Body", H: "Light Metal" },
+		passive: "Steely Spirit",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -49503,6 +50488,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Rock"],
 		baseStats: { hp: 100, atk: 90, def: 130, spa: 45, spd: 65, spe: 55 },
 		abilities: { 0: "Swift Swim", 1: "Rock Head", H: "Sturdy" },
+		passive: "Primordial Sea",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -49586,6 +50572,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 41, atk: 50, def: 60, spa: 31, spd: 58, spe: 30 },
 		abilities: { 0: "Compound Eyes", H: "Shed Skin" },
+		passive: "Prankster",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -49634,6 +50621,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 35, atk: 65, def: 35, spa: 65, spd: 35, spe: 65 },
 		abilities: { 0: "Hustle", 1: "Sniper", H: "Moody" },
+		passive: "Special Order",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -49708,6 +50696,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Fire"],
 		baseStats: { hp: 100, atk: 120, def: 100, spa: 150, spd: 120, spe: 90 },
 		abilities: { 0: "Turboblaze" },
+		passive: "Orichalcum Pulse",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L15",
@@ -49808,6 +50797,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 110, atk: 65, def: 75, spa: 125, spd: 85, spe: 30 },
 		abilities: { 0: "Overcoat", 1: "Magic Guard", H: "Regenerator" },
+		passive: "Psychic Surge",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9L50",
@@ -49860,6 +50850,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Poison"],
 		baseStats: { hp: 80, atk: 119, def: 90, spa: 54, spd: 67, spe: 90 },
 		abilities: { 0: "Overcoat", H: "Filter" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			assurance: "9L10",
@@ -49899,6 +50890,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Rock"],
 		baseStats: { hp: 105, atk: 130, def: 120, spa: 45, spd: 45, spe: 40 },
 		abilities: { 0: "Lightning Rod", 1: "Rock Head", H: "Reckless" },
+		passive: "Solid Rock",
 		tier: "NFE",
 		learnset: {
 			accelerock: "9M",
@@ -49955,6 +50947,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Rock"],
 		baseStats: { hp: 80, atk: 85, def: 95, spa: 30, spd: 30, spe: 25 },
 		abilities: { 0: "Lightning Rod", 1: "Rock Head", H: "Reckless" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			accelerock: "9M",
@@ -50053,6 +51046,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Rock"],
 		baseStats: { hp: 115, atk: 140, def: 130, spa: 55, spd: 55, spe: 40 },
 		abilities: { 0: "Lightning Rod", 1: "Solid Rock", H: "Reckless" },
+		passive: "Filter",
 		tier: "OU",
 		learnset: {
 			accelerock: "9M",
@@ -50089,6 +51083,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fairy"],
 		baseStats: { hp: 60, atk: 55, def: 60, spa: 95, spd: 70, spe: 124 },
 		abilities: { 0: "Honey Gather", 1: "Shield Dust", H: "Sweet Veil" },
+		passive: "Pickup",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -50125,6 +51120,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 100, atk: 125, def: 90, spa: 60, spd: 70, spe: 85 },
 		abilities: { 0: "Overgrow", H: "Grassy Surge" },
+		passive: "Grass Pelt",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -50173,6 +51169,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 125, atk: 140, def: 105, spa: 90, spd: 85, spe: 85 },
 		abilities: { 0: "Grassy Surge" },
+		passive: "Grass Pelt",
 		tier: "OU",
 		gmax: true,
 	},
@@ -50180,6 +51177,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 40, atk: 70, def: 40, spa: 35, spd: 40, spe: 60 },
 		abilities: { 0: "Steadfast", 1: "Inner Focus", H: "Prankster" },
+		passive: "Mind's Eye",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -50270,6 +51268,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Dark"],
 		baseStats: { hp: 105, atk: 139, def: 71, spa: 55, spd: 101, spe: 119 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -50354,6 +51353,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 45, atk: 65, def: 40, spa: 30, spd: 40, spe: 60 },
 		abilities: { 0: "Keen Eye", 1: "Vital Spirit", H: "Steadfast" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -50426,6 +51426,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 55, atk: 75, def: 85, spa: 25, spd: 25, spe: 15 },
 		abilities: { 0: "Sturdy", 1: "Weak Armor", H: "Sand Force" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -50483,6 +51484,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 30, atk: 40, def: 50, spa: 40, spd: 50, spe: 30 },
 		abilities: { 0: "Steam Engine", 1: "Heatproof", H: "Flash Fire" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9L20",
@@ -50541,6 +51543,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying"],
 		baseStats: { hp: 38, atk: 47, def: 35, spa: 33, spd: 35, spe: 57 },
 		abilities: { 0: "Keen Eye", 1: "Unnerve", H: "Big Pecks" },
+		passive: "Gale Wings",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -50602,6 +51605,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 50, atk: 60, def: 45, spa: 100, spd: 80, spe: 65 },
 		abilities: { 0: "Natural Cure", 1: "Poison Point", H: "Leaf Guard" },
+		passive: "Grassy Surge",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L1",
@@ -50637,6 +51641,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 60, atk: 70, def: 65, spa: 125, spd: 105, spe: 90 },
 		abilities: { 0: "Natural Cure", 1: "Poison Point", H: "Technician" },
+		passive: "Grassy Surge",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -50675,6 +51680,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Ghost"],
 		baseStats: { hp: 50, atk: 50, def: 77, spa: 95, spd: 77, spe: 91 },
 		abilities: { 0: "Levitate" },
+		passive: "Hadron Engine",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -50748,6 +51754,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 },
 		abilities: { 0: "Levitate" },
+		passive: "Hadron Engine",
 		tier: "OU",
 		learnset: {
 			airslash: "9L1",
@@ -50822,6 +51829,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Ice"],
 		baseStats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 },
 		abilities: { 0: "Levitate" },
+		passive: "Hadron Engine",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -50896,6 +51904,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Fire"],
 		baseStats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 },
 		abilities: { 0: "Levitate" },
+		passive: "Hadron Engine",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -50970,6 +51979,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Grass"],
 		baseStats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 },
 		abilities: { 0: "Levitate" },
+		passive: "Hadron Engine",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -51044,6 +52054,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Water"],
 		baseStats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 },
 		abilities: { 0: "Levitate" },
+		passive: "Hadron Engine",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -51118,6 +52129,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Flying"],
 		baseStats: { hp: 68, atk: 55, def: 55, spa: 50, spd: 50, spe: 42 },
 		abilities: { 0: "Overgrow", H: "Long Reach" },
+		passive: "Wind Rider",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -51204,6 +52216,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 70, atk: 83, def: 50, spa: 37, spd: 50, spe: 60 },
 		abilities: { 0: "Keen Eye", 1: "Sheer Force", H: "Hustle" },
+		passive: "Speed Boost",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -51281,6 +52294,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Ghost"],
 		baseStats: { hp: 58, atk: 95, def: 145, spa: 50, spd: 105, spe: 30 },
 		abilities: { 0: "Wandering Spirit" },
+		passive: "Tablets of Ruin",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -51370,6 +52384,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Ghost"],
 		baseStats: { hp: 50, atk: 75, def: 75, spa: 65, spd: 65, spe: 50 },
 		abilities: { 0: "Keen Eye", 1: "Stall", H: "Prankster" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -51498,12 +52513,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Ghost"],
 		baseStats: { hp: 50, atk: 85, def: 125, spa: 85, spd: 115, spe: 20 },
 		abilities: { 0: "Magic Bounce" },
+		passive: "Unnerve",
 		tier: "OU",
 	},
 	salamence: {
 		types: ["Dragon", "Flying"],
 		baseStats: { hp: 95, atk: 135, def: 80, spa: 110, spd: 80, spe: 100 },
 		abilities: { 0: "Intimidate", H: "Moxie" },
+		passive: "Own Tempo",
 		tier: "OU",
 		learnset: {
 			aircutter: "9M",
@@ -51557,12 +52574,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Flying"],
 		baseStats: { hp: 95, atk: 145, def: 130, spa: 120, spd: 90, spe: 120 },
 		abilities: { 0: "Aerilate" },
+		passive: "Rock Head",
 		tier: "OU",
 	},
 	salandit: {
 		types: ["Poison", "Fire"],
 		baseStats: { hp: 48, atk: 44, def: 40, spa: 71, spd: 40, spe: 77 },
 		abilities: { 0: "Corrosion", H: "Oblivious" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -51648,6 +52667,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Fire"],
 		baseStats: { hp: 68, atk: 64, def: 60, spa: 111, spd: 60, spe: 117 },
 		abilities: { 0: "Corrosion", H: "Oblivious" },
+		passive: "Dragon's Maw",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -51695,6 +52715,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 95, atk: 100, def: 85, spa: 108, spd: 70, spe: 70 },
 		abilities: { 0: "Torrent", H: "Shell Armor" },
+		passive: "Lightning Rod",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L31",
@@ -51738,6 +52759,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 90, atk: 108, def: 80, spa: 100, spd: 65, spe: 85 },
 		abilities: { 0: "Torrent", H: "Sharpness" },
+		passive: "Mold Breaker",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L31",
@@ -51787,6 +52809,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 72, atk: 107, def: 125, spa: 65, spd: 70, spe: 71 },
 		abilities: { 0: "Sand Spit", 1: "Shed Skin", H: "Sand Veil" },
+		passive: "Sand Rush",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -51825,6 +52848,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 102, atk: 137, def: 140, spa: 70, spd: 80, spe: 81 },
 		abilities: { 0: "Sand Spit" },
+		passive: "Sand Rush",
 		tier: "OU",
 		gmax: true,
 	},
@@ -51832,6 +52856,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Dark"],
 		baseStats: { hp: 50, atk: 72, def: 35, spa: 35, spd: 35, spe: 65 },
 		abilities: { 0: "Intimidate", 1: "Moxie", H: "Anger Point" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			aquatail: "9M",
@@ -51918,6 +52943,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 50, atk: 75, def: 85, spa: 20, spd: 30, spe: 40 },
 		abilities: { 0: "Sand Veil", H: "Sand Rush" },
+		passive: "Sand Stream",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -52011,6 +53037,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Steel"],
 		baseStats: { hp: 50, atk: 75, def: 90, spa: 10, spd: 35, spe: 40 },
 		abilities: { 0: "Snow Cloak", H: "Slush Rush" },
+		passive: "Ice Scales",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -52108,6 +53135,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 75, atk: 100, def: 110, spa: 45, spd: 55, spe: 65 },
 		abilities: { 0: "Sand Veil", H: "Sand Rush" },
+		passive: "Sand Stream",
 		tier: "OU",
 		learnset: {
 			bulldoze: "9L17",
@@ -52146,6 +53174,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Steel"],
 		baseStats: { hp: 75, atk: 100, def: 120, spa: 25, spd: 65, spe: 65 },
 		abilities: { 0: "Snow Cloak", H: "Slush Rush" },
+		passive: "Ice Scales",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -52187,6 +53216,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Ground"],
 		baseStats: { hp: 55, atk: 55, def: 80, spa: 70, spd: 45, spe: 15 },
 		abilities: { 0: "Water Compaction", H: "Sand Veil" },
+		passive: "Sand Spit",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -52266,6 +53296,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Ground"],
 		baseStats: { hp: 85, atk: 81, def: 97, spa: 121, spd: 85, spe: 101 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Electric Surge",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -52336,6 +53367,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 75, atk: 125, def: 75, spa: 30, spd: 75, spe: 85 },
 		abilities: { 0: "Sturdy", 1: "Inner Focus", H: "Mold Breaker" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -52417,6 +53449,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 80, atk: 100, def: 70, spa: 60, spd: 70, spe: 95 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Flower Veil",
 		tier: "OU",
 		learnset: {
 			aromatherapy: "9L28",
@@ -52458,24 +53491,28 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 80, atk: 100, def: 70, spa: 60, spd: 70, spe: 95 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Harvest",
 		tier: "OU",
 	},
 	sawsbucksummer: {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 80, atk: 100, def: 70, spa: 60, spd: 70, spe: 95 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Cud Chew",
 		tier: "OU",
 	},
 	sawsbuckwinter: {
 		types: ["Normal", "Grass"],
 		baseStats: { hp: 80, atk: 100, def: 70, spa: 60, spd: 70, spe: 95 },
 		abilities: { 0: "Chlorophyll", 1: "Sap Sipper", H: "Serene Grace" },
+		passive: "Fur Coat",
 		tier: "OU",
 	},
 	scatterbug: {
 		types: ["Bug"],
 		baseStats: { hp: 38, atk: 35, def: 40, spa: 27, spd: 25, spe: 35 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Run Away",
 		tier: "LC",
 		learnset: {
 			afteryou: "9M",
@@ -52495,6 +53532,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 70, atk: 85, def: 65, spa: 105, spd: 85, spe: 120 },
 		abilities: { 0: "Overgrow", H: "Unburden" },
+		passive: "Tinted Lens",
 		tier: "OU",
 		learnset: {
 			absorb: "9L6",
@@ -52552,12 +53590,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 70, atk: 110, def: 75, spa: 145, spd: 85, spe: 145 },
 		abilities: { 0: "Lightning Rod" },
+		passive: "Tinted Lens",
 		tier: "OU",
 	},
 	scizor: {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 70, atk: 130, def: 100, spa: 55, spd: 80, spe: 65 },
 		abilities: { 0: "Swarm", 1: "Technician", H: "Light Metal" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			agility: "9L24",
@@ -52599,12 +53639,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 70, atk: 150, def: 140, spa: 65, spd: 100, spe: 75 },
 		abilities: { 0: "Technician" },
+		passive: "Tough Claws",
 		tier: "OU",
 	},
 	scolipede: {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 60, atk: 100, def: 89, spa: 55, spd: 69, spe: 112 },
 		abilities: { 0: "Poison Point", 1: "Swarm", H: "Speed Boost" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -52659,12 +53701,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 60, atk: 140, def: 149, spa: 75, spd: 99, spe: 62 },
 		abilities: { 0: "Shell Armor" },
+		passive: "Speed Boost",
 		tier: "OU",
 	},
 	scorbunny: {
 		types: ["Fire"],
 		baseStats: { hp: 50, atk: 71, def: 40, spa: 40, spd: 40, spe: 69 },
 		abilities: { 0: "Blaze", H: "Libero" },
+		passive: "Opportunist",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -52734,6 +53778,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fire"],
 		baseStats: { hp: 65, atk: 108, def: 65, spa: 108, spd: 65, spe: 75 },
 		abilities: { 0: "Chlorophyll", 1: "Insomnia", H: "Moody" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			appleacid: "9M",
@@ -52777,12 +53822,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fire"],
 		baseStats: { hp: 65, atk: 138, def: 85, spa: 138, spd: 85, spe: 75 },
 		abilities: { 0: "Spicy Spray" },
+		passive: "Parental Bond",
 		tier: "OU",
 	},
 	scrafty: {
 		types: ["Dark", "Fighting"],
 		baseStats: { hp: 65, atk: 90, def: 115, spa: 45, spd: 115, spe: 58 },
 		abilities: { 0: "Shed Skin", 1: "Moxie", H: "Intimidate" },
+		passive: "Unburden",
 		tier: "OU",
 		learnset: {
 			beatup: "9L20",
@@ -52822,12 +53869,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Fighting"],
 		baseStats: { hp: 65, atk: 130, def: 135, spa: 55, spd: 135, spe: 68 },
 		abilities: { 0: "Intimidate" },
+		passive: "Moxie",
 		tier: "OU",
 	},
 	scraggy: {
 		types: ["Dark", "Fighting"],
 		baseStats: { hp: 50, atk: 75, def: 70, spa: 35, spd: 70, spe: 48 },
 		abilities: { 0: "Shed Skin", 1: "Moxie", H: "Intimidate" },
+		passive: "Unburden",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -52935,6 +53984,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Psychic"],
 		baseStats: { hp: 115, atk: 65, def: 99, spa: 65, spd: 115, spe: 111 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			amnesia: "9M",
@@ -53032,6 +54082,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 70, atk: 110, def: 80, spa: 55, spd: 80, spe: 105 },
 		abilities: { 0: "Swarm", 1: "Technician", H: "Steadfast" },
+		passive: "Tinted Lens",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -53122,6 +54173,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 55, atk: 65, def: 95, spa: 95, spd: 45, spe: 85 },
 		abilities: { 0: "Poison Point", 1: "Sniper", H: "Damp" },
+		passive: "Dragon's Maw",
 		tier: "NFE",
 		learnset: {
 			agility: "9L28",
@@ -53153,6 +54205,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 80, atk: 92, def: 65, spa: 65, spd: 80, spe: 68 },
 		abilities: { 0: "Swift Swim", 1: "Water Veil", H: "Lightning Rod" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			agility: "9L29",
@@ -53183,6 +54236,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Water"],
 		baseStats: { hp: 90, atk: 60, def: 70, spa: 75, spd: 70, spe: 45 },
 		abilities: { 0: "Thick Fat", 1: "Ice Body", H: "Oblivious" },
+		passive: "Unaware",
 		tier: "NFE",
 		learnset: {
 			aurorabeam: "9L21",
@@ -53214,6 +54268,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 40, atk: 40, def: 50, spa: 30, spd: 30, spe: 30 },
 		abilities: { 0: "Chlorophyll", 1: "Early Bird", H: "Pickpocket" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			absorb: "9L3",
@@ -53291,6 +54346,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 65, atk: 45, def: 55, spa: 45, spd: 70, spe: 45 },
 		abilities: { 0: "Thick Fat", 1: "Hydration", H: "Ice Body" },
+		passive: "Water Bubble",
 		tier: "LC",
 		learnset: {
 			aquajet: "9L31",
@@ -53370,6 +54426,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 105, atk: 95, def: 75, spa: 85, spd: 75, spe: 74 },
 		abilities: { 0: "Swift Swim", 1: "Poison Touch", H: "Water Absorb" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			acid: "9L1",
@@ -53422,6 +54479,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 35, atk: 46, def: 34, spa: 35, spd: 45, spe: 20 },
 		abilities: { 0: "Run Away", 1: "Keen Eye", H: "Frisk" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L36",
@@ -53517,6 +54575,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 75, atk: 75, def: 95, spa: 75, spd: 95, spe: 113 },
 		abilities: { 0: "Overgrow", H: "Contrary" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			bodyslam: "9M",
@@ -53558,6 +54617,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 83 },
 		abilities: { 0: "Overgrow", H: "Contrary" },
+		passive: "Multiscale",
 		tier: "NFE",
 		learnset: {
 			burningjealousy: "9M",
@@ -53586,6 +54646,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 73, atk: 100, def: 60, spa: 100, spd: 60, spe: 65 },
 		abilities: { 0: "Shed Skin", H: "Infiltrator" },
+		passive: "Multiscale",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -53689,6 +54750,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Grass"],
 		baseStats: { hp: 45, atk: 53, def: 70, spa: 40, spd: 60, spe: 42 },
 		abilities: { 0: "Swarm", 1: "Chlorophyll", H: "Overcoat" },
+		passive: "Shield Dust",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -53759,6 +54821,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 70, atk: 120, def: 40, spa: 95, spd: 40, spe: 95 },
 		abilities: { 0: "Rough Skin", H: "Speed Boost" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			agility: "9L40",
@@ -53804,12 +54867,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dark"],
 		baseStats: { hp: 70, atk: 140, def: 70, spa: 110, spd: 65, spe: 105 },
 		abilities: { 0: "Strong Jaw" },
+		passive: "Speed Boost",
 		tier: "OU",
 	},
 	shaymin: {
 		types: ["Grass"],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
 		abilities: { 0: "Natural Cure" },
+		passive: "Grassy Surge",
 		tier: "OU",
 		learnset: {
 			aeroblast: "9M",
@@ -53889,6 +54954,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Flying"],
 		baseStats: { hp: 100, atk: 103, def: 75, spa: 120, spd: 75, spe: 127 },
 		abilities: { 0: "Serene Grace" },
+		passive: "Delta Stream",
 		tier: "OU",
 		learnset: {
 			aeroblast: "9M",
@@ -53966,6 +55032,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Ghost"],
 		baseStats: { hp: 1, atk: 90, def: 45, spa: 30, spd: 30, spe: 40 },
 		abilities: { 0: "Wonder Guard" },
+		passive: "Magic Guard",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -54003,6 +55070,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 65, atk: 95, def: 100, spa: 60, spd: 50, spe: 50 },
 		abilities: { 0: "Rock Head", H: "Overcoat" },
+		passive: "Anger Shell",
 		tier: "NFE",
 		learnset: {
 			bite: "9L5",
@@ -54031,6 +55099,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 30, atk: 65, def: 100, spa: 45, spd: 25, spe: 40 },
 		abilities: { 0: "Shell Armor", 1: "Skill Link", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -54103,6 +55172,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 76, atk: 48, def: 48, spa: 57, spd: 62, spe: 34 },
 		abilities: { 0: "Sticky Hold", 1: "Storm Drain", H: "Sand Force" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -54174,6 +55244,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 50, atk: 40, def: 85, spa: 40, spd: 65, spe: 25 },
 		abilities: { 0: "Hydration", 1: "Shell Armor", H: "Overcoat" },
+		passive: "Stamina",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -54234,6 +55305,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Steel"],
 		baseStats: { hp: 30, atk: 42, def: 118, spa: 42, spd: 88, spe: 30 },
 		abilities: { 0: "Sturdy", H: "Soundproof" },
+		passive: "Earth Eater",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9L8",
@@ -54315,6 +55387,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Dark"],
 		baseStats: { hp: 90, atk: 100, def: 60, spa: 90, spd: 60, spe: 80 },
 		abilities: { 0: "Chlorophyll", 1: "Wind Rider", H: "Pickpocket" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			absorb: "9L3",
@@ -54377,6 +55450,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fairy"],
 		baseStats: { hp: 60, atk: 45, def: 80, spa: 90, spd: 100, spe: 30 },
 		abilities: { 0: "Illuminate", 1: "Effect Spore", H: "Rain Dish" },
+		passive: "Triage",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -54410,6 +55484,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 45, atk: 65, def: 34, spa: 40, spd: 34, spe: 45 },
 		abilities: { 0: "Rivalry", 1: "Intimidate", H: "Guts" },
+		passive: "Speed Boost",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -54485,6 +55560,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Normal"],
 		baseStats: { hp: 40, atk: 65, def: 35, spa: 40, spd: 35, spe: 75 },
 		abilities: { 0: "Unburden", 1: "Pickpocket", H: "Prankster" },
+		passive: "Corrosion",
 		tier: "LC",
 		learnset: {
 			acidspray: "9L5",
@@ -54553,6 +55629,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 60, atk: 40, def: 60, spa: 40, spd: 60, spe: 35 },
 		abilities: { 0: "Effect Spore", 1: "Poison Heal", H: "Quick Feet" },
+		passive: "Guts",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -54621,6 +55698,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Rock"],
 		baseStats: { hp: 20, atk: 10, def: 230, spa: 10, spd: 230, spe: 5 },
 		abilities: { 0: "Sturdy", 1: "Gluttony", H: "Contrary" },
+		passive: "Harvest",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9M",
@@ -54702,6 +55780,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 44, atk: 75, def: 35, spa: 63, spd: 33, spe: 45 },
 		abilities: { 0: "Insomnia", 1: "Frisk", H: "Cursed Body" },
+		passive: "Shadow Shield",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -54793,6 +55872,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 72, atk: 58, def: 80, spa: 103, spd: 80, spe: 97 },
 		abilities: { 0: "Wonder Skin", 1: "Magic Guard", H: "Tinted Lens" },
+		passive: "Flare Boost",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -54885,6 +55965,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 50, atk: 35, def: 55, spa: 25, spd: 25, spe: 15 },
 		abilities: { 0: "Shed Skin" },
+		passive: "Sturdy",
 		tier: "NFE",
 		learnset: {
 			batonpass: "9M",
@@ -54899,6 +55980,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 52, atk: 57, def: 75, spa: 35, spd: 50, spe: 46 },
 		abilities: { 0: "Sand Spit", 1: "Shed Skin", H: "Sand Veil" },
+		passive: "Sand Rush",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -54955,6 +56037,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L5",
@@ -55016,108 +56099,126 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallydark: {
 		types: ["Dark"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallydragon: {
 		types: ["Dragon"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyelectric: {
 		types: ["Electric"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyfairy: {
 		types: ["Fairy"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyfighting: {
 		types: ["Fighting"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyfire: {
 		types: ["Fire"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyflying: {
 		types: ["Flying"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyghost: {
 		types: ["Ghost"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallygrass: {
 		types: ["Grass"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyground: {
 		types: ["Ground"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyice: {
 		types: ["Ice"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallypoison: {
 		types: ["Poison"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallypsychic: {
 		types: ["Psychic"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallyrock: {
 		types: ["Rock"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallysteel: {
 		types: ["Steel"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	silvallywater: {
 		types: ["Water"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: "RKS System" },
+		passive: "Adaptability",
 		tier: "OU",
 	},
 	simipour: {
 		types: ["Water"],
 		baseStats: { hp: 75, atk: 98, def: 63, spa: 98, spd: 63, spe: 101 },
 		abilities: { 0: "Gluttony", H: "Torrent" },
+		passive: "Sap Sipper",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L31",
@@ -55158,6 +56259,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 75, atk: 98, def: 63, spa: 98, spd: 63, spe: 101 },
 		abilities: { 0: "Gluttony", H: "Overgrow" },
+		passive: "Well-Baked Body",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L31",
@@ -55198,6 +56300,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 75, atk: 98, def: 63, spa: 98, spd: 63, spe: 101 },
 		abilities: { 0: "Gluttony", H: "Blaze" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L31",
@@ -55240,6 +56343,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ghost"],
 		baseStats: { hp: 71, atk: 60, def: 106, spa: 121, spd: 80, spe: 70 },
 		abilities: { 0: "Hospitality", H: "Heatproof" },
+		passive: "Triage",
 		tier: "OU",
 		learnset: {
 			absorb: "9L5",
@@ -55268,12 +56372,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ghost"],
 		baseStats: { hp: 71, atk: 60, def: 106, spa: 121, spd: 80, spe: 70 },
 		abilities: { 0: "Hospitality", H: "Heatproof" },
+		passive: "Triage",
 		tier: "OU",
 	},
 	sinistea: {
 		types: ["Ghost"],
 		baseStats: { hp: 40, atk: 45, def: 45, spa: 74, spd: 54, spe: 50 },
 		abilities: { 0: "Weak Armor", H: "Cursed Body" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -55337,12 +56443,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 40, atk: 45, def: 45, spa: 74, spd: 54, spe: 50 },
 		abilities: { 0: "Weak Armor", H: "Cursed Body" },
+		passive: "Sturdy",
 		tier: "LC",
 	},
 	sirfetchd: {
 		types: ["Fighting"],
 		baseStats: { hp: 62, atk: 135, def: 95, spa: 68, spd: 82, spe: 65 },
 		abilities: { 0: "Steadfast", H: "Scrappy" },
+		passive: "Intrepid Sword",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -55412,6 +56520,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Bug"],
 		baseStats: { hp: 50, atk: 65, def: 45, spa: 50, spd: 50, spe: 45 },
 		abilities: { 0: "Flash Fire", 1: "White Smoke", H: "Flame Body" },
+		passive: "Hustle",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -55464,6 +56573,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Flying"],
 		baseStats: { hp: 65, atk: 80, def: 140, spa: 40, spd: 70, spe: 70 },
 		abilities: { 0: "Keen Eye", 1: "Sturdy", H: "Weak Armor" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -55554,12 +56664,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Flying"],
 		baseStats: { hp: 65, atk: 140, def: 110, spa: 40, spd: 100, spe: 110 },
 		abilities: { 0: "Stalwart" },
+		passive: "Tough Claws",
 		tier: "OU",
 	},
 	skeledirge: {
 		types: ["Fire", "Ghost"],
 		baseStats: { hp: 104, atk: 75, def: 100, spa: 110, spd: 75, spe: 66 },
 		abilities: { 0: "Blaze", H: "Unaware" },
+		passive: "Punk Rock",
 		tier: "OU",
 		learnset: {
 			alluringvoice: "9M",
@@ -55605,6 +56717,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 66, atk: 65, def: 48, spa: 62, spd: 57, spe: 52 },
 		abilities: { 0: "Sap Sipper", H: "Grass Pelt" },
+		passive: "Seed Sower",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -55683,6 +56796,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Flying"],
 		baseStats: { hp: 55, atk: 45, def: 50, spa: 45, spd: 65, spe: 80 },
 		abilities: { 0: "Chlorophyll", 1: "Leaf Guard", H: "Infiltrator" },
+		passive: "Wind Rider",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L1",
@@ -55716,6 +56830,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 50, atk: 45, def: 45, spa: 35, spd: 35, spe: 50 },
 		abilities: { 0: "Cute Charm", 1: "Normalize", H: "Wonder Skin" },
+		passive: "Scrappy",
 		tier: "LC",
 		learnset: {
 			assist: "9L31",
@@ -55803,6 +56918,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Bug"],
 		baseStats: { hp: 40, atk: 50, def: 90, spa: 30, spd: 55, spe: 65 },
 		abilities: { 0: "Battle Armor", 1: "Sniper", H: "Keen Eye" },
+		passive: "Super Luck",
 		tier: "LC",
 		learnset: {
 			acupressure: "9L45",
@@ -55882,6 +56998,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Water"],
 		baseStats: { hp: 50, atk: 60, def: 60, spa: 60, spd: 60, spe: 30 },
 		abilities: { 0: "Poison Point", 1: "Poison Touch", H: "Adaptability" },
+		passive: "Water Bubble",
 		tier: "LC",
 		learnset: {
 			acid: "9L5",
@@ -55961,6 +57078,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dark"],
 		baseStats: { hp: 103, atk: 93, def: 67, spa: 71, spd: 61, spe: 84 },
 		abilities: { 0: "Stench", 1: "Aftermath", H: "Keen Eye" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L9",
@@ -56000,6 +57118,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 70, atk: 55, def: 55, spa: 35, spd: 35, spe: 25 },
 		abilities: { 0: "Cheek Pouch", H: "Gluttony" },
+		passive: "Harvest",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -56059,6 +57178,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 150, atk: 160, def: 100, spa: 95, spd: 65, spe: 100 },
 		abilities: { 0: "Truant", H: "Stall" },
+		passive: "Comatose",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L17",
@@ -56100,6 +57220,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 60, atk: 60, def: 60, spa: 35, spd: 35, spe: 30 },
 		abilities: { 0: "Truant", H: "Stall" },
+		passive: "Comatose",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -56193,6 +57314,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon"],
 		baseStats: { hp: 68, atk: 75, def: 53, spa: 83, spd: 113, spe: 60 },
 		abilities: { 0: "Sap Sipper", 1: "Hydration", H: "Gooey" },
+		passive: "Poison Heal",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L5",
@@ -56224,6 +57346,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Dragon"],
 		baseStats: { hp: 58, atk: 75, def: 83, spa: 83, spd: 113, spe: 40 },
 		abilities: { 0: "Sap Sipper", 1: "Shell Armor", H: "Gooey" },
+		passive: "Regenerator",
 		tier: "NFE",
 		learnset: {
 			absorb: "9L5",
@@ -56262,6 +57385,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fighting"],
 		baseStats: { hp: 85, atk: 135, def: 79, spa: 85, spd: 105, spe: 81 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -56335,6 +57459,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 95, atk: 75, def: 110, spa: 100, spd: 80, spe: 30 },
 		abilities: { 0: "Oblivious", 1: "Own Tempo", H: "Regenerator" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -56387,6 +57512,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Psychic"],
 		baseStats: { hp: 95, atk: 100, def: 95, spa: 100, spd: 70, spe: 30 },
 		abilities: { 0: "Quick Draw", 1: "Own Tempo", H: "Regenerator" },
+		passive: "Neuroforce",
 		tier: "OU",
 		learnset: {
 			acid: "9L6",
@@ -56453,12 +57579,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 95, atk: 75, def: 180, spa: 130, spd: 80, spe: 30 },
 		abilities: { 0: "Shell Armor" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	slowking: {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 95, atk: 75, def: 80, spa: 100, spd: 110, spe: 30 },
 		abilities: { 0: "Oblivious", 1: "Own Tempo", H: "Regenerator" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -56521,6 +57649,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Psychic"],
 		baseStats: { hp: 95, atk: 65, def: 80, spa: 110, spd: 110, spe: 30 },
 		abilities: { 0: "Curious Medicine", 1: "Own Tempo", H: "Regenerator" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			acid: "9L1",
@@ -56588,6 +57717,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 90, atk: 65, def: 65, spa: 40, spd: 40, spe: 15 },
 		abilities: { 0: "Oblivious", 1: "Own Tempo", H: "Regenerator" },
+		passive: "Unaware",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L27",
@@ -56694,6 +57824,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 90, atk: 65, def: 65, spa: 40, spd: 40, spe: 15 },
 		abilities: { 0: "Gluttony", 1: "Own Tempo", H: "Regenerator" },
+		passive: "Lingering Aroma",
 		tier: "LC",
 		learnset: {
 			acid: "9L6",
@@ -56787,6 +57918,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 40, atk: 40, def: 40, spa: 70, spd: 40, spe: 20 },
 		abilities: { 0: "Magma Armor", 1: "Flame Body", H: "Weak Armor" },
+		passive: "Drought",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L36",
@@ -56864,6 +57996,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 82, atk: 80, def: 86, spa: 85, spd: 75, spe: 72 },
 		abilities: { 0: "Sweet Veil", H: "Unburden" },
+		passive: "Ripen",
 		tier: "OU",
 		learnset: {
 			aromatherapy: "9L9",
@@ -56901,6 +58034,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 55, atk: 20, def: 35, spa: 20, spd: 45, spe: 75 },
 		abilities: { 0: "Own Tempo", 1: "Technician", H: "Moody" },
+		passive: "Prankster",
 		tier: "OU",
 		learnset: {
 			burningbulwark: "9M",
@@ -56914,6 +58048,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Normal"],
 		baseStats: { hp: 41, atk: 35, def: 45, spa: 58, spd: 51, spe: 30 },
 		abilities: { 0: "Early Bird", H: "Harvest" },
+		passive: "Ripen",
 		tier: "LC",
 		learnset: {
 			absorb: "9L5",
@@ -56964,6 +58099,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Psychic"],
 		baseStats: { hp: 45, atk: 30, def: 15, spa: 85, spd: 65, spe: 65 },
 		abilities: { 0: "Oblivious", 1: "Forewarn", H: "Hydration" },
+		passive: "Psychic Surge",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -57054,6 +58190,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Ice"],
 		baseStats: { hp: 55, atk: 95, def: 55, spa: 35, spd: 75, spe: 115 },
 		abilities: { 0: "Inner Focus", 1: "Keen Eye", H: "Pickpocket" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -57161,6 +58298,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Poison"],
 		baseStats: { hp: 55, atk: 95, def: 55, spa: 35, spd: 75, spe: 115 },
 		abilities: { 0: "Inner Focus", 1: "Keen Eye", H: "Pickpocket" },
+		passive: "Scrappy",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -57241,6 +58379,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Poison"],
 		baseStats: { hp: 80, atk: 130, def: 60, spa: 40, spd: 80, spe: 120 },
 		abilities: { 0: "Pressure", 1: "Unburden", H: "Poison Touch" },
+		passive: "Scrappy",
 		tier: "OU",
 		learnset: {
 			acidspray: "9M",
@@ -57327,6 +58466,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 45, atk: 45, def: 55, spa: 45, spd: 55, spe: 63 },
 		abilities: { 0: "Overgrow", H: "Contrary" },
+		passive: "Multiscale",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -57404,6 +58544,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Bug"],
 		baseStats: { hp: 30, atk: 25, def: 35, spa: 45, spd: 30, spe: 20 },
 		abilities: { 0: "Shield Dust", H: "Ice Scales" },
+		passive: "Snow Warning",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -57440,6 +58581,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 160, atk: 110, def: 65, spa: 65, spd: 110, spe: 30 },
 		abilities: { 0: "Immunity", 1: "Thick Fat", H: "Gluttony" },
+		passive: "Cheek Pouch",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L22",
@@ -57498,6 +58640,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 210, atk: 120, def: 65, spa: 115, spd: 120, spe: 10 },
 		abilities: { 0: "Harvest" },
+		passive: "Gluttony",
 		tier: "OU",
 		gmax: true,
 	},
@@ -57505,6 +58648,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 50, atk: 50, def: 50, spa: 50, spd: 50, spe: 50 },
 		abilities: { 0: "Inner Focus", 1: "Ice Body", H: "Moody" },
+		passive: "Overcoat",
 		tier: "LC",
 		learnset: {
 			astonish: "9L1",
@@ -57568,6 +58712,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ice"],
 		baseStats: { hp: 60, atk: 62, def: 50, spa: 62, spd: 60, spe: 40 },
 		abilities: { 0: "Snow Warning", H: "Soundproof" },
+		passive: "Snow Cloak",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -57645,6 +58790,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 60, atk: 80, def: 50, spa: 40, spd: 40, spe: 30 },
 		abilities: { 0: "Intimidate", 1: "Run Away", H: "Rattled" },
+		passive: "Pixilate",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -57755,6 +58901,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 40, def: 40, spa: 70, spd: 40, spe: 70 },
 		abilities: { 0: "Torrent", H: "Sniper" },
+		passive: "Super Luck",
 		tier: "LC",
 		learnset: {
 			aeroblast: "9M",
@@ -57811,6 +58958,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Steel"],
 		baseStats: { hp: 137, atk: 137, def: 107, spa: 113, spd: 89, spe: 97 },
 		abilities: { 0: "Full Metal Body" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -57911,6 +59059,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 45, atk: 30, def: 40, spa: 105, spd: 50, spe: 20 },
 		abilities: { 0: "Overcoat", 1: "Magic Guard", H: "Regenerator" },
+		passive: "Psychic Surge",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9L43",
@@ -57995,6 +59144,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Psychic"],
 		baseStats: { hp: 90, atk: 95, def: 85, spa: 55, spd: 65, spe: 70 },
 		abilities: { 0: "Levitate" },
+		passive: "Drought",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -58098,6 +59248,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 40, atk: 60, def: 30, spa: 31, spd: 31, spe: 70 },
 		abilities: { 0: "Keen Eye", H: "Sniper" },
+		passive: "Speed Boost",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L15",
@@ -58164,6 +59315,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 100, atk: 65, def: 60, spa: 145, spd: 80, spe: 130 },
 		abilities: { 0: "Grim Neigh" },
+		passive: "Dazzling",
 		tier: "OU",
 		learnset: {
 			agility: "9L48",
@@ -58230,6 +59382,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 45, atk: 22, def: 60, spa: 27, spd: 30, spe: 29 },
 		abilities: { 0: "Shed Skin", H: "Friend Guard" },
+		passive: "Compound Eyes",
 		tier: "NFE",
 		learnset: {
 			afteryou: "9M",
@@ -58246,6 +59399,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Water"],
 		baseStats: { hp: 70, atk: 40, def: 50, spa: 55, spd: 50, spe: 25 },
 		abilities: { 0: "Thick Fat", 1: "Ice Body", H: "Oblivious" },
+		passive: "Unaware",
 		tier: "LC",
 		learnset: {
 			aquatail: "9M",
@@ -58313,6 +59467,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 60, atk: 79, def: 92, spa: 52, spd: 86, spe: 35 },
 		abilities: { 0: "Insomnia", H: "Stakeout" },
+		passive: "Honey Gather",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -58353,6 +59508,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 40, atk: 60, def: 40, spa: 40, spd: 40, spe: 30 },
 		abilities: { 0: "Swarm", 1: "Insomnia", H: "Sniper" },
+		passive: "Prankster",
 		tier: "LC",
 		learnset: {
 			absorb: "9L5",
@@ -58436,6 +59592,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 60, atk: 60, def: 60, spa: 60, spd: 60, spe: 60 },
 		abilities: { 0: "Own Tempo", 1: "Tangled Feet", H: "Contrary" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -58527,6 +59684,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Dark"],
 		baseStats: { hp: 50, atk: 92, def: 108, spa: 92, spd: 108, spe: 35 },
 		abilities: { 0: "Pressure", H: "Infiltrator" },
+		passive: "Vessel of Ruin",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -58614,6 +59772,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 60, atk: 25, def: 35, spa: 70, spd: 80, spe: 60 },
 		abilities: { 0: "Thick Fat", 1: "Own Tempo", H: "Gluttony" },
+		passive: "Psychic Surge",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -58706,6 +59865,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 40, atk: 61, def: 54, spa: 45, spd: 45, spe: 65 },
 		abilities: { 0: "Overgrow", H: "Protean" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -58766,6 +59926,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 78, atk: 52, def: 60, spa: 63, spd: 65, spe: 23 },
 		abilities: { 0: "Healer", H: "Aroma Veil" },
+		passive: "Fur Coat",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -58836,6 +59997,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 82, atk: 96, def: 51, spa: 45, spd: 51, spe: 92 },
 		abilities: { 0: "Intimidate", 1: "Hustle", H: "Guts" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L13",
@@ -58899,6 +60061,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 44, atk: 48, def: 65, spa: 50, spd: 64, spe: 43 },
 		abilities: { 0: "Torrent", H: "Rain Dish" },
+		passive: "Bulletproof",
 		tier: "LC",
 		learnset: {
 			aquatail: "9L33",
@@ -58993,6 +60156,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Steel"],
 		baseStats: { hp: 61, atk: 131, def: 211, spa: 53, spd: 101, spe: 13 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -59067,6 +60231,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 73, atk: 95, def: 62, spa: 85, spd: 65, spe: 85 },
 		abilities: { 0: "Intimidate", 1: "Frisk", H: "Sap Sipper" },
+		passive: "Speed Boost",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -59166,6 +60331,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 85, atk: 120, def: 70, spa: 50, spd: 60, spe: 100 },
 		abilities: { 0: "Intimidate", H: "Reckless" },
+		passive: "Rock Head",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L28",
@@ -59198,12 +60364,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Flying"],
 		baseStats: { hp: 85, atk: 140, def: 100, spa: 60, spd: 90, spe: 110 },
 		abilities: { 0: "Contrary" },
+		passive: "Rock Head",
 		tier: "OU",
 	},
 	staravia: {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 55, atk: 75, def: 50, spa: 40, spd: 40, spe: 80 },
 		abilities: { 0: "Intimidate", H: "Reckless" },
+		passive: "Rock Head",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9L28",
@@ -59229,6 +60397,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 40, atk: 55, def: 30, spa: 30, spd: 30, spe: 60 },
 		abilities: { 0: "Keen Eye", H: "Reckless" },
+		passive: "Intimidate",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -59295,6 +60464,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 60, atk: 75, def: 85, spa: 100, spd: 85, spe: 115 },
 		abilities: { 0: "Illuminate", 1: "Natural Cure", H: "Analytic" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -59352,12 +60522,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 60, atk: 100, def: 105, spa: 130, spd: 105, spe: 120 },
 		abilities: { 0: "Huge Power" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	staryu: {
 		types: ["Water"],
 		baseStats: { hp: 30, atk: 45, def: 55, spa: 70, spd: 55, spe: 85 },
 		abilities: { 0: "Illuminate", 1: "Natural Cure", H: "Analytic" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			aquajet: "9L12",
@@ -59439,6 +60611,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ground"],
 		baseStats: { hp: 75, atk: 85, def: 200, spa: 55, spd: 65, spe: 30 },
 		abilities: { 0: "Rock Head", 1: "Sturdy", H: "Sheer Force" },
+		passive: "Rocky Payload",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -59486,12 +60659,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Ground"],
 		baseStats: { hp: 75, atk: 125, def: 230, spa: 55, spd: 95, spe: 30 },
 		abilities: { 0: "Sand Force" },
+		passive: "Sand Spit",
 		tier: "OU",
 	},
 	steenee: {
 		types: ["Grass"],
 		baseStats: { hp: 52, atk: 40, def: 48, spa: 40, spd: 48, spe: 62 },
 		abilities: { 0: "Leaf Guard", 1: "Oblivious", H: "Sweet Veil" },
+		passive: "Simple",
 		tier: "NFE",
 		learnset: {
 			aquastep: "9M",
@@ -59521,6 +60696,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 100, atk: 125, def: 135, spa: 20, spd: 20, spe: 70 },
 		abilities: { 0: "Power Spot" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			accelerock: "9M",
@@ -59592,6 +60768,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 85, atk: 110, def: 90, spa: 45, spd: 90, spe: 80 },
 		abilities: { 0: "Intimidate", 1: "Sand Rush", H: "Scrappy" },
+		passive: "Fur Coat",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L19",
@@ -59627,6 +60804,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fighting"],
 		baseStats: { hp: 70, atk: 75, def: 50, spa: 45, spd: 50, spe: 50 },
 		abilities: { 0: "Fluffy", 1: "Klutz", H: "Cute Charm" },
+		passive: "Scrappy",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -59695,6 +60873,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Electric"],
 		baseStats: { hp: 109, atk: 66, def: 84, spa: 81, spd: 99, spe: 32 },
 		abilities: { 0: "Static", 1: "Limber", H: "Sand Veil" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -59775,6 +60954,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Steel"],
 		baseStats: { hp: 109, atk: 81, def: 99, spa: 66, spd: 84, spe: 32 },
 		abilities: { 0: "Mimicry" },
+		passive: "Arena Trap",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -59848,6 +61028,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Dark"],
 		baseStats: { hp: 63, atk: 63, def: 47, spa: 41, spd: 41, spe: 74 },
 		abilities: { 0: "Stench", 1: "Aftermath", H: "Keen Eye" },
+		passive: "Neutralizing Gas",
 		tier: "LC",
 		learnset: {
 			acidspray: "9L9",
@@ -59940,6 +61121,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock"],
 		baseStats: { hp: 70, atk: 100, def: 115, spa: 30, spd: 65, spe: 30 },
 		abilities: { 0: "Sturdy", 1: "Rock Head", H: "Rattled" },
+		passive: "Sap Sipper",
 		tier: "OU",
 		learnset: {
 			accelerock: "9M",
@@ -59992,6 +61174,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 100, atk: 75, def: 115, spa: 90, spd: 115, spe: 85 },
 		abilities: { 0: "Pressure", H: "Inner Focus" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -60080,6 +61263,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 75, atk: 75, def: 55, spa: 105, spd: 85, spe: 30 },
 		abilities: { 0: "Chlorophyll", 1: "Solar Power", H: "Early Bird" },
+		passive: "Drought",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -60115,6 +61299,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 30, atk: 30, def: 30, spa: 30, spd: 30, spe: 30 },
 		abilities: { 0: "Chlorophyll", 1: "Solar Power", H: "Early Bird" },
+		passive: "Drought",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -60182,6 +61367,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Water"],
 		baseStats: { hp: 40, atk: 30, def: 32, spa: 50, spd: 52, spe: 65 },
 		abilities: { 0: "Swift Swim", H: "Rain Dish" },
+		passive: "Water Bubble",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -60258,6 +61444,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 45, atk: 40, def: 60, spa: 40, spd: 75, spe: 50 },
 		abilities: { 0: "Natural Cure", H: "Cloud Nine" },
+		passive: "Fluffy",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -60344,6 +61531,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Grass"],
 		baseStats: { hp: 55, atk: 63, def: 90, spa: 50, spd: 80, spe: 42 },
 		abilities: { 0: "Leaf Guard", 1: "Chlorophyll", H: "Overcoat" },
+		passive: "Shield Dust",
 		tier: "NFE",
 		learnset: {
 			bitterblade: "9M",
@@ -60367,6 +61555,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 100, atk: 73, def: 83, spa: 73, spd: 83, spe: 55 },
 		abilities: { 0: "Liquid Ooze", 1: "Sticky Hold", H: "Gluttony" },
+		passive: "Earth Eater",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L17",
@@ -60411,6 +61600,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 100, atk: 110, def: 90, spa: 85, spd: 90, spe: 60 },
 		abilities: { 0: "Torrent", H: "Damp" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L32",
@@ -60470,12 +61660,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 100, atk: 150, def: 110, spa: 95, spd: 110, spe: 70 },
 		abilities: { 0: "Swift Swim" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	swanna: {
 		types: ["Water", "Flying"],
 		baseStats: { hp: 75, atk: 87, def: 63, spa: 87, spd: 63, spe: 98 },
 		abilities: { 0: "Keen Eye", 1: "Big Pecks", H: "Hydration" },
+		passive: "Drizzle",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -60511,6 +61703,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 60, atk: 85, def: 60, spa: 75, spd: 50, spe: 125 },
 		abilities: { 0: "Guts", H: "Scrappy" },
+		passive: "Flare Boost",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L21",
@@ -60539,6 +61732,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Ground"],
 		baseStats: { hp: 50, atk: 50, def: 40, spa: 30, spd: 30, spe: 50 },
 		abilities: { 0: "Oblivious", 1: "Snow Cloak", H: "Thick Fat" },
+		passive: "Unaware",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L49",
@@ -60618,6 +61812,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 62, atk: 48, def: 66, spa: 59, spd: 57, spe: 49 },
 		abilities: { 0: "Sweet Veil", H: "Unburden" },
+		passive: "Ripen",
 		tier: "LC",
 		learnset: {
 			amnesia: "9M",
@@ -60682,6 +61877,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 67, atk: 57, def: 55, spa: 77, spd: 55, spe: 114 },
 		abilities: { 0: "Unaware", 1: "Klutz", H: "Simple" },
+		passive: "Opportunist",
 		tier: "OU",
 		learnset: {
 			aircutter: "9L15",
@@ -60712,6 +61908,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 95, atk: 65, def: 65, spa: 110, spd: 130, spe: 60 },
 		abilities: { 0: "Cute Charm", H: "Pixilate" },
+		passive: "Competitive",
 		tier: "OU",
 		learnset: {
 			babydolleyes: "9L9",
@@ -60753,6 +61950,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 61, atk: 31, def: 41, spa: 59, spd: 35, spe: 45 },
 		abilities: { 0: "Own Tempo", 1: "Static", H: "Damp" },
+		passive: "Levitate",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -60808,6 +62006,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 40, atk: 55, def: 30, spa: 30, spd: 30, spe: 85 },
 		abilities: { 0: "Guts", H: "Scrappy" },
+		passive: "Flare Boost",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L21",
@@ -60868,6 +62067,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Flying"],
 		baseStats: { hp: 78, atk: 81, def: 71, spa: 74, spd: 69, spe: 126 },
 		abilities: { 0: "Flame Body", H: "Gale Wings" },
+		passive: "Magic Guard",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L22",
@@ -60907,6 +62107,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 50, atk: 50, def: 45, spa: 40, spd: 45, spe: 75 },
 		abilities: { 0: "Run Away", 1: "Pickup", H: "Own Tempo" },
+		passive: "Friend Guard",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -60966,6 +62167,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 65, atk: 55, def: 115, spa: 100, spd: 40, spe: 60 },
 		abilities: { 0: "Chlorophyll", 1: "Leaf Guard", H: "Regenerator" },
+		passive: "Tangling Hair",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -61044,6 +62246,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 100, atk: 100, def: 125, spa: 110, spd: 50, spe: 50 },
 		abilities: { 0: "Chlorophyll", 1: "Leaf Guard", H: "Regenerator" },
+		passive: "Tangling Hair",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -61091,6 +62294,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fairy"],
 		baseStats: { hp: 70, atk: 130, def: 115, spa: 85, spd: 95, spe: 75 },
 		abilities: { 0: "Grassy Surge", H: "Telepathy" },
+		passive: "Flower Veil",
 		tier: "OU",
 		learnset: {
 			brickbreak: "9M",
@@ -61184,6 +62388,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Fairy"],
 		baseStats: { hp: 70, atk: 75, def: 115, spa: 95, spd: 130, spe: 85 },
 		abilities: { 0: "Misty Surge", H: "Telepathy" },
+		passive: "Fairy Aura",
 		tier: "OU",
 		learnset: {
 			aquaring: "9L14",
@@ -61266,6 +62471,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Fairy"],
 		baseStats: { hp: 70, atk: 115, def: 85, spa: 95, spd: 75, spe: 130 },
 		abilities: { 0: "Electric Surge", H: "Telepathy" },
+		passive: "Dauntless Shield",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -61351,6 +62557,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fairy"],
 		baseStats: { hp: 70, atk: 85, def: 75, spa: 130, spd: 115, spe: 95 },
 		abilities: { 0: "Psychic Surge", H: "Telepathy" },
+		passive: "Berserk",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -61433,6 +62640,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 35, atk: 41, def: 45, spa: 29, spd: 40, spe: 20 },
 		abilities: { 0: "Insomnia", H: "Stakeout" },
+		passive: "Honey Gather",
 		tier: "LC",
 		learnset: {
 			assurance: "9L8",
@@ -61491,6 +62699,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Water"],
 		baseStats: { hp: 68, atk: 50, def: 60, spa: 120, spd: 95, spe: 82 },
 		abilities: { 0: "Commander", H: "Storm Drain" },
+		passive: "Friend Guard",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9M",
@@ -61548,36 +62757,42 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Water"],
 		baseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },
 		abilities: { 0: "Special Order" },
+		passive: "Supreme Overlord",
 		tier: "OU",
 	},
 	tatsugiridroopy: {
 		types: ["Dragon", "Water"],
 		baseStats: { hp: 68, atk: 50, def: 60, spa: 120, spd: 95, spe: 82 },
 		abilities: { 0: "Commander", H: "Storm Drain" },
+		passive: "Friend Guard",
 		tier: "OU",
 	},
 	tatsugiridroopymega: {
 		types: ["Dragon", "Water"],
 		baseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },
 		abilities: { 0: "Special Order" },
+		passive: "Supreme Overlord",
 		tier: "OU",
 	},
 	tatsugiristretchy: {
 		types: ["Dragon", "Water"],
 		baseStats: { hp: 68, atk: 50, def: 60, spa: 120, spd: 95, spe: 82 },
 		abilities: { 0: "Commander", H: "Storm Drain" },
+		passive: "Friend Guard",
 		tier: "OU",
 	},
 	tatsugiristretchymega: {
 		types: ["Dragon", "Water"],
 		baseStats: { hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92 },
 		abilities: { 0: "Special Order" },
+		passive: "Supreme Overlord",
 		tier: "OU",
 	},
 	tauros: {
 		types: ["Normal"],
 		baseStats: { hp: 75, atk: 100, def: 95, spa: 40, spd: 70, spe: 110 },
 		abilities: { 0: "Intimidate", 1: "Anger Point", H: "Sheer Force" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			assurance: "9L16",
@@ -61673,6 +62888,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Water"],
 		baseStats: { hp: 75, atk: 110, def: 105, spa: 30, spd: 70, spe: 100 },
 		abilities: { 0: "Intimidate", 1: "Anger Point", H: "Cud Chew" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			aquajet: "9L16",
@@ -61758,6 +62974,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Fire"],
 		baseStats: { hp: 75, atk: 110, def: 105, spa: 30, spd: 70, spe: 100 },
 		abilities: { 0: "Intimidate", 1: "Anger Point", H: "Cud Chew" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -61844,6 +63061,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 75, atk: 110, def: 105, spa: 30, spd: 70, spe: 100 },
 		abilities: { 0: "Intimidate", 1: "Anger Point", H: "Cud Chew" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			assurance: "9L16",
@@ -61924,6 +63142,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 60, atk: 80, def: 50, spa: 50, spd: 50, spe: 40 },
 		abilities: { 0: "Pickup", 1: "Quick Feet", H: "Honey Gather" },
+		passive: "Run Away",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -62020,6 +63239,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Poison"],
 		baseStats: { hp: 40, atk: 40, def: 35, spa: 50, spd: 100, spe: 70 },
 		abilities: { 0: "Clear Body", 1: "Liquid Ooze", H: "Rain Dish" },
+		passive: "Toxic Chain",
 		tier: "LC",
 		learnset: {
 			acid: "9L10",
@@ -62105,6 +63325,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Poison"],
 		baseStats: { hp: 80, atk: 70, def: 65, spa: 80, spd: 120, spe: 100 },
 		abilities: { 0: "Clear Body", 1: "Liquid Ooze", H: "Rain Dish" },
+		passive: "Toxic Chain",
 		tier: "OU",
 		learnset: {
 			acid: "9L10",
@@ -62145,6 +63366,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 65, atk: 63, def: 45, spa: 45, spd: 45, spe: 45 },
 		abilities: { 0: "Blaze", H: "Thick Fat" },
+		passive: "Gluttony",
 		tier: "LC",
 		learnset: {
 			assurance: "9L31",
@@ -62223,6 +63445,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 90, atk: 65, def: 85, spa: 65, spd: 85, spe: 60 },
 		abilities: { 0: "Tera Shift" },
+		passive: "Shield Dust",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L10",
@@ -62299,18 +63522,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 160, atk: 105, def: 110, spa: 130, spd: 110, spe: 85 },
 		abilities: { 0: "Teraform Zero" },
+		passive: "Shield Dust",
 		tier: "OU",
 	},
 	terapagosterastal: {
 		types: ["Normal"],
 		baseStats: { hp: 95, atk: 95, def: 110, spa: 105, spd: 110, spe: 85 },
 		abilities: { 0: "Tera Shell" },
+		passive: "Shield Dust",
 		tier: "OU",
 	},
 	terrakion: {
 		types: ["Rock", "Fighting"],
 		baseStats: { hp: 91, atk: 129, def: 90, spa: 72, spd: 90, spe: 108 },
 		abilities: { 0: "Justified" },
+		passive: "Rocky Payload",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -62395,6 +63621,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 70, atk: 58, def: 58, spa: 87, spd: 92, spe: 90 },
 		abilities: { 0: "Run Away", 1: "Unburden", H: "Stakeout" },
+		passive: "Magician",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -62439,6 +63666,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 120, atk: 100, def: 85, spa: 30, spd: 85, spe: 45 },
 		abilities: { 0: "Guts", 1: "Inner Focus", H: "Mold Breaker" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -62523,6 +63751,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 79, atk: 115, def: 70, spa: 125, spd: 80, spe: 111 },
 		abilities: { 0: "Prankster", H: "Defiant" },
+		passive: "Drizzle",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -62623,12 +63852,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 79, atk: 105, def: 70, spa: 145, spd: 80, spe: 101 },
 		abilities: { 0: "Volt Absorb" },
+		passive: "Drizzle",
 		tier: "OU",
 	},
 	thwackey: {
 		types: ["Grass"],
 		baseStats: { hp: 70, atk: 85, def: 70, spa: 55, spd: 60, spe: 80 },
 		abilities: { 0: "Overgrow", H: "Grassy Surge" },
+		passive: "Pickpocket",
 		tier: "NFE",
 		learnset: {
 			branchpoke: "9L1",
@@ -62655,6 +63886,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 75, atk: 80, def: 55, spa: 25, spd: 35, spe: 35 },
 		abilities: { 0: "Guts", 1: "Sheer Force", H: "Iron Fist" },
+		passive: "Rocky Payload",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -62737,6 +63969,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Ground"],
 		baseStats: { hp: 155, atk: 110, def: 125, spa: 55, spd: 80, spe: 45 },
 		abilities: { 0: "Vessel of Ruin" },
+		passive: "Stamina",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -62799,6 +64032,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Steel"],
 		baseStats: { hp: 50, atk: 45, def: 45, spa: 35, spd: 64, spe: 58 },
 		abilities: { 0: "Mold Breaker", 1: "Own Tempo", H: "Pickpocket" },
+		passive: "Steelworker",
 		tier: "LC",
 		learnset: {
 			astonish: "9L1",
@@ -62861,6 +64095,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Steel"],
 		baseStats: { hp: 85, atk: 75, def: 77, spa: 70, spd: 105, spe: 94 },
 		abilities: { 0: "Mold Breaker", 1: "Own Tempo", H: "Pickpocket" },
+		passive: "Steelworker",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -62896,6 +64131,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Steel"],
 		baseStats: { hp: 65, atk: 55, def: 55, spa: 45, spd: 82, spe: 78 },
 		abilities: { 0: "Mold Breaker", 1: "Own Tempo", H: "Pickpocket" },
+		passive: "Steelworker",
 		tier: "NFE",
 		learnset: {
 			astonish: "9L1",
@@ -62926,6 +64162,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Rock"],
 		baseStats: { hp: 54, atk: 78, def: 103, spa: 53, spd: 45, spe: 22 },
 		abilities: { 0: "Solid Rock", 1: "Sturdy", H: "Swift Swim" },
+		passive: "Water Absorb",
 		tier: "LC",
 		learnset: {
 			ancientpower: "9L18",
@@ -63003,6 +64240,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Grass"],
 		baseStats: { hp: 40, atk: 40, def: 35, spa: 50, spd: 100, spe: 70 },
 		abilities: { 0: "Mycelium Might" },
+		passive: "Water Absorb",
 		tier: "LC",
 		learnset: {
 			absorb: "9L4",
@@ -63073,6 +64311,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Grass"],
 		baseStats: { hp: 80, atk: 70, def: 65, spa: 80, spd: 120, spe: 100 },
 		abilities: { 0: "Mycelium Might" },
+		passive: "Water Absorb",
 		tier: "OU",
 		learnset: {
 			absorb: "9L4",
@@ -63105,6 +64344,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Steel"],
 		baseStats: { hp: 65, atk: 98, def: 63, spa: 40, spd: 73, spe: 96 },
 		abilities: { 0: "Iron Barbs", 1: "Lightning Rod", H: "Sturdy" },
+		passive: "Cheek Pouch",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -63187,6 +64427,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Flying"],
 		baseStats: { hp: 85, atk: 50, def: 95, spa: 120, spd: 115, spe: 80 },
 		abilities: { 0: "Hustle", 1: "Serene Grace", H: "Super Luck" },
+		passive: "Pixilate",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L33",
@@ -63227,6 +64468,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 35, atk: 20, def: 65, spa: 40, spd: 65, spe: 20 },
 		abilities: { 0: "Hustle", 1: "Serene Grace", H: "Super Luck" },
+		passive: "Pixilate",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -63321,6 +64563,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Flying"],
 		baseStats: { hp: 55, atk: 40, def: 85, spa: 80, spd: 105, spe: 40 },
 		abilities: { 0: "Hustle", 1: "Serene Grace", H: "Super Luck" },
+		passive: "Pixilate",
 		tier: "NFE",
 		learnset: {
 			afteryou: "9L33",
@@ -63371,6 +64614,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 45, atk: 60, def: 40, spa: 70, spd: 50, spe: 45 },
 		abilities: { 0: "Blaze", H: "Speed Boost" },
+		passive: "Defiant",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L21",
@@ -63454,6 +64698,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 70, atk: 85, def: 140, spa: 85, spd: 70, spe: 20 },
 		abilities: { 0: "White Smoke", 1: "Drought", H: "Shell Armor" },
+		passive: "Analytic",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L52",
@@ -63542,6 +64787,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying"],
 		baseStats: { hp: 79, atk: 115, def: 70, spa: 125, spd: 80, spe: 111 },
 		abilities: { 0: "Prankster", H: "Defiant" },
+		passive: "Drizzle",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -63634,12 +64880,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Flying"],
 		baseStats: { hp: 79, atk: 100, def: 80, spa: 110, spd: 90, spe: 121 },
 		abilities: { 0: "Regenerator" },
+		passive: "Drizzle",
 		tier: "OU",
 	},
 	torracat: {
 		types: ["Fire"],
 		baseStats: { hp: 65, atk: 85, def: 50, spa: 80, spd: 50, spe: 90 },
 		abilities: { 0: "Blaze", H: "Intimidate" },
+		passive: "Tough Claws",
 		tier: "NFE",
 		learnset: {
 			bite: "9L15",
@@ -63669,6 +64917,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Ground"],
 		baseStats: { hp: 95, atk: 109, def: 105, spa: 75, spd: 85, spe: 56 },
 		abilities: { 0: "Overgrow", H: "Shell Armor" },
+		passive: "Thick Fat",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -63716,6 +64965,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 65, def: 64, spa: 44, spd: 48, spe: 43 },
 		abilities: { 0: "Torrent", H: "Sheer Force" },
+		passive: "Strong Jaw",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -63811,6 +65061,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 80, atk: 120, def: 75, spa: 75, spd: 75, spe: 60 },
 		abilities: { 0: "Keen Eye", 1: "Skill Link", H: "Sheer Force" },
+		passive: "Technician",
 		tier: "OU",
 		learnset: {
 			beakblast: "9L1",
@@ -63849,6 +65100,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Water"],
 		baseStats: { hp: 50, atk: 63, def: 152, spa: 53, spd: 142, spe: 35 },
 		abilities: { 0: "Merciless", 1: "Limber", H: "Regenerator" },
+		passive: "Toxic Debris",
 		tier: "OU",
 		learnset: {
 			acidspray: "9L29",
@@ -63884,6 +65136,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Poison"],
 		baseStats: { hp: 40, atk: 38, def: 35, spa: 54, spd: 35, spe: 40 },
 		abilities: { 0: "Rattled", 1: "Static", H: "Klutz" },
+		passive: "Electric Surge",
 		tier: "LC",
 		learnset: {
 			acid: "9L1",
@@ -63921,6 +65174,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Fighting"],
 		baseStats: { hp: 83, atk: 106, def: 65, spa: 86, spd: 65, spe: 85 },
 		abilities: { 0: "Anticipation", 1: "Dry Skin", H: "Poison Touch" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -63959,6 +65213,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Poison"],
 		baseStats: { hp: 75, atk: 98, def: 70, spa: 114, spd: 70, spe: 75 },
 		abilities: { 0: "Punk Rock", 1: "Plus", H: "Technician" },
+		passive: "Electric Surge",
 		tier: "OU",
 		learnset: {
 			acid: "9L1",
@@ -64038,6 +65293,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Poison"],
 		baseStats: { hp: 114, atk: 105, def: 82, spa: 137, spd: 82, spe: 82 },
 		abilities: { 0: "Punk Rock" },
+		passive: "Electric Surge",
 		tier: "OU",
 		gmax: true,
 	},
@@ -64045,6 +65301,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Poison"],
 		baseStats: { hp: 75, atk: 98, def: 70, spa: 114, spd: 70, spe: 75 },
 		abilities: { 0: "Punk Rock", 1: "Minus", H: "Technician" },
+		passive: "Electric Surge",
 		tier: "OU",
 		learnset: {
 			acid: "9L1",
@@ -64125,6 +65382,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 62, atk: 77, def: 62, spa: 50, spd: 42, spe: 65 },
 		abilities: { 0: "Big Pecks", 1: "Super Luck", H: "Rivalry" },
+		passive: "Sniper",
 		tier: "NFE",
 		learnset: {
 			aircutter: "9L15",
@@ -64152,6 +65410,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground"],
 		baseStats: { hp: 45, atk: 100, def: 45, spa: 45, spd: 45, spe: 10 },
 		abilities: { 0: "Hyper Cutter", 1: "Arena Trap", H: "Sheer Force" },
+		passive: "Adaptability",
 		tier: "LC",
 		learnset: {
 			astonish: "9L1",
@@ -64218,6 +65477,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 40, atk: 45, def: 35, spa: 65, spd: 55, spe: 70 },
 		abilities: { 0: "Overgrow", H: "Unburden" },
+		passive: "Tinted Lens",
 		tier: "LC",
 		learnset: {
 			absorb: "9L6",
@@ -64311,6 +65571,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost", "Grass"],
 		baseStats: { hp: 85, atk: 110, def: 76, spa: 65, spd: 82, spe: 56 },
 		abilities: { 0: "Natural Cure", 1: "Frisk", H: "Harvest" },
+		passive: "Shadow Tag",
 		tier: "OU",
 		learnset: {
 			astonish: "9L1",
@@ -64356,6 +65617,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Flying"],
 		baseStats: { hp: 99, atk: 68, def: 83, spa: 72, spd: 87, spe: 51 },
 		abilities: { 0: "Chlorophyll", 1: "Solar Power", H: "Harvest" },
+		passive: "Ripen",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -64453,6 +65715,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 50, atk: 50, def: 62, spa: 40, spd: 62, spe: 65 },
 		abilities: { 0: "Stench", 1: "Sticky Hold", H: "Aftermath" },
+		passive: "Neutralizing Gas",
 		tier: "LC",
 		learnset: {
 			acidspray: "9L6",
@@ -64520,6 +65783,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 55, atk: 85, def: 50, spa: 40, spd: 50, spe: 75 },
 		abilities: { 0: "Keen Eye", 1: "Skill Link", H: "Pickup" },
+		passive: "Technician",
 		tier: "NFE",
 		learnset: {
 			bonerush: "9M",
@@ -64546,6 +65810,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 72, atk: 120, def: 98, spa: 50, spd: 98, spe: 72 },
 		abilities: { 0: "Leaf Guard", 1: "Queenly Majesty", H: "Sweet Veil" },
+		passive: "Moxie",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -64583,6 +65848,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Dragon"],
 		baseStats: { hp: 60, atk: 78, def: 135, spa: 91, spd: 85, spe: 36 },
 		abilities: { 0: "Shell Armor" },
+		passive: "Dauntless Shield",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -64671,6 +65937,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass"],
 		baseStats: { hp: 55, atk: 68, def: 64, spa: 45, spd: 55, spe: 31 },
 		abilities: { 0: "Overgrow", H: "Shell Armor" },
+		passive: "Solid Rock",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -64753,6 +66020,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 50, atk: 50, def: 40, spa: 50, spd: 40, spe: 64 },
 		abilities: { 0: "Swift Swim", 1: "Hydration", H: "Water Absorb" },
+		passive: "Poison Heal",
 		tier: "LC",
 		learnset: {
 			acid: "9L4",
@@ -64811,6 +66079,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 35, atk: 55, def: 40, spa: 45, spd: 40, spe: 60 },
 		abilities: { 0: "Levitate" },
+		passive: "Poison Heal",
 		tier: "LC",
 		learnset: {
 			charge: "9M",
@@ -64830,6 +66099,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 59 },
 		abilities: { 0: "Battle Armor" },
+		passive: "Clear Body",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L5",
@@ -64897,6 +66167,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 78, atk: 84, def: 78, spa: 109, spd: 85, spe: 100 },
 		abilities: { 0: "Blaze", H: "Flash Fire" },
+		passive: "Drought",
 		tier: "OU",
 		learnset: {
 			blastburn: "9M",
@@ -64951,6 +66222,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Ghost"],
 		baseStats: { hp: 73, atk: 84, def: 78, spa: 119, spd: 85, spe: 95 },
 		abilities: { 0: "Blaze", H: "Frisk" },
+		passive: "Drought",
 		tier: "OU",
 		learnset: {
 			blastburn: "9M",
@@ -65006,6 +66278,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Dark"],
 		baseStats: { hp: 100, atk: 134, def: 110, spa: 95, spd: 100, spe: 61 },
 		abilities: { 0: "Sand Stream", H: "Unnerve" },
+		passive: "Solid Rock",
 		tier: "OU",
 		learnset: {
 			aquatail: "9M",
@@ -65084,12 +66357,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Dark"],
 		baseStats: { hp: 100, atk: 164, def: 150, spa: 95, spd: 120, spe: 71 },
 		abilities: { 0: "Sand Stream" },
+		passive: "Solid Rock",
 		tier: "OU",
 	},
 	tyrantrum: {
 		types: ["Rock", "Dragon"],
 		baseStats: { hp: 82, atk: 121, def: 119, spa: 69, spd: 59, spe: 71 },
 		abilities: { 0: "Strong Jaw", H: "Rock Head" },
+		passive: "Dragonize",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L8",
@@ -65124,6 +66399,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 35, atk: 35, def: 35, spa: 35, spd: 35, spe: 35 },
 		abilities: { 0: "Guts", 1: "Steadfast", H: "Vital Spirit" },
+		passive: "Defiant",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -65188,6 +66464,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Rock", "Dragon"],
 		baseStats: { hp: 58, atk: 89, def: 77, spa: 45, spd: 45, spe: 48 },
 		abilities: { 0: "Strong Jaw", H: "Sturdy" },
+		passive: "Dragonize",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -65272,6 +66549,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 95, atk: 65, def: 110, spa: 60, spd: 130, spe: 65 },
 		abilities: { 0: "Synchronize", H: "Inner Focus" },
+		passive: "Toxic Chain",
 		tier: "OU",
 		learnset: {
 			assurance: "9L23",
@@ -65325,6 +66603,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Flying"],
 		baseStats: { hp: 80, atk: 115, def: 80, spa: 65, spd: 55, spe: 93 },
 		abilities: { 0: "Big Pecks", 1: "Super Luck", H: "Rivalry" },
+		passive: "Sniper",
 		tier: "OU",
 		learnset: {
 			aircutter: "9L15",
@@ -65357,6 +66636,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9M",
@@ -65370,168 +66650,196 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Beast Boost",
 		tier: "OU",
 	},
 	unownc: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Contrary",
 		tier: "OU",
 	},
 	unownd: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Dazzling",
 		tier: "OU",
 	},
 	unowne: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Emergency Exit",
 		tier: "OU",
 	},
 	unownexclamation: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Pure Power",
 		tier: "OU",
 	},
 	unownf: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Friend Guard",
 		tier: "OU",
 	},
 	unowng: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Good as Gold",
 		tier: "OU",
 	},
 	unownh: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Honey Gather",
 		tier: "OU",
 	},
 	unowni: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Imposter",
 		tier: "OU",
 	},
 	unownj: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Justified",
 		tier: "OU",
 	},
 	unownk: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Klutz",
 		tier: "OU",
 	},
 	unownl: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Libero",
 		tier: "OU",
 	},
 	unownm: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Moody",
 		tier: "OU",
 	},
 	unownn: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 	},
 	unowno: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Opportunist",
 		tier: "OU",
 	},
 	unownp: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Pickup",
 		tier: "OU",
 	},
 	unownq: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Quick Draw",
 		tier: "OU",
 	},
 	unownquestion: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Unaware",
 		tier: "OU",
 	},
 	unownr: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Run Away",
 		tier: "OU",
 	},
 	unowns: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Simple",
 		tier: "OU",
 	},
 	unownt: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Trace",
 		tier: "OU",
 	},
 	unownu: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Unnerve",
 		tier: "OU",
 	},
 	unownv: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Victory Star",
 		tier: "OU",
 	},
 	unownw: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Wandering Spirit",
 		tier: "OU",
 	},
 	unownx: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Fairy Aura",
 		tier: "OU",
 	},
 	unowny: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Dark Aura",
 		tier: "OU",
 	},
 	unownz: {
 		types: ["Psychic"],
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
+		passive: "Aura Break",
 		tier: "OU",
 	},
 	ursaluna: {
 		types: ["Ground", "Normal"],
 		baseStats: { hp: 130, atk: 140, def: 105, spa: 45, spd: 80, spe: 50 },
 		abilities: { 0: "Guts", 1: "Bulletproof", H: "Unnerve" },
+		passive: "Thick Fat",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -65569,6 +66877,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Normal"],
 		baseStats: { hp: 113, atk: 70, def: 120, spa: 135, spd: 65, spe: 52 },
 		abilities: { 0: "Mind's Eye" },
+		passive: "Berserk",
 		tier: "OU",
 		learnset: {
 			attract: "9M",
@@ -65666,6 +66975,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 90, atk: 130, def: 75, spa: 75, spd: 75, spe: 55 },
 		abilities: { 0: "Guts", 1: "Quick Feet", H: "Unnerve" },
+		passive: "Thick Fat",
 		tier: "NFE",
 		learnset: {
 			covet: "9L15",
@@ -65702,6 +67012,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Dark"],
 		baseStats: { hp: 100, atk: 130, def: 100, spa: 63, spd: 60, spe: 97 },
 		abilities: { 0: "Unseen Fist" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L12",
@@ -65755,6 +67066,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Dark"],
 		baseStats: { hp: 120, atk: 150, def: 115, spa: 83, spd: 75, spe: 107 },
 		abilities: { 0: "Unseen Fist" },
+		passive: "Iron Fist",
 		tier: "OU",
 		gmax: true,
 	},
@@ -65762,6 +67074,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Water"],
 		baseStats: { hp: 100, atk: 130, def: 100, spa: 63, spd: 60, spe: 97 },
 		abilities: { 0: "Unseen Fist" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L12",
@@ -65817,6 +67130,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Water"],
 		baseStats: { hp: 120, atk: 150, def: 115, spa: 83, spd: 75, spe: 107 },
 		abilities: { 0: "Unseen Fist" },
+		passive: "Iron Fist",
 		tier: "OU",
 		gmax: true,
 	},
@@ -65824,6 +67138,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 75, atk: 75, def: 130, spa: 75, spd: 130, spe: 95 },
 		abilities: { 0: "Levitate" },
+		passive: "Aura Guard",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -65927,6 +67242,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 51, atk: 65, def: 65, spa: 80, spd: 75, spe: 59 },
 		abilities: { 0: "Ice Body", 1: "Snow Cloak", H: "Weak Armor" },
+		passive: "Refrigerate",
 		tier: "NFE",
 		learnset: {
 			acidarmor: "9L32",
@@ -65955,6 +67271,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 36, atk: 50, def: 50, spa: 65, spd: 60, spe: 44 },
 		abilities: { 0: "Ice Body", 1: "Snow Cloak", H: "Weak Armor" },
+		passive: "Refrigerate",
 		tier: "LC",
 		learnset: {
 			acidarmor: "9L32",
@@ -66013,6 +67330,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 71, atk: 95, def: 85, spa: 110, spd: 95, spe: 79 },
 		abilities: { 0: "Ice Body", 1: "Snow Warning", H: "Weak Armor" },
+		passive: "Slush Rush",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L32",
@@ -66049,6 +67367,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 130, atk: 65, def: 60, spa: 110, spd: 95, spe: 65 },
 		abilities: { 0: "Water Absorb", H: "Hydration" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			acidarmor: "9L29",
@@ -66098,6 +67417,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Steel", "Poison"],
 		baseStats: { hp: 45, atk: 70, def: 63, spa: 30, spd: 45, spe: 47 },
 		abilities: { 0: "Overcoat", H: "Slow Start" },
+		passive: "Levitate",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -66160,6 +67480,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Psychic"],
 		baseStats: { hp: 90, atk: 102, def: 73, spa: 78, spd: 65, spe: 70 },
 		abilities: { 0: "Mold Breaker", H: "Sharpness" },
+		passive: "Super Luck",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -66223,6 +67544,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 30, atk: 45, def: 59, spa: 30, spd: 39, spe: 57 },
 		abilities: { 0: "Poison Point", 1: "Swarm", H: "Speed Boost" },
+		passive: "Stamina",
 		tier: "LC",
 		learnset: {
 			agility: "9L29",
@@ -66284,6 +67606,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 70, atk: 65, def: 60, spa: 90, spd: 75, spe: 90 },
 		abilities: { 0: "Shield Dust", 1: "Tinted Lens", H: "Wonder Skin" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -66330,6 +67653,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 60, atk: 55, def: 50, spa: 40, spd: 55, spe: 45 },
 		abilities: { 0: "Compound Eyes", 1: "Tinted Lens", H: "Run Away" },
+		passive: "Fluffy",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -66403,6 +67727,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 80, atk: 82, def: 83, spa: 100, spd: 100, spe: 80 },
 		abilities: { 0: "Overgrow", H: "Chlorophyll" },
+		passive: "Grassy Surge",
 		tier: "OU",
 		learnset: {
 			bulldoze: "9M",
@@ -66444,6 +67769,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 120, atk: 122, def: 90, spa: 108, spd: 105, spe: 80 },
 		abilities: { 0: "Effect Spore" },
+		passive: "Flower Veil",
 		tier: "OU",
 		gmax: true,
 	},
@@ -66451,12 +67777,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 80, atk: 100, def: 123, spa: 122, spd: 120, spe: 80 },
 		abilities: { 0: "Thick Fat" },
+		passive: "Seed Sower",
 		tier: "OU",
 	},
 	vespiquen: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 70, atk: 80, def: 102, spa: 80, spd: 102, spe: 40 },
 		abilities: { 0: "Pressure", H: "Unnerve" },
+		passive: "Intimidate",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -66542,6 +67870,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Dragon"],
 		baseStats: { hp: 50, atk: 70, def: 50, spa: 50, spd: 50, spe: 70 },
 		abilities: { 0: "Levitate" },
+		passive: "Adaptability",
 		tier: "NFE",
 		learnset: {
 			aerialace: "9M",
@@ -66595,6 +67924,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Fire"],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
 		abilities: { 0: "Victory Star" },
+		passive: "Serene Grace",
 		tier: "OU",
 		learnset: {
 			batonpass: "9M",
@@ -66696,6 +68026,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 80, atk: 105, def: 65, spa: 100, spd: 70, spe: 70 },
 		abilities: { 0: "Chlorophyll", H: "Gluttony" },
+		passive: "Flower Gift",
 		tier: "OU",
 		learnset: {
 			acid: "9L24",
@@ -66735,12 +68066,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 80, atk: 125, def: 85, spa: 135, spd: 95, spe: 70 },
 		abilities: { 0: "Innards Out" },
+		passive: "Toxic Debris",
 		tier: "OU",
 	},
 	vigoroth: {
 		types: ["Normal"],
 		baseStats: { hp: 80, atk: 80, def: 80, spa: 55, spd: 55, spe: 90 },
 		abilities: { 0: "Vital Spirit", H: "Insomnia" },
+		passive: "Tough Claws",
 		tier: "NFE",
 		learnset: {
 			bulldoze: "9M",
@@ -66785,6 +68118,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Electric"],
 		baseStats: { hp: 77, atk: 70, def: 90, spa: 145, spd: 75, spe: 43 },
 		abilities: { 0: "Levitate" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9L18",
@@ -66825,6 +68159,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 75, atk: 80, def: 85, spa: 110, spd: 90, spe: 50 },
 		abilities: { 0: "Chlorophyll", H: "Effect Spore" },
+		passive: "Triage",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -66864,6 +68199,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fighting"],
 		baseStats: { hp: 91, atk: 90, def: 72, spa: 90, spd: 129, spe: 108 },
 		abilities: { 0: "Justified" },
+		passive: "Sharpness",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -66954,6 +68290,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -67031,120 +68368,140 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivilloncontinental: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonelegant: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonfancy: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillongarden: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonhighplains: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonicysnow: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonjungle: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonmarine: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonmodern: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonmonsoon: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonocean: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonpokeball: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonpolar: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonriver: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonsandstorm: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonsavanna: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillonsun: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	vivillontundra: {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 80, atk: 52, def: 50, spa: 90, spd: 50, spe: 89 },
 		abilities: { 0: "Shield Dust", 1: "Compound Eyes", H: "Friend Guard" },
+		passive: "Prankster",
 		tier: "OU",
 	},
 	volbeat: {
 		types: ["Bug"],
 		baseStats: { hp: 65, atk: 73, def: 75, spa: 47, spd: 85, spe: 85 },
 		abilities: { 0: "Illuminate", 1: "Swarm", H: "Prankster" },
+		passive: "Honey Gather",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -67239,6 +68596,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire", "Water"],
 		baseStats: { hp: 80, atk: 110, def: 120, spa: 130, spd: 90, spe: 70 },
 		abilities: { 0: "Water Absorb" },
+		passive: "Neutralizing Gas",
 		tier: "OU",
 		learnset: {
 			bodypress: "9M",
@@ -67331,6 +68689,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Fire"],
 		baseStats: { hp: 85, atk: 60, def: 65, spa: 135, spd: 105, spe: 100 },
 		abilities: { 0: "Flame Body", H: "Swarm" },
+		passive: "Flash Fire",
 		tier: "OU",
 		learnset: {
 			absorb: "9L9",
@@ -67374,6 +68733,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 40, atk: 30, def: 50, spa: 55, spd: 55, spe: 100 },
 		abilities: { 0: "Soundproof", 1: "Static", H: "Aftermath" },
+		passive: "Transistor",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -67444,6 +68804,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Grass"],
 		baseStats: { hp: 40, atk: 30, def: 50, spa: 55, spd: 55, spe: 100 },
 		abilities: { 0: "Soundproof", 1: "Static", H: "Aftermath" },
+		passive: "Magic Guard",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -67506,6 +68867,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Flying"],
 		baseStats: { hp: 70, atk: 55, def: 75, spa: 45, spd: 65, spe: 60 },
 		abilities: { 0: "Big Pecks", 1: "Overcoat", H: "Weak Armor" },
+		passive: "Thick Fat",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -67584,6 +68946,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fire"],
 		baseStats: { hp: 38, atk: 41, def: 40, spa: 50, spd: 65, spe: 65 },
 		abilities: { 0: "Flash Fire", H: "Drought" },
+		passive: "Fur Coat",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -67669,6 +69032,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice"],
 		baseStats: { hp: 38, atk: 41, def: 40, spa: 50, spd: 65, spe: 65 },
 		abilities: { 0: "Snow Cloak", H: "Snow Warning" },
+		passive: "Ice Body",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -67759,6 +69123,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 130, atk: 70, def: 35, spa: 70, spd: 35, spe: 60 },
 		abilities: { 0: "Water Veil", 1: "Oblivious", H: "Pressure" },
+		passive: "Levitate",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L42",
@@ -67828,6 +69193,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 170, atk: 90, def: 45, spa: 90, spd: 45, spe: 60 },
 		abilities: { 0: "Water Veil", 1: "Oblivious", H: "Pressure" },
+		passive: "Levitate",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L44",
@@ -67863,6 +69229,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Dragon"],
 		baseStats: { hp: 99, atk: 83, def: 91, spa: 125, spd: 83, spe: 109 },
 		abilities: { 0: "Protosynthesis" },
+		passive: "Beast Boost",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -67931,6 +69298,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ice", "Water"],
 		baseStats: { hp: 110, atk: 80, def: 90, spa: 95, spd: 90, spe: 65 },
 		abilities: { 0: "Thick Fat", 1: "Ice Body", H: "Oblivious" },
+		passive: "Unaware",
 		tier: "OU",
 		learnset: {
 			aurorabeam: "9L21",
@@ -67972,6 +69340,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 59, atk: 63, def: 80, spa: 65, spd: 80, spe: 58 },
 		abilities: { 0: "Torrent", H: "Rain Dish" },
+		passive: "Bulletproof",
 		tier: "NFE",
 		learnset: {
 			aquatail: "9L31",
@@ -68002,6 +69371,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 60, atk: 85, def: 69, spa: 60, spd: 69, spe: 77 },
 		abilities: { 0: "Illuminate", 1: "Keen Eye", H: "Analytic" },
+		passive: "No Guard",
 		tier: "OU",
 		learnset: {
 			afteryou: "9L24",
@@ -68057,6 +69427,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 40, atk: 40, def: 35, spa: 55, spd: 40, spe: 70 },
 		abilities: { 0: "Wind Power", 1: "Volt Absorb", H: "Competitive" },
+		passive: "Sheer Force",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -68117,6 +69488,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Ice"],
 		baseStats: { hp: 70, atk: 120, def: 65, spa: 45, spd: 85, spe: 125 },
 		abilities: { 0: "Pressure", H: "Pickpocket" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			agility: "9L1",
@@ -68158,6 +69530,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 40, atk: 35, def: 30, spa: 20, spd: 20, spe: 50 },
 		abilities: { 0: "Shield Dust", H: "Run Away" },
+		passive: "Poison Point",
 		tier: "LC",
 		learnset: {
 			attackorder: "9M",
@@ -68175,6 +69548,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Poison"],
 		baseStats: { hp: 65, atk: 90, def: 50, spa: 85, spd: 45, spe: 55 },
 		abilities: { 0: "Chlorophyll", H: "Gluttony" },
+		passive: "Flower Gift",
 		tier: "NFE",
 		learnset: {
 			acid: "9L24",
@@ -68206,6 +69580,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison"],
 		baseStats: { hp: 65, atk: 90, def: 120, spa: 85, spd: 70, spe: 60 },
 		abilities: { 0: "Levitate", 1: "Neutralizing Gas", H: "Stench" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			assurance: "9L16",
@@ -68238,6 +69613,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Fairy"],
 		baseStats: { hp: 65, atk: 90, def: 120, spa: 85, spd: 70, spe: 60 },
 		abilities: { 0: "Levitate", 1: "Neutralizing Gas", H: "Misty Surge" },
+		passive: "Parental Bond",
 		tier: "OU",
 		learnset: {
 			aromatherapy: "9L23",
@@ -68283,6 +69659,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Grass", "Fairy"],
 		baseStats: { hp: 60, atk: 67, def: 85, spa: 77, spd: 75, spe: 116 },
 		abilities: { 0: "Prankster", 1: "Infiltrator", H: "Chlorophyll" },
+		passive: "Fluffy",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -68327,6 +69704,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Poison"],
 		baseStats: { hp: 40, atk: 55, def: 99, spa: 40, spd: 79, spe: 47 },
 		abilities: { 0: "Poison Point", 1: "Swarm", H: "Speed Boost" },
+		passive: "Stamina",
 		tier: "NFE",
 		learnset: {
 			agility: "9L32",
@@ -68357,6 +69735,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 110, atk: 78, def: 73, spa: 76, spd: 71, spe: 60 },
 		abilities: { 0: "Oblivious", 1: "Anticipation", H: "Hydration" },
+		passive: "Simple",
 		tier: "OU",
 		learnset: {
 			amnesia: "9L15",
@@ -68398,6 +69777,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 64, atk: 51, def: 23, spa: 51, spd: 23, spe: 28 },
 		abilities: { 0: "Soundproof", H: "Rattled" },
+		passive: "Punk Rock",
 		tier: "LC",
 		learnset: {
 			alluringvoice: "9M",
@@ -68468,6 +69848,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Fairy"],
 		baseStats: { hp: 140, atk: 70, def: 45, spa: 85, spd: 50, spe: 45 },
 		abilities: { 0: "Cute Charm", 1: "Competitive", H: "Frisk" },
+		passive: "Huge Power",
 		tier: "OU",
 		learnset: {
 			bide: "9L1",
@@ -68511,6 +69892,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 10, atk: 55, def: 25, spa: 35, spd: 25, spe: 95 },
 		abilities: { 0: "Gooey", 1: "Rattled", H: "Sand Veil" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -68565,6 +69947,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Water"],
 		baseStats: { hp: 25, atk: 35, def: 40, spa: 20, spd: 30, spe: 80 },
 		abilities: { 0: "Wimp Out", H: "Run Away" },
+		passive: "Regenerator",
 		tier: "LC",
 		learnset: {
 			assurance: "9M",
@@ -68612,6 +69995,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Flying"],
 		baseStats: { hp: 40, atk: 30, def: 30, spa: 55, spd: 30, spe: 85 },
 		abilities: { 0: "Keen Eye", 1: "Hydration", H: "Rain Dish" },
+		passive: "Water Absorb",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -68691,6 +70075,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 45, atk: 20, def: 20, spa: 25, spd: 25, spe: 40 },
 		abilities: { 0: "Schooling" },
+		passive: "Regenerator",
 		tier: "OU",
 		learnset: {
 			aquaring: "9L36",
@@ -68754,12 +70139,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 45, atk: 140, def: 130, spa: 140, spd: 135, spe: 30 },
 		abilities: { 0: "Schooling" },
+		passive: "Regenerator",
 		tier: "OU",
 	},
 	wobbuffet: {
 		types: ["Psychic"],
 		baseStats: { hp: 190, atk: 33, def: 58, spa: 33, spd: 58, spe: 33 },
 		abilities: { 0: "Shadow Tag", H: "Telepathy" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			comeuppance: "9M",
@@ -68776,6 +70163,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Grass"],
 		baseStats: { hp: 85, atk: 85, def: 100, spa: 95, spd: 135, spe: 70 },
 		abilities: { 0: "Tablets of Ruin" },
+		passive: "Vessel of Ruin",
 		tier: "OU",
 		learnset: {
 			absorb: "9L1",
@@ -68844,6 +70232,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 65, atk: 45, def: 43, spa: 55, spd: 43, spe: 72 },
 		abilities: { 0: "Unaware", 1: "Klutz", H: "Simple" },
+		passive: "Opportunist",
 		tier: "LC",
 		learnset: {
 			acrobatics: "9M",
@@ -68936,6 +70325,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 42, atk: 40, def: 55, spa: 40, spd: 45, spe: 48 },
 		abilities: { 0: "Fluffy", 1: "Run Away", H: "Bulletproof" },
+		passive: "Scrappy",
 		tier: "LC",
 		learnset: {
 			agility: "9M",
@@ -68982,6 +70372,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water", "Ground"],
 		baseStats: { hp: 55, atk: 45, def: 45, spa: 25, spd: 25, spe: 15 },
 		abilities: { 0: "Damp", 1: "Water Absorb", H: "Unaware" },
+		passive: "Water Veil",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -69072,6 +70463,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Ground"],
 		baseStats: { hp: 55, atk: 45, def: 45, spa: 25, spd: 25, spe: 15 },
 		abilities: { 0: "Poison Point", 1: "Water Absorb", H: "Unaware" },
+		passive: "Poison Touch",
 		tier: "LC",
 		learnset: {
 			acidspray: "9M",
@@ -69145,6 +70537,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Grass"],
 		baseStats: { hp: 60, atk: 59, def: 85, spa: 79, spd: 105, spe: 36 },
 		abilities: { 0: "Anticipation", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -69214,6 +70607,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Ground"],
 		baseStats: { hp: 60, atk: 79, def: 105, spa: 59, spd: 85, spe: 36 },
 		abilities: { 0: "Anticipation", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -69286,6 +70680,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Steel"],
 		baseStats: { hp: 60, atk: 69, def: 95, spa: 69, spd: 95, spe: 36 },
 		abilities: { 0: "Anticipation", H: "Overcoat" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			allyswitch: "9M",
@@ -69357,6 +70752,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Water"],
 		baseStats: { hp: 35, atk: 100, def: 50, spa: 50, spd: 70, spe: 120 },
 		abilities: { 0: "Gooey", 1: "Rattled", H: "Sand Veil" },
+		passive: "Sturdy",
 		tier: "OU",
 		learnset: {
 			aquajet: "9L12",
@@ -69385,6 +70781,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug"],
 		baseStats: { hp: 45, atk: 45, def: 35, spa: 20, spd: 30, spe: 20 },
 		abilities: { 0: "Shield Dust", H: "Run Away" },
+		passive: "Poison Point",
 		tier: "LC",
 		learnset: {
 			batonpass: "9M",
@@ -69404,6 +70801,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic"],
 		baseStats: { hp: 95, atk: 23, def: 48, spa: 23, spd: 48, spe: 23 },
 		abilities: { 0: "Shadow Tag", H: "Telepathy" },
+		passive: "Sturdy",
 		tier: "LC",
 		learnset: {
 			amnesia: "9L1",
@@ -69424,6 +70822,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Psychic"],
 		baseStats: { hp: 103, atk: 105, def: 72, spa: 105, spd: 75, spe: 65 },
 		abilities: { 0: "Intimidate", 1: "Frisk", H: "Sap Sipper" },
+		passive: "Speed Boost",
 		tier: "OU",
 		learnset: {
 			astonish: "9L7",
@@ -69459,6 +70858,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Psychic", "Flying"],
 		baseStats: { hp: 65, atk: 75, def: 70, spa: 95, spd: 70, spe: 95 },
 		abilities: { 0: "Synchronize", 1: "Early Bird", H: "Magic Bounce" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			airslash: "9L1",
@@ -69494,6 +70894,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 126, atk: 131, def: 95, spa: 131, spd: 98, spe: 99 },
 		abilities: { 0: "Fairy Aura" },
+		passive: "Harvest",
 		tier: "OU",
 		learnset: {
 			aromatherapy: "9L25",
@@ -69573,6 +70974,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 83, atk: 89, def: 71, spa: 173, spd: 71, spe: 83 },
 		abilities: { 0: "Beast Boost" },
+		passive: "Transistor",
 		tier: "OU",
 		learnset: {
 			brutalswing: "9M",
@@ -69642,6 +71044,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ghost"],
 		baseStats: { hp: 38, atk: 30, def: 85, spa: 55, spd: 65, spe: 30 },
 		abilities: { 0: "Mummy" },
+		passive: "Purifying Salt",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -69719,6 +71122,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Ground", "Ghost"],
 		baseStats: { hp: 38, atk: 55, def: 85, spa: 30, spd: 65, spe: 30 },
 		abilities: { 0: "Wandering Spirit" },
+		passive: "Tablets of Ruin",
 		tier: "LC",
 		learnset: {
 			allyswitch: "9M",
@@ -69792,6 +71196,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 59, atk: 45, def: 50, spa: 40, spd: 50, spe: 26 },
 		abilities: { 0: "Ball Fetch", H: "Rattled" },
+		passive: "Pickup",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -69843,6 +71248,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 65, atk: 65, def: 45, spa: 75, spd: 45, spe: 95 },
 		abilities: { 0: "Speed Boost", 1: "Compound Eyes", H: "Frisk" },
+		passive: "Technician",
 		tier: "LC",
 		learnset: {
 			aerialace: "9L43",
@@ -69920,6 +71326,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Bug", "Flying"],
 		baseStats: { hp: 86, atk: 76, def: 86, spa: 116, spd: 56, spe: 95 },
 		abilities: { 0: "Speed Boost", 1: "Tinted Lens", H: "Frisk" },
+		passive: "Sheer Force",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L19",
@@ -69961,6 +71368,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 48, atk: 70, def: 30, spa: 30, spd: 30, spe: 45 },
 		abilities: { 0: "Stakeout", 1: "Strong Jaw", H: "Adaptability" },
+		passive: "Tough Claws",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -70038,6 +71446,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Flying"],
 		baseStats: { hp: 126, atk: 131, def: 95, spa: 131, spd: 98, spe: 99 },
 		abilities: { 0: "Dark Aura" },
+		passive: "Soul-Heart",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -70114,6 +71523,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy"],
 		baseStats: { hp: 92, atk: 120, def: 115, spa: 80, spd: 115, spe: 138 },
 		abilities: { 0: "Intrepid Sword" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -70194,6 +71604,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fairy", "Steel"],
 		baseStats: { hp: 92, atk: 150, def: 115, spa: 80, spd: 115, spe: 148 },
 		abilities: { 0: "Intrepid Sword" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -70275,6 +71686,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting"],
 		baseStats: { hp: 92, atk: 120, def: 115, spa: 80, spd: 115, spe: 138 },
 		abilities: { 0: "Dauntless Shield" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -70360,6 +71772,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Steel"],
 		baseStats: { hp: 92, atk: 120, def: 140, spa: 80, spd: 140, spe: 128 },
 		abilities: { 0: "Dauntless Shield" },
+		passive: "Unnerve",
 		tier: "OU",
 		learnset: {
 			agility: "9M",
@@ -70446,6 +71859,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal"],
 		baseStats: { hp: 73, atk: 115, def: 60, spa: 60, spd: 60, spe: 90 },
 		abilities: { 0: "Immunity", H: "Toxic Boost" },
+		passive: "Poison Heal",
 		tier: "OU",
 		learnset: {
 			aerialace: "9L1",
@@ -70570,6 +71984,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric", "Flying"],
 		baseStats: { hp: 90, atk: 90, def: 85, spa: 125, spd: 90, spe: 100 },
 		abilities: { 0: "Pressure", H: "Static" },
+		passive: "Drizzle",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -70657,6 +72072,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Fighting", "Flying"],
 		baseStats: { hp: 90, atk: 125, def: 90, spa: 85, spd: 90, spe: 100 },
 		abilities: { 0: "Defiant" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -70735,6 +72151,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Grass"],
 		baseStats: { hp: 105, atk: 120, def: 105, spa: 70, spd: 95, spe: 105 },
 		abilities: { 0: "Leaf Guard" },
+		passive: "Tough Claws",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -70834,12 +72251,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Grass"],
 		baseStats: { hp: 105, atk: 120, def: 105, spa: 70, spd: 95, spe: 105 },
 		abilities: { 0: "Leaf Guard" },
+		passive: "Tough Claws",
 		tier: "OU",
 	},
 	zebstrika: {
 		types: ["Electric"],
 		baseStats: { hp: 75, atk: 100, def: 63, spa: 80, spd: 63, spe: 116 },
 		abilities: { 0: "Lightning Rod", 1: "Motor Drive", H: "Sap Sipper" },
+		passive: "Electric Surge",
 		tier: "OU",
 		learnset: {
 			agility: "9L42",
@@ -70875,6 +72294,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Electric"],
 		baseStats: { hp: 100, atk: 150, def: 120, spa: 120, spd: 100, spe: 90 },
 		abilities: { 0: "Teravolt" },
+		passive: "Hadron Engine",
 		tier: "OU",
 		learnset: {
 			ancientpower: "9L15",
@@ -70980,6 +72400,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 88, atk: 112, def: 75, spa: 102, spd: 80, spe: 143 },
 		abilities: { 0: "Volt Absorb" },
+		passive: "Iron Fist",
 		tier: "OU",
 		learnset: {
 			acrobatics: "9M",
@@ -71074,12 +72495,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Electric"],
 		baseStats: { hp: 88, atk: 157, def: 75, spa: 147, spd: 80, spe: 153 },
 		abilities: { 0: "Volt Absorb" },
+		passive: "Iron Fist",
 		tier: "OU",
 	},
 	zigzagoon: {
 		types: ["Normal"],
 		baseStats: { hp: 38, atk: 30, def: 41, spa: 30, spd: 41, spe: 60 },
 		abilities: { 0: "Pickup", 1: "Gluttony", H: "Quick Feet" },
+		passive: "Run Away",
 		tier: "LC",
 		learnset: {
 			attract: "9M",
@@ -71162,6 +72585,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Normal"],
 		baseStats: { hp: 38, atk: 30, def: 41, spa: 30, spd: 41, spe: 60 },
 		abilities: { 0: "Pickup", 1: "Gluttony", H: "Quick Feet" },
+		passive: "Poison Heal",
 		tier: "LC",
 		learnset: {
 			assurance: "9M",
@@ -71236,6 +72660,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 60, atk: 105, def: 60, spa: 120, spd: 60, spe: 105 },
 		abilities: { 0: "Illusion" },
+		passive: "Adaptability",
 		tier: "OU",
 		learnset: {
 			agility: "9L37",
@@ -71282,6 +72707,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Ghost"],
 		baseStats: { hp: 55, atk: 100, def: 60, spa: 125, spd: 60, spe: 110 },
 		abilities: { 0: "Illusion" },
+		passive: "Shadow Shield",
 		tier: "OU",
 		learnset: {
 			aerialace: "9M",
@@ -71333,6 +72759,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark"],
 		baseStats: { hp: 40, atk: 65, def: 40, spa: 80, spd: 40, spe: 65 },
 		abilities: { 0: "Illusion" },
+		passive: "Adaptability",
 		tier: "LC",
 		learnset: {
 			aerialace: "9M",
@@ -71420,6 +72847,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Normal", "Ghost"],
 		baseStats: { hp: 35, atk: 60, def: 40, spa: 85, spd: 40, spe: 70 },
 		abilities: { 0: "Illusion" },
+		passive: "Shadow Shield",
 		tier: "LC",
 		learnset: {
 			agility: "9L34",
@@ -71497,6 +72925,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Poison", "Flying"],
 		baseStats: { hp: 40, atk: 45, def: 35, spa: 30, spd: 40, spe: 55 },
 		abilities: { 0: "Inner Focus", H: "Infiltrator" },
+		passive: "Intimidate",
 		tier: "LC",
 		learnset: {
 			absorb: "9L1",
@@ -71574,6 +73003,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dark", "Dragon"],
 		baseStats: { hp: 72, atk: 85, def: 70, spa: 65, spd: 70, spe: 58 },
 		abilities: { 0: "Hustle" },
+		passive: "Sheer Force",
 		tier: "NFE",
 		learnset: {
 			assurance: "9L16",
@@ -71609,6 +73039,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 108, atk: 100, def: 121, spa: 81, spd: 95, spe: 95 },
 		abilities: { 0: "Aura Break" },
+		passive: "Teraform Zero",
 		tier: "OU",
 		learnset: {
 			armorcannon: "9M",
@@ -71690,18 +73121,21 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 54, atk: 100, def: 71, spa: 61, spd: 85, spe: 115 },
 		abilities: { 0: "Aura Break" },
+		passive: "Teraform Zero",
 		tier: "OU",
 	},
 	zygardecomplete: {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 216, atk: 100, def: 121, spa: 91, spd: 95, spe: 85 },
 		abilities: { 0: "Power Construct" },
+		passive: "Teraform Zero",
 		tier: "OU",
 	},
 	zygardemega: {
 		types: ["Dragon", "Ground"],
 		baseStats: { hp: 216, atk: 70, def: 91, spa: 216, spd: 85, spe: 100 },
 		abilities: { 0: "Aura Break" },
+		passive: "Mold Breaker",
 		tier: "OU",
 	},
 };

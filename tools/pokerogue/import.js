@@ -190,11 +190,17 @@ async function main() {
 			return Object.fromEntries([...formMoves].sort((a, b) => a[0].localeCompare(b[0])));
 		};
 
+		// passive ability: one for the species, or one per form index
+		const passiveOf = i => {
+			const p = entry.passives;
+			const n = typeof p === 'number' ? p : p?.[i] ?? p?.[0];
+			return n ? abilityName(n) : null;
+		};
 		const forms = entry.species.forms || [];
 		const baseForm = forms[0] || entry.species;
 		species[id] = {
 			types: typesOf(baseForm), baseStats: statsOf(baseForm), abilities: abilitiesOf(baseForm),
-			tier, learnset: learnsetOf(forms[0]?.formKey || ''),
+			passive: passiveOf(0), tier, learnset: learnsetOf(forms[0]?.formKey || ''),
 		};
 		forms.forEach((form, i) => {
 			if (i === 0 || !form.formKey) return;
@@ -210,7 +216,7 @@ async function main() {
 			const isMega = /mega|primal/.test(form.formKey);
 			species[formId] = {
 				types: typesOf(form), baseStats: statsOf(form), abilities: abilitiesOf(form),
-				tier: gmax || isMega ? 'OU' : tier,
+				passive: passiveOf(i), tier: gmax || isMega ? 'OU' : tier,
 			};
 			if (gmax) species[formId].gmax = true;
 			else if (!isMega && (entry.formLevelMoves?.[form.formKey] || entry.formTms?.[form.formKey])) {
@@ -229,6 +235,8 @@ export interface PokerogueSpecies {
 	types: string[];
 	baseStats: { hp: number, atk: number, def: number, spa: number, spd: number, spe: number };
 	abilities: { 0: string, 1?: string, H?: string };
+	/** Pokerogue passive ability: always active, in addition to the ability */
+	passive?: string;
 	tier: 'OU' | 'NFE' | 'LC';
 	/** G-Max forme: gained by holding the Dynamax Band */
 	gmax?: boolean;
@@ -246,6 +254,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		out += `\t\ttypes: [${s.types.map(t => JSON.stringify(t)).join(', ')}],\n`;
 		out += `\t\tbaseStats: ${inline(s.baseStats)},\n`;
 		out += `\t\tabilities: ${inline(s.abilities)},\n`;
+		if (s.passive) out += `\t\tpassive: ${JSON.stringify(s.passive)},\n`;
 		out += `\t\ttier: ${JSON.stringify(s.tier)},\n`;
 		if (s.gmax) out += `\t\tgmax: true,\n`;
 		if (s.learnset) {

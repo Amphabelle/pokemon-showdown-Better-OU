@@ -1,6 +1,8 @@
 import { PokerogueDex } from './data';
 import type { MoveSource } from '../../../sim/dex-species';
 import { BattleActions } from '../../../sim/battle-actions';
+import { Scripts as PokebilitiesScripts } from '../pokebilities/scripts';
+import { updatePassive } from './rulesets';
 
 /** Restrictions that don't exist in Pokerogue: these "nonstandard" tags become legal */
 const LEGAL_TAGS = ['Past', 'Future', 'Unobtainable', 'LGPE', 'Legends', 'Gigantamax'];
@@ -9,6 +11,18 @@ const EXTRA_UBERS = ['eternatuseternamax'];
 
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
+	// passives work like the innate abilities of Pokébilities
+	inherit: 'pokebilities',
+	pokemon: {
+		...PokebilitiesScripts.pokemon,
+		formeChange(speciesId, source, isPermanent, message) {
+			const changed = PokebilitiesScripts.pokemon!.formeChange!.call(this, speciesId, source, isPermanent, message);
+			if (changed && isPermanent && this.battle.ruleTable.has('pokeroguepassives')) {
+				updatePassive(this.battle, this, this.species, this.isActive);
+			}
+			return changed;
+		},
+	},
 	actions: {
 		canMegaEvo(pokemon) {
 			// the Dynamax Band works by itself on switch-in, it never offers a Mega Evolution button
@@ -60,6 +74,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			species.types = pokerogue.types;
 			species.baseStats = pokerogue.baseStats;
 			species.abilities = pokerogue.abilities;
+			(species as any).pokeroguePassive = pokerogue.passive;
 			if (pokerogue.gmax) {
 				// G-Max formes work like Mega Evolutions: the Dynamax Band changes the forme for the whole battle
 				species.battleOnly = dexData.changesFrom || dexData.baseSpecies;
