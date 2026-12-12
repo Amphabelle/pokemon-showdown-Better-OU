@@ -1863,6 +1863,7 @@ export const Banlist: string[] = [
 	'Snow Cloak',
 	'Teraform Zero',
 	'Terrain Extender',
+	'Zippy Zap',
 ];
 
 /** B.O.U. tiers */

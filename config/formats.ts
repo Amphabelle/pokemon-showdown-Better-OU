@@ -22,8 +22,10 @@ import {
 	Banlist as BetterOUBanlist,
 } from '../data/mods/betterou/boosts';
 
+// Same clauses as the mandatory challenge command of the sheet's Rules tab
 const BETTER_OU_RULESET = [
-	'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod',
+	'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod', 'No Freeze Mod',
+	'Baton Pass Stat Clause', 'Species Reveal Clause', '!! EV Limit = 508',
 	'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
 ];
 

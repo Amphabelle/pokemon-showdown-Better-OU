@@ -78,13 +78,15 @@ async function main() {
 		if (!res.ok) throw new Error(`Download failed (${tab}): HTTP ${res.status}`);
 		return res.text();
 	};
-	let csv, banlistCSV = null;
+	let csv, banlistCSV = null, rulesCSV = null;
 	if (file) {
 		csv = fs.readFileSync(file, 'utf8');
 		if (banlistFile) banlistCSV = fs.readFileSync(banlistFile, 'utf8');
 	} else {
 		csv = await download('Tiering & Boosts');
 		banlistCSV = banlistFile ? fs.readFileSync(banlistFile, 'utf8') : await download('Banlist');
+		// the mandatory challenge command of the Rules tab also lists bans
+		rulesCSV = await download('Rules').catch(() => null);
 	}
 	const allRows = parseCSV(csv);
 	if (allRows[0]?.[COL_TIER] !== 'Tier') {
@@ -218,6 +220,22 @@ async function main() {
 				if (!found) return warnings.push(`Banlist: unknown entry "${text}"`);
 				otherBans.push(found.name);
 			});
+		}
+		// "-X" entries of the Rules tab's challenge command (Zippy Zap...). Tags like "-Mega" are
+		// skipped: Megas are handled by the tiers and the banned Pokémon list.
+		const chall = rulesCSV && /\/chall(?:enge)?\s+\S+\s*@@@([^"\n]*)/i.exec(rulesCSV);
+		if (chall) {
+			for (const rule of chall[1].split(',').map(r => r.trim())) {
+				if (!rule.startsWith('-')) continue;
+				const name = rule.slice(1).trim();
+				const found = [Dex.species, Dex.items, Dex.abilities, Dex.moves].map(t => t.get(name)).find(e => e.exists);
+				if (!found) continue;
+				if (found.effectType === 'Pokemon') {
+					if (!bannedPokemon.includes(found.name)) bannedPokemon.push(found.name);
+				} else if (!otherBans.includes(found.name)) {
+					otherBans.push(found.name);
+				}
+			}
 		}
 		const byName = (a, b) => a.localeCompare(b);
 		banlist = [...new Set([...bannedPokemon.sort(byName), ...otherBans.sort(byName)])];
