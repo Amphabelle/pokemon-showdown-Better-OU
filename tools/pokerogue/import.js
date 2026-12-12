@@ -238,7 +238,23 @@ export interface PokerogueSpecies {
 
 export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 `;
-	for (const id of ids) out += `\t${id}: ${JSON.stringify(species[id])},\n`;
+	const key = k => /^[a-z_$][a-z0-9_$]*$/i.test(k) || /^\d+$/.test(k) ? k : JSON.stringify(k);
+	const inline = obj => `{ ${Object.entries(obj).map(([k, v]) => `${key(k)}: ${JSON.stringify(v)}`).join(', ')} }`;
+	for (const id of ids) {
+		const s = species[id];
+		out += `\t${id}: {\n`;
+		out += `\t\ttypes: [${s.types.map(t => JSON.stringify(t)).join(', ')}],\n`;
+		out += `\t\tbaseStats: ${inline(s.baseStats)},\n`;
+		out += `\t\tabilities: ${inline(s.abilities)},\n`;
+		out += `\t\ttier: ${JSON.stringify(s.tier)},\n`;
+		if (s.gmax) out += `\t\tgmax: true,\n`;
+		if (s.learnset) {
+			out += `\t\tlearnset: {\n`;
+			for (const [move, source] of Object.entries(s.learnset)) out += `\t\t\t${move}: ${JSON.stringify(source)},\n`;
+			out += `\t\t},\n`;
+		}
+		out += `\t},\n`;
+	}
 	out += '};\n';
 	fs.writeFileSync(OUT, out);
 	const uniqueWarnings = [...new Set(warnings)];
