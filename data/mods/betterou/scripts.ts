@@ -1,4 +1,10 @@
+import { Moves as ChampionsMoves } from '../champions/moves';
+import { MovesText } from '../../text/moves';
+import { Moves as BetterOUMoves } from './moves';
 import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, PlayableFormes, Tiers } from './boosts';
+
+/** Moves changed by this mod's moves.ts (read now: the Dex later adds every inherited move to that table) */
+const OWN_MOVES = new Set(Object.keys(BetterOUMoves));
 
 /** Moves every Pokémon can learn in Better OU */
 const UNIVERSAL_MOVES = [
@@ -18,6 +24,30 @@ const SHARED_LEARNSETS = [
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	init() {
+		// Moves work like in Pokémon Champions (e.g. Make It Rain: 95% accuracy, -2 Sp. Atk),
+		// but Better OU keeps every move: Champions' isNonstandard changes are ignored
+		for (const [id, data] of Object.entries(ChampionsMoves)) {
+			if (OWN_MOVES.has(id) || !this.data.Moves[id]) continue;
+			// only what Champions changes (its table may already be merged with the base data)
+			const base = this.data.Moves[id] as any;
+			const changes: { [key: string]: any } = {};
+			for (const [key, value] of Object.entries(data as any)) {
+				if (['inherit', 'isNonstandard', 'name', 'num'].includes(key)) continue;
+				const same = typeof value === 'function' ? value === base[key] :
+					JSON.stringify(value) === JSON.stringify(base[key]);
+				if (!same) changes[key] = value;
+			}
+			if (!Object.keys(changes).length) continue;
+			const move = this.modData('Moves', id);
+			Object.assign(move, changes);
+			const text = (MovesText as any)[id]?.champions;
+			if (text?.desc) move.desc = text.desc;
+			if (text?.shortDesc) move.shortDesc = text.shortDesc;
+		}
+		// Champions PP: no move has more than 20 PP
+		for (const id in this.data.Moves) {
+			if (this.data.Moves[id].pp > 20) this.modData('Moves', id).pp = 20;
+		}
 		// Legacy: remove generation/event restrictions on Pokémon, moves, abilities and items
 		for (const id in this.data.FormatsData) {
 			const data = this.data.FormatsData[id];

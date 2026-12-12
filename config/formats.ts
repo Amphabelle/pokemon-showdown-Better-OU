@@ -154,11 +154,19 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] Twin Gambit",
-		desc: `4-player 2v2 Doubles (each player brings 3 Pok&eacute;mon) with the National Dex Champions [Tera + ZMoves] rules.`,
+		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with Terastallization, Z-Moves and Mega Evolution.`,
 		mod: 'gen9',
 		gameType: 'multi',
 		tournamentShow: false,
-		ruleset: ['[Gen 9] National Dex Champions [Tera + ZMoves]', 'Picked Team Size = 3'],
+		ruleset: [
+			'Standard NatDex', 'Sleep Moves Clause', 'Baton Pass Stat Clause', 'Species Reveal Clause', 'No Freeze Mod',
+			'Tera Type Preview', 'Terapagos Terastallization Clause',
+		],
+		banlist: [
+			'ND Uber', 'ND AG', 'Berserk Gene', 'Arena Trap', 'Booster Energy', 'Last Respects', 'Hidden Power',
+			'King\'s Rock', 'Moody', 'Shadow Tag', 'Quick Claw', 'Shed Tail', 'Razor Fang', 'Assist', 'Dynamic Punch',
+			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay',
+		],
 	},
 
 	// Featured Tiers

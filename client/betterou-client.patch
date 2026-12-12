@@ -12,10 +12,10 @@ index 6fb680a..84c8046 100755
  case 'indexes':
 diff --git a/build-tools/build-betterou b/build-tools/build-betterou
 new file mode 100644
-index 0000000..85373d8
+index 0000000..0310678
 --- /dev/null
 +++ b/build-tools/build-betterou
-@@ -0,0 +1,135 @@
+@@ -0,0 +1,141 @@
 +#!/usr/bin/env node
 +/**
 + * Better OU: adds the `gen9betterou` teambuilder table, built from the
@@ -129,6 +129,12 @@ index 0000000..85373d8
 +		if (m.isNonstandard !== b.isNonstandard) override.isNonstandard = m.isNonstandard;
 +		if (m.desc !== b.desc) override.desc = m.desc;
 +		if (m.shortDesc !== b.shortDesc) override.shortDesc = m.shortDesc;
++		// Moves work like in Pokémon Champions (accuracy, power, PP...)
++		if (tableName === 'Moves') {
++			for (const key of ['accuracy', 'basePower', 'category', 'pp', 'priority', 'target', 'type', 'flags']) {
++				if (JSON.stringify(m[key]) !== JSON.stringify(b[key])) override[key] = m[key];
++			}
++		}
 +		if (Object.keys(override).length) overrides[id] = override;
 +	}
 +}
