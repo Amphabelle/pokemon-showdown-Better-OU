@@ -883,6 +883,13 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		column: 2,
 	},
 	{
+		name: "[Gen 9] Pokerogue OU",
+		desc: `The Pok&eacute;mon of Pokerogue, with their Pokerogue stats, abilities and movepools (egg moves included). ` +
+			`A Pok&eacute;mon holding the Dynamax Band Gigantamaxes for the whole battle, like a Mega Evolution.`,
+		mod: 'pokerogue',
+		ruleset: ['Standard NatDex', 'Z-Move Clause'],
+	},
+	{
 		name: "[Gen 9 Champions] Almost Any Ability",
 		desc: `Pok&eacute;mon have access to almost any ability.`,
 		mod: 'champions',

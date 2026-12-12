@@ -108,3 +108,17 @@ cd ~/pokemon-showdown-Better-OU && bash tools/better-ou/make-admin.sh PSEUDO
 ```
 
 Ensuite, un admin peut nommer les autres directement sur le site avec `/globalpromote PSEUDO, ~` (ou `&`, `@`, `%`, `+`), toujours pour des pseudos déjà protégés.
+
+## Pokerogue OU
+
+Format « [Gen 9] Pokerogue OU » (section Other Metagames), mod `data/mods/pokerogue` :
+
+- Seuls les Pokémon de [Pokerogue](https://github.com/pagefaultgames/pokerogue) sont autorisés, avec leurs stats, types, talents et movepools de Pokerogue (attaques par niveau, CT et les 4 attaques œuf de leur starter). Les fusions ne sont pas encore gérées.
+- Tiers : OU (Pokémon complètement évolués ou sans évolution), NFE (stades intermédiaires), LC (bases qui évoluent). Tous sont jouables en Pokerogue OU.
+- Objet **Dynamax Band** (sprite de Pokerogue) : un Pokémon qui a une forme Gigamax se Gigamaxe en entrant au combat et le reste jusqu'à la fin, comme une Méga-Évolution (stats et talent de sa forme G-Max de Pokerogue, pas d'attaques Max). Le Dynamax n'existe pas.
+- Les données viennent de `data/mods/pokerogue/data.ts`, généré par `tools/pokerogue/import.js` depuis le dépôt de Pokerogue :
+
+```
+git clone --depth 1 https://github.com/pagefaultgames/pokerogue.git /tmp/pokerogue
+node build && node tools/pokerogue/import.js /tmp/pokerogue
+```

@@ -74,10 +74,11 @@ else
 		(cd "$CLIENT_DIR" && node build-tools/build-betterou)
 	fi
 fi
-# default background of the site (client/betterou-bg.jpg)
+# default background of the site and the Dynamax Band picture (client/)
 if [ -d "$CLIENT_DIR/play.pokemonshowdown.com" ]; then
 	mkdir -p "$CLIENT_DIR/play.pokemonshowdown.com/fx"
 	cp "$SERVER_DIR/client/betterou-bg.jpg" "$CLIENT_DIR/play.pokemonshowdown.com/fx/betterou-bg.jpg"
+	cp "$SERVER_DIR/client/dynamax-band.png" "$CLIENT_DIR/play.pokemonshowdown.com/fx/dynamax-band.png"
 fi
 # the build is done above: don't let the server rebuild itself at every start (very slow on small VMs)
 if ! grep -q -- '--skip-build' /etc/systemd/system/better-ou.service; then

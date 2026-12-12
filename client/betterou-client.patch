@@ -12,10 +12,10 @@ index 6fb680a..84c8046 100755
  case 'indexes':
 diff --git a/build-tools/build-betterou b/build-tools/build-betterou
 new file mode 100644
-index 0000000..0310678
+index 0000000..4955186
 --- /dev/null
 +++ b/build-tools/build-betterou
-@@ -0,0 +1,141 @@
+@@ -0,0 +1,222 @@
 +#!/usr/bin/env node
 +/**
 + * Better OU: adds the `gen9betterou` teambuilder table, built from the
@@ -150,6 +150,87 @@ index 0000000..0310678
 +table.bannedMoves = require('../caches/pokemon-showdown/dist/data/mods/betterou/boosts').BannedMoves;
 +
 +BattleTeambuilderTable['gen9betterou'] = table;
++
++// Pokerogue OU: the `pokerogue` mod (Pokerogue's Pokémon, stats, abilities and movepools)
++if (fs.existsSync('caches/pokemon-showdown/dist/data/mods/pokerogue')) {
++	const pokerogueDex = Dex.mod('pokerogue');
++	const prFormat = Dex.formats.get('gen9pokerogueou');
++	const prRules = Dex.formats.getRuleTable(prFormat);
++	const pr = {
++		overrideTier: {},
++		tiers: [],
++		items: natdex.items.slice(),
++		formatSlices: {},
++		learnsets: {},
++		overrideSpeciesData: {},
++		overrideMoveData: {},
++		overrideAbilityData: {},
++		overrideItemData: {},
++	};
++	const prTiers = { OU: [], NFE: [], LC: [] };
++	for (const id of Object.keys(Dex.data.Pokedex).sort()) {
++		const species = pokerogueDex.species.get(id);
++		const baseSpecies = base.species.get(id);
++		if (!species.exists) continue;
++		const override = {};
++		for (const key of ['types', 'baseStats', 'abilities', 'requiredItem', 'battleOnly']) {
++			if (JSON.stringify(species[key]) !== JSON.stringify(baseSpecies[key])) override[key] = species[key];
++		}
++		if (species.isNonstandard !== baseSpecies.isNonstandard) override.isNonstandard = species.isNonstandard;
++		if (Object.keys(override).length) pr.overrideSpeciesData[id] = override;
++		const tier = species.isNonstandard ? 'Illegal' : species.tier;
++		pr.overrideTier[id] = tier;
++		if (!prTiers[tier]) continue;
++		if (species.battleOnly && !species.requiredItem) continue;
++		if (species.isCosmeticForme) continue;
++		prTiers[tier].push(id);
++	}
++	for (const tier of ['OU', 'NFE', 'LC']) {
++		pr.formatSlices[tier] = pr.tiers.length;
++		pr.tiers.push(['header', tier], ...prTiers[tier]);
++	}
++	for (const id in pokerogueDex.data.Learnsets) {
++		const learnset = pokerogueDex.data.Learnsets[id].learnset;
++		if (!learnset) continue;
++		const out = {};
++		for (const moveid in learnset) out[moveid] = '9';
++		pr.learnsets[id] = out;
++	}
++	for (const [tableName, overrides] of [['Moves', pr.overrideMoveData], ['Abilities', pr.overrideAbilityData], ['Items', pr.overrideItemData]]) {
++		const getMod = { Moves: 'moves', Abilities: 'abilities', Items: 'items' }[tableName];
++		for (const id in Dex.data[tableName]) {
++			const m = pokerogueDex[getMod].get(id);
++			const b = base[getMod].get(id);
++			if (m.isNonstandard !== b.isNonstandard) overrides[id] = { isNonstandard: m.isNonstandard };
++		}
++	}
++	const prListed = new Set(pr.items.filter(i => typeof i === 'string'));
++	const prExtra = Object.keys(Dex.data.Items).sort().filter(id => {
++		const item = pokerogueDex.items.get(id);
++		return !prListed.has(id) && !item.isNonstandard && item.gen <= 9 && !prRules.isBanned('item:' + id);
++	});
++	pr.items.unshift(['header', "Pokerogue"], 'dynamaxband');
++	if (prExtra.length) pr.items.push(['header', "Other items"], ...prExtra);
++	BattleTeambuilderTable['gen9pokerogue'] = pr;
++
++	// the Dynamax Band item (Pokerogue sprite in fx/dynamax-band.png)
++	const dynamaxBand = pokerogueDex.items.get('dynamaxband');
++	const itemsPath = 'play.pokemonshowdown.com/data/items.js';
++	const itemsSrc = fs.readFileSync(itemsPath, 'utf8');
++	if (!itemsSrc.includes('exports.BattleItems.dynamaxband')) {
++		fs.appendFileSync(itemsPath, '\nexports.BattleItems.dynamaxband = ' + JSON.stringify({
++			name: dynamaxBand.name, spritenum: 0, iconUrl: 'fx/dynamax-band.png', num: dynamaxBand.num, gen: 9,
++			desc: dynamaxBand.desc, shortDesc: dynamaxBand.shortDesc,
++		}) + ';\n');
++	}
++	const textPath = 'play.pokemonshowdown.com/data/text/en.js';
++	const textSrc = fs.readFileSync(textPath, 'utf8');
++	if (!textSrc.includes('Items.dynamaxband')) {
++		fs.appendFileSync(textPath, '\nexports.BattleText["en"].Items.dynamaxband = ' + JSON.stringify({
++			name: dynamaxBand.name, desc: dynamaxBand.desc, shortDesc: dynamaxBand.shortDesc,
++		}) + ';\n');
++	}
++}
 +
 +const header = '// DO NOT EDIT - automatically built with build-tools/build-indexes\n\n';
 +fs.writeFileSync(TABLES_PATH, header + 'exports.BattleTeambuilderTable = JSON.parse(\'' +
@@ -775,7 +856,7 @@ index 2d4c736..fdb4753 100644
        "optional": true,
        "os": [
 diff --git a/play.pokemonshowdown.com/src/battle-dex-data.ts b/play.pokemonshowdown.com/src/battle-dex-data.ts
-index 55ff19d..a9e6ebd 100644
+index 55ff19d..2025a29 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-data.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-data.ts
 @@ -79,9 +79,9 @@ export class BattleFormat implements FormatData {
@@ -783,7 +864,7 @@ index 55ff19d..a9e6ebd 100644
  		this.gen = !id ? Dex.gen : id.startsWith('gen') ? parseInt(id.charAt(3)) || Dex.gen : 6;
  		this.isLetsGo = id.includes('letsgo');
 -		this.isNatDex = id.includes('nationaldex') || id.includes('natdex');
-+		this.isNatDex = id.includes('nationaldex') || id.includes('natdex') || id.includes('twingambit');
++		this.isNatDex = id.includes('nationaldex') || id.includes('natdex') || id.includes('twingambit') || id.includes('pokerogue');
  		this.isBDSP = id.includes('bdsp');
 -		this.isChampions = id.includes('champions');
 +		this.isChampions = /champions(?!terazmoves)/.test(id);
@@ -791,7 +872,7 @@ index 55ff19d..a9e6ebd 100644
  		this.mod = `gen${this.gen}` as ID;
  		if (this.gen === 7 && this.isLetsGo) this.mod = 'gen7letsgo' as ID;
 diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
-index 00e1afe..85669b5 100644
+index 00e1afe..93eb372 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-search.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
 @@ -238,6 +238,8 @@ export class DexSearch {
@@ -803,15 +884,16 @@ index 00e1afe..85669b5 100644
  			}
  			if (!this.filters) this.filters = [];
  			this.results = null;
-@@ -688,6 +690,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -688,6 +690,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
  	 */
  	baseIllegalResults: SearchRow[] | null = null;
  	illegalReasons: { [id: string]: string } | null = null;
 +	isBetterOU = false;
++	isPokerogue = false;
  	results: SearchRow[] | null = null;
  
  	protected readonly sortRow: SearchRow | null = null;
-@@ -738,6 +741,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -738,6 +742,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
  			format = format.slice(7) as ID;
  			if (!format) format = 'ou' as ID;
  		}
@@ -825,10 +907,16 @@ index 00e1afe..85669b5 100644
  		if (format.includes('champions')) {
  			this.formatType = 'champions';
  			this.dex = Dex.mod('champions' as ID);
-@@ -789,12 +799,21 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -789,12 +800,27 @@ abstract class BattleTypedSearch<T extends SearchType> {
  			this.formatType = 'letsgo';
  			this.dex = Dex.mod('gen7letsgo' as ID);
  		}
++		if (format === 'pokerogueou') {
++			// Pokerogue OU: National Dex with the pokerogue mod's data
++			this.isPokerogue = true;
++			this.dex = Dex.mod('gen9pokerogue' as ID);
++			format = 'natdexou' as ID;
++		}
 +		const betterMatch = /^(multi)?b(ou|uu|ru|nu|pu|zu)$/.exec(format);
 +		const betterTier = betterMatch?.[2];
 +		if (betterTier) {
@@ -848,15 +936,16 @@ index 00e1afe..85669b5 100644
  		}
  		if (format.includes('doubles') && this.dex.gen > 4 && !this.formatType) {
  			this.formatType = 'doubles';
-@@ -912,6 +931,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -912,6 +938,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
  		return BattleTeambuilderTable[key]?.learnsets ? BattleTeambuilderTable[key] : BattleTeambuilderTable;
  	}
  	protected getTableKey() {
 +		if (this.isBetterOU) return 'gen9betterou';
++		if (this.isPokerogue) return 'gen9pokerogue';
  		const gen = this.dex.gen;
  		switch (this.formatType) {
  		case 'doubles': return `gen${gen}doubles`;
-@@ -977,7 +997,18 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -977,7 +1005,18 @@ abstract class BattleTypedSearch<T extends SearchType> {
  
  		return '' as ID;
  	}
@@ -875,7 +964,7 @@ index 00e1afe..85669b5 100644
  		const move = this.dex.moves.get(moveid);
  		if (this.formatType?.includes('natdex') && move.isNonstandard &&
  			move.isNonstandard !== 'Past' && move.isNonstandard !== 'Unobtainable') {
-@@ -1389,6 +1420,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1389,6 +1428,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  			abilitySet.push(['header', TL`Special Event Ability`]);
  			abilitySet.push(['ability', toID(species.abilities['S'])]);
  		}
@@ -889,7 +978,7 @@ index 00e1afe..85669b5 100644
  		if (isAAA || format.includes('metronomebattle') || isHackmons) {
  			let abilities: ID[] = [];
  			for (let i in this.getTable()) {
-@@ -1967,6 +2005,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
+@@ -1967,6 +2013,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
  			}
  		}
  
@@ -898,6 +987,19 @@ index 00e1afe..85669b5 100644
  		moves.sort();
  		sketchMoves.sort();
  
+diff --git a/play.pokemonshowdown.com/src/battle-dex.ts b/play.pokemonshowdown.com/src/battle-dex.ts
+index 530d853..17cc8cf 100644
+--- a/play.pokemonshowdown.com/src/battle-dex.ts
++++ b/play.pokemonshowdown.com/src/battle-dex.ts
+@@ -1249,6 +1249,8 @@ export const Dex = new class implements ModdedDex {
+ 		let num = 0;
+ 		if (typeof item === 'string' && window.BattleItems) item = window.BattleItems[toID(item)];
+ 		if (item?.spritenum) num = item.spritenum;
++		// items with their own picture (Dynamax Band, from Pokerogue)
++		if (item?.iconUrl) return `background:transparent url(${item.iconUrl}) no-repeat center center;background-size:24px 24px`;
+ 
+ 		let top = Math.floor(num / 16) * 24;
+ 		let left = (num % 16) * 24;
 diff --git a/play.pokemonshowdown.com/src/battle-searchresults.tsx b/play.pokemonshowdown.com/src/battle-searchresults.tsx
 index 2d71cc2..83c40cf 100644
 --- a/play.pokemonshowdown.com/src/battle-searchresults.tsx
@@ -961,10 +1063,10 @@ index c7fbdb6..d91dcbe 100644
  			if (ppUsed[0] > maxpp) ppUsed[0] = maxpp;
  			if (ppUsed[0] < ppUsed[1]) ppUsed[0] = ppUsed[1];
 diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
-index eea9ed4..6f725ca 100644
+index eea9ed4..208ca73 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 +++ b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
-@@ -30,9 +30,12 @@
+@@ -30,9 +30,15 @@
  				if (this.curTeam.format.includes('bdsp')) {
  					this.curTeam.dex = Dex.mod('gen8bdsp');
  				}
@@ -975,10 +1077,13 @@ index eea9ed4..6f725ca 100644
 +				if (/^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format)) {
 +					this.curTeam.dex = Dex.mod('gen9betterou');
 +				}
++				if (this.curTeam.format === 'gen9pokerogueou') {
++					this.curTeam.dex = Dex.mod('gen9pokerogue');
++				}
  				Storage.activeSetList = this.curSetList;
  			}
  		},
-@@ -758,9 +761,12 @@
+@@ -758,9 +764,15 @@
  			if (this.curTeam.format.includes('bdsp')) {
  				this.curTeam.dex = Dex.mod('gen8bdsp');
  			}
@@ -989,10 +1094,13 @@ index eea9ed4..6f725ca 100644
 +			if (/^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format)) {
 +				this.curTeam.dex = Dex.mod('gen9betterou');
 +			}
++			if (this.curTeam.format === 'gen9pokerogueou') {
++				this.curTeam.dex = Dex.mod('gen9pokerogue');
++			}
  			Storage.activeSetList = this.curSetList = Storage.unpackTeam(this.curTeam.team);
  			this.curTeamIndex = i;
  			this.update();
-@@ -917,7 +923,7 @@
+@@ -917,7 +929,7 @@
  			$('label[name=editMessage]').hide();
  		},
  		pokepasteExport: function (type) {
@@ -1001,7 +1109,7 @@ index eea9ed4..6f725ca 100644
  			if (!team) return app.addPopupMessage("Add a Pokémon to your team before uploading it!");
  			document.getElementById("pasteData").value = team;
  			document.getElementById("pasteTitle").value = this.curTeam.name;
-@@ -1286,10 +1292,10 @@
+@@ -1286,10 +1298,10 @@
  			var baseFormat = this.curTeam.format;
  			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
  			var species = this.curTeam.dex.species.get(set.species);
@@ -1010,11 +1118,11 @@ index eea9ed4..6f725ca 100644
  			var isLetsGo = baseFormat.includes('letsgo');
  			var isBDSP = baseFormat.includes('bdsp');
 -			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex');
-+			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(baseFormat) || baseFormat.includes('twingambit');
++			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(baseFormat) || baseFormat.includes('twingambit') || baseFormat.includes('pokerogue');
  			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
  				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
  			var isLC = baseFormat.startsWith('lc') || baseFormat.endsWith('lc');
-@@ -1625,9 +1631,12 @@
+@@ -1625,9 +1637,15 @@
  			if (this.curTeam.format.includes('bdsp')) {
  				this.curTeam.dex = Dex.mod('gen8bdsp');
  			}
@@ -1025,10 +1133,13 @@ index eea9ed4..6f725ca 100644
 +			if (/^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format)) {
 +				this.curTeam.dex = Dex.mod('gen9betterou');
 +			}
++			if (this.curTeam.format === 'gen9pokerogueou') {
++				this.curTeam.dex = Dex.mod('gen9pokerogue');
++			}
  			this.save();
  			if (this.curTeam.gen === 5 && !Dex.loadedSpriteData['bw']) Dex.loadSpriteData('bw');
  			this.update();
-@@ -1900,7 +1909,7 @@
+@@ -1900,7 +1918,7 @@
  			curSet.name = this.curSet.name || undefined;
  
  			// never preserve current set tera, even if smogon set used default
@@ -1037,7 +1148,7 @@ index eea9ed4..6f725ca 100644
  				curSet.teraType = sampleSet.teraType || species.requiredTeraType || species.types[0];
  			}
  
-@@ -2073,7 +2082,7 @@
+@@ -2073,7 +2091,7 @@
  
  			var baseFormat = this.curTeam.format;
  			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
@@ -1046,7 +1157,7 @@ index eea9ed4..6f725ca 100644
  			var supportsEVs = !baseFormat.includes('letsgo');
  			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
  				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
-@@ -2363,7 +2372,7 @@
+@@ -2363,7 +2381,7 @@
  
  			var baseFormat = this.curTeam.format;
  			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
@@ -1055,7 +1166,7 @@ index eea9ed4..6f725ca 100644
  			var supportsEVs = !baseFormat.includes('letsgo') && !usesStatPoints;
  			// var supportsAVs = !supportsEVs && baseFormat.endsWith('norestrictions');
  			var defaultEV = this.curTeam.gen <= 2 ? 252 : 0;
-@@ -2670,7 +2679,7 @@
+@@ -2670,7 +2688,7 @@
  			var inputName = '';
  			inputName = e.currentTarget.name;
  			var val = Math.abs(parseInt(e.currentTarget.value, 10));
@@ -1064,7 +1175,7 @@ index eea9ed4..6f725ca 100644
  			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
  			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
  			var set = this.curSet;
-@@ -2793,7 +2802,7 @@
+@@ -2793,7 +2811,7 @@
  			var val = +slider.value;
  			var originalVal = val;
  			var result = this.getStat(stat, set, val);
@@ -1073,7 +1184,7 @@ index eea9ed4..6f725ca 100644
  			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
  			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
  			var step = usesStatPoints ? 1 : 4;
-@@ -2895,10 +2904,10 @@
+@@ -2895,10 +2913,10 @@
  		updateDetailsForm: function () {
  			var buf = '';
  			var set = this.curSet;
@@ -1082,11 +1193,11 @@ index eea9ed4..6f725ca 100644
  			var isLetsGo = this.curTeam.format.includes('letsgo');
  			var isBDSP = this.curTeam.format.includes('bdsp');
 -			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
-+			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format) || this.curTeam.format.includes('twingambit');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format) || this.curTeam.format.includes('twingambit') || this.curTeam.format.includes('pokerogue');
  			var isHackmons = this.curTeam.format.includes('hackmons') || this.curTeam.format.endsWith('bh');
  			var species = this.curTeam.dex.species.get(set.species);
  			if (!set) return;
-@@ -3002,10 +3011,10 @@
+@@ -3002,10 +3020,10 @@
  			var set = this.curSet;
  			if (!set) return;
  			var species = this.curTeam.dex.species.get(set.species);
@@ -1095,11 +1206,11 @@ index eea9ed4..6f725ca 100644
  			var isLetsGo = this.curTeam.format.includes('letsgo');
  			var isBDSP = this.curTeam.format.includes('bdsp');
 -			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
-+			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format) || this.curTeam.format.includes('twingambit');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format) || this.curTeam.format.includes('twingambit') || this.curTeam.format.includes('pokerogue');
  
  			// level
  			var level = parseInt(this.$chart.find('input[name=level]').val(), 10);
-@@ -3526,7 +3535,7 @@
+@@ -3526,7 +3544,7 @@
  			if (this.curTeam.format.includes('1v1') || this.curTeam.format.includes('categoryswap') ||
  				this.curTeam.format.includes('partnersincrime') || this.curTeam.format.includes('typesplit') ||
  				this.curTeam.format.includes('noholdsbarred') ||
@@ -1108,7 +1219,7 @@ index eea9ed4..6f725ca 100644
  			if (this.curTeam.format === 'gen7hiddentype') return;
  
  			var minAtk = true;
-@@ -3652,7 +3661,7 @@
+@@ -3652,7 +3670,7 @@
  		// Stat calculator
  
  		getStat: function (stat, set, evOverride, natureOverride) {

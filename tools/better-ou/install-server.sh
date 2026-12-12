@@ -153,6 +153,7 @@ npm install --no-audit --no-fund
 node build full --no-update
 sha256sum "$SERVER_DIR/client/betterou-client.patch" | cut -d' ' -f1 > .betterou-patch
 mkdir -p play.pokemonshowdown.com/fx && cp "$SERVER_DIR/client/betterou-bg.jpg" play.pokemonshowdown.com/fx/betterou-bg.jpg
+cp "$SERVER_DIR/client/dynamax-band.png" play.pokemonshowdown.com/fx/dynamax-band.png
 
 step "Services systemd"
 if [ -z "${NO_HTTPS:-}" ]; then
