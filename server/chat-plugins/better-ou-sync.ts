@@ -73,7 +73,8 @@ function hotpatchFormats() {
 const WARM_UP_TEAM = `Garchomp||choicescarf|roughskin|earthquake,outrage,stoneedge,firefang|Jolly|,252,,,4,252|||||`;
 let warmingUp = false;
 async function warmUpValidator() {
-	if (warmingUp) return;
+	// not while the sheet data is being rebuilt: on a small VM that would only slow both down
+	if (warmingUp || currentSync) return;
 	warmingUp = true;
 	try {
 		for (const format of Dex.formats.all()) {
