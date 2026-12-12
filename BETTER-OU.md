@@ -116,8 +116,8 @@ Format « [Gen 9] Pokerogue OU » (section Other Metagames), mod `data/mods/poke
 - Seuls les Pokémon de [Pokerogue](https://github.com/pagefaultgames/pokerogue) sont autorisés, avec leurs stats, types, talents et movepools de Pokerogue (attaques par niveau, CT et les 4 attaques œuf de leur starter). Les fusions ne sont pas encore gérées.
 - Tiers : OU (Pokémon complètement évolués ou sans évolution), NFE (stades intermédiaires), LC (bases qui évoluent). Tous sont jouables en Pokerogue OU.
 - Objet **Dynamax Band** (sprite de Pokerogue) : un Pokémon qui a une forme Gigamax se Gigamaxe en entrant au combat et le reste jusqu'à la fin, comme une Méga-Évolution (stats et talent de sa forme G-Max de Pokerogue, pas d'attaques Max). Le Dynamax n'existe pas.
-- Dans le teambuilder, on choisit la forme G-Max (ex. Venusaur-Gmax) comme une Méga : ses stats et son talent s'affichent et le Dynamax Band est mis automatiquement. Le porteur ne peut pas Téracristaliser.
-- Règles : celles de [Gen 9 Champions] National Dex (Standard NatDex, Sleep Moves Clause, Z-Move Clause, Terastal Clause, même banlist).
+- Dans le teambuilder, on choisit la forme G-Max (ex. Venusaur-Gmax) comme une Méga : ses stats et son talent s'affichent et le Dynamax Band est mis automatiquement. Seuls les Pokémon qui ont une forme G-Max peuvent tenir le Dynamax Band, et un Pokémon Gigamaxé ne peut pas Téracristaliser (comme une Méga).
+- Règles : celles de [Gen 9 Champions] National Dex (Standard NatDex, Sleep Moves Clause, Z-Move Clause, même banlist), mais la Téracristallisation est autorisée.
 - Les données viennent de `data/mods/pokerogue/data.ts`, généré par `tools/pokerogue/import.js` depuis le dépôt de Pokerogue :
 
 ```

@@ -887,9 +887,9 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: `The Pok&eacute;mon of Pokerogue, with their Pokerogue stats, abilities and movepools (egg moves included). ` +
 			`A Pok&eacute;mon holding the Dynamax Band Gigantamaxes for the whole battle, like a Mega Evolution.`,
 		mod: 'pokerogue',
-		// same rules as [Gen 9 Champions] National Dex
+		// rules of [Gen 9 Champions] National Dex, but Terastallization is allowed
 		ruleset: [
-			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Terastal Clause',
+			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause',
 		],
 		banlist: [
 			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
@@ -902,6 +902,13 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			const item = this.dex.items.get(set.item);
 			if (!item.megaStone?.[this.dex.species.get(set.species).name] || item.id !== 'dynamaxband') {
 				return [`${set.name || set.species} needs to hold the Dynamax Band to be in its G-Max forme.`];
+			}
+		},
+		onValidateSet(set) {
+			// only a Pokémon with a G-Max forme can hold the Dynamax Band
+			const item = this.dex.items.get(set.item);
+			if (item.id === 'dynamaxband' && !item.megaStone?.[this.dex.species.get(set.species).name]) {
+				return [`${set.name || set.species} can't hold the Dynamax Band: only Pokémon with a G-Max forme can.`];
 			}
 		},
 	},
