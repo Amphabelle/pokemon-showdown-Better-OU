@@ -887,7 +887,23 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: `The Pok&eacute;mon of Pokerogue, with their Pokerogue stats, abilities and movepools (egg moves included). ` +
 			`A Pok&eacute;mon holding the Dynamax Band Gigantamaxes for the whole battle, like a Mega Evolution.`,
 		mod: 'pokerogue',
-		ruleset: ['Standard NatDex', 'Z-Move Clause'],
+		// same rules as [Gen 9 Champions] National Dex
+		ruleset: [
+			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Terastal Clause',
+		],
+		banlist: [
+			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
+			'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail',
+		],
+		onChangeSet(set) {
+			// a G-Max forme in the teambuilder means "holds the Dynamax Band", like a Mega Evolution
+			if (!set.gigantamax) return;
+			set.gigantamax = false;
+			const item = this.dex.items.get(set.item);
+			if (!item.megaStone?.[this.dex.species.get(set.species).name] || item.id !== 'dynamaxband') {
+				return [`${set.name || set.species} needs to hold the Dynamax Band to be in its G-Max forme.`];
+			}
+		},
 	},
 	{
 		name: "[Gen 9 Champions] Almost Any Ability",

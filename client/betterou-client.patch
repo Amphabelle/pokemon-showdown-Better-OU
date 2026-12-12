@@ -12,7 +12,7 @@ index 6fb680a..84c8046 100755
  case 'indexes':
 diff --git a/build-tools/build-betterou b/build-tools/build-betterou
 new file mode 100644
-index 0000000..4955186
+index 0000000..00b721e
 --- /dev/null
 +++ b/build-tools/build-betterou
 @@ -0,0 +1,222 @@
@@ -173,7 +173,7 @@ index 0000000..4955186
 +		const baseSpecies = base.species.get(id);
 +		if (!species.exists) continue;
 +		const override = {};
-+		for (const key of ['types', 'baseStats', 'abilities', 'requiredItem', 'battleOnly']) {
++		for (const key of ['types', 'baseStats', 'abilities', 'requiredItem', 'requiredItems', 'battleOnly']) {
 +			if (JSON.stringify(species[key]) !== JSON.stringify(baseSpecies[key])) override[key] = species[key];
 +		}
 +		if (species.isNonstandard !== baseSpecies.isNonstandard) override.isNonstandard = species.isNonstandard;
@@ -872,7 +872,7 @@ index 55ff19d..2025a29 100644
  		this.mod = `gen${this.gen}` as ID;
  		if (this.gen === 7 && this.isLetsGo) this.mod = 'gen7letsgo' as ID;
 diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
-index 00e1afe..93eb372 100644
+index 00e1afe..6fc60e4 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-search.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
 @@ -238,6 +238,8 @@ export class DexSearch {
@@ -964,7 +964,18 @@ index 00e1afe..93eb372 100644
  		const move = this.dex.moves.get(moveid);
  		if (this.formatType?.includes('natdex') && move.isNonstandard &&
  			move.isNonstandard !== 'Past' && move.isNonstandard !== 'Unobtainable') {
-@@ -1389,6 +1428,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1285,7 +1324,9 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
+ 		}
+ 
+ 		// Filter out Gmax Pokemon from standard tier selection
+-		if (!(/^(battlestadium|vgc|doublesubers)/g.test(format) || (format === 'doubles' && this.formatType === 'natdex'))) {
++		// (Pokerogue OU: G-Max formes are chosen like Megas, with the Dynamax Band)
++		if (!(/^(battlestadium|vgc|doublesubers)/g.test(format) || (format === 'doubles' && this.formatType === 'natdex') ||
++			this.isPokerogue)) {
+ 			tierSet = tierSet.filter(([type, id]) => {
+ 				if (type === 'header' && id === 'DUber by technicality') return false;
+ 				if (type === 'header' && id === 'Uber by technicality') return false;
+@@ -1389,6 +1430,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  			abilitySet.push(['header', TL`Special Event Ability`]);
  			abilitySet.push(['ability', toID(species.abilities['S'])]);
  		}
@@ -978,7 +989,7 @@ index 00e1afe..93eb372 100644
  		if (isAAA || format.includes('metronomebattle') || isHackmons) {
  			let abilities: ID[] = [];
  			for (let i in this.getTable()) {
-@@ -1967,6 +2013,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
+@@ -1967,6 +2015,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
  			}
  		}
  
@@ -1045,7 +1056,7 @@ index a825df4..dcd636b 100644
  	if (!(useStatPoints || supportsEVs) || ignoreEVLimits) return null;
  
 diff --git a/play.pokemonshowdown.com/src/battle.ts b/play.pokemonshowdown.com/src/battle.ts
-index c7fbdb6..d91dcbe 100644
+index c7fbdb6..7f3ff2b 100644
 --- a/play.pokemonshowdown.com/src/battle.ts
 +++ b/play.pokemonshowdown.com/src/battle.ts
 @@ -367,9 +367,10 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
@@ -1062,8 +1073,19 @@ index c7fbdb6..d91dcbe 100644
  			}
  			if (ppUsed[0] > maxpp) ppUsed[0] = maxpp;
  			if (ppUsed[0] < ppUsed[1]) ppUsed[0] = ppUsed[1];
+@@ -3547,6 +3548,10 @@ export class Battle {
+ 			if (this.format.isChampions) {
+ 				this.dex = Dex.mod('champions' as ID);
+ 			}
++			// Pokerogue OU: Pokerogue stats and abilities, G-Max formes included
++			if (this.tier.includes('Pokerogue') && window.BattleTeambuilderTable?.gen9pokerogue) {
++				this.dex = Dex.mod('gen9pokerogue' as ID);
++			}
+ 			this.log(args);
+ 			break;
+ 		}
 diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
-index eea9ed4..208ca73 100644
+index eea9ed4..66443ac 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 +++ b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 @@ -30,9 +30,15 @@
@@ -1122,6 +1144,15 @@ index eea9ed4..208ca73 100644
  			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
  				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
  			var isLC = baseFormat.startsWith('lc') || baseFormat.endsWith('lc');
+@@ -1355,7 +1367,7 @@
+ 						buf += '<span class="detailcell"><label>Gmax</label>' + (set.gigantamax || species.forme === 'Gmax' ? 'Yes' : 'No') + '</span>';
+ 					}
+ 				}
+-				if (this.curTeam.gen === 9 && !isChampions) {
++				if (this.curTeam.gen === 9 && !isChampions && !/pokerogue/.test(this.curTeam.format)) {
+ 					buf += '<span class="detailcell"><label>Tera Type</label>' + (set.teraType || species.requiredTeraType || species.types[0]) + '</span>';
+ 				}
+ 			}
 @@ -1625,9 +1637,15 @@
  			if (this.curTeam.format.includes('bdsp')) {
  				this.curTeam.dex = Dex.mod('gen8bdsp');
@@ -1197,6 +1228,15 @@ index eea9ed4..208ca73 100644
  			var isHackmons = this.curTeam.format.includes('hackmons') || this.curTeam.format.endsWith('bh');
  			var species = this.curTeam.dex.species.get(set.species);
  			if (!set) return;
+@@ -2978,7 +2996,7 @@
+ 				buf += '</select></div></div>';
+ 			}
+ 
+-			if (this.curTeam.gen === 9 && !isChampions) {
++			if (this.curTeam.gen === 9 && !isChampions && !/pokerogue/.test(this.curTeam.format)) {
+ 				buf += '<div class="formrow"><label class="formlabel" title="Tera Type">Tera Type:</label><div>';
+ 				buf += '<select name="teratype" class="button">';
+ 				var types = Dex.types.all();
 @@ -3002,10 +3020,10 @@
  			var set = this.curSet;
  			if (!set) return;
@@ -1210,6 +1250,24 @@ index eea9ed4..208ca73 100644
  
  			// level
  			var level = parseInt(this.$chart.find('input[name=level]').val(), 10);
+@@ -3066,7 +3084,7 @@
+ 
+ 			// Tera type
+ 			var teraType = this.$chart.find('select[name=teratype]').val();
+-			if (!isChampions && Dex.types.isName(teraType)) {
++			if (!isChampions && !/pokerogue/.test(this.curTeam.format) && Dex.types.isName(teraType)) {
+ 				set.teraType = teraType || species.requiredTeraType || species.types[0];
+ 			} else {
+ 				delete set.teraType;
+@@ -3097,7 +3115,7 @@
+ 						buf += '<span class="detailcell"><label>Gmax</label>' + (set.gigantamax || species.forme === 'Gmax' ? 'Yes' : 'No') + '</span>';
+ 					}
+ 				}
+-				if (this.curTeam.gen === 9 && !isChampions) {
++				if (this.curTeam.gen === 9 && !isChampions && !/pokerogue/.test(this.curTeam.format)) {
+ 					buf += '<span class="detailcell"><label>Tera Type</label>' + (set.teraType || species.requiredTeraType || species.types[0]) + '</span>';
+ 				}
+ 			}
 @@ -3526,7 +3544,7 @@
  			if (this.curTeam.format.includes('1v1') || this.curTeam.format.includes('categoryswap') ||
  				this.curTeam.format.includes('partnersincrime') || this.curTeam.format.includes('typesplit') ||

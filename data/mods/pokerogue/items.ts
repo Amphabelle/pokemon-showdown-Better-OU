@@ -8,16 +8,15 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		onSwitchInPriority: -1,
 		onSwitchIn(pokemon) {
 			if (!pokemon.isActive || pokemon.transformed) return;
-			const gmax = this.dex.species.get(`${pokemon.baseSpecies.name}-Gmax`);
-			if (!gmax.exists || gmax.requiredItem !== 'Dynamax Band') return;
+			const gmax = this.dex.species.get(pokemon.getItem().megaStone?.[pokemon.baseSpecies.name]);
+			if (!gmax.exists) return;
 			this.add('-activate', pokemon, 'item: Dynamax Band');
 			pokemon.formeChange(gmax, null, true);
 			pokemon.canTerastallize = null;
 			this.add('-message', `${pokemon.name} Gigantamaxed!`);
 		},
 		onTakeItem(item, source) {
-			const gmax = this.dex.species.get(`${source.baseSpecies.baseSpecies}-Gmax`);
-			return !(gmax.exists && gmax.requiredItem === 'Dynamax Band');
+			return !item.megaStone?.[source.baseSpecies.name] && !source.species.name.endsWith('-Gmax');
 		},
 		num: -2001,
 		gen: 9,

@@ -1,12 +1,21 @@
 import { PokerogueDex } from './data';
 import type { MoveSource } from '../../../sim/dex-species';
+import { BattleActions } from '../../../sim/battle-actions';
 
 /** Restrictions that don't exist in Pokerogue: these "nonstandard" tags become legal */
 const LEGAL_TAGS = ['Past', 'Future', 'Unobtainable', 'LGPE', 'Legends', 'Gigantamax'];
 
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
+	actions: {
+		canMegaEvo(pokemon) {
+			// the Dynamax Band works by itself on switch-in, it never offers a Mega Evolution button
+			if (pokemon.getItem().id === 'dynamaxband') return null;
+			return BattleActions.prototype.canMegaEvo.call(this, pokemon);
+		},
+	},
 	init() {
+		const gmaxFormes: { [species: string]: string } = {};
 		for (const table of ['Moves', 'Abilities', 'Items'] as const) {
 			for (const id in this.data[table]) {
 				const entry = this.data[table][id] as { isNonstandard?: Nonstandard | null, isMax?: unknown };
@@ -48,6 +57,7 @@ export const Scripts: ModdedBattleScriptsData = {
 				species.battleOnly = dexData.changesFrom || dexData.baseSpecies;
 				species.requiredItem = 'Dynamax Band';
 				delete (species as any).placeholderFor;
+				gmaxFormes[species.battleOnly as string] = dexData.name;
 			}
 			if (pokerogue.learnset) {
 				const learnset: { [moveid: string]: MoveSource[] } = {};
@@ -55,5 +65,9 @@ export const Scripts: ModdedBattleScriptsData = {
 				this.data.Learnsets[id] = { learnset };
 			}
 		}
+		// like a Mega Stone: the validator and the client read the Pokémon's G-Max forme from this table
+		const dynamaxBand = this.modData('Items', 'dynamaxband');
+		dynamaxBand.megaStone = gmaxFormes;
+		dynamaxBand.itemUser = Object.keys(gmaxFormes);
 	},
 };
