@@ -76,6 +76,7 @@ Options : `DOMAIN=bou.mondomaine.fr` pour un vrai nom de domaine, `NO_HTTPS=1` p
 ### Ensuite
 
 - Choisir son pseudo : `/trn TonPseudo,0,` dans le chat.
+- Mises à jour automatiques : toutes les 15 minutes, le serveur vérifie la branche `better-ou` sur GitHub et installe tout seul la nouvelle version (timer `better-ou-update`, journal : `journalctl -u better-ou-update`).
 - Mise à jour rapide du serveur (sans recompiler l'interface) : `curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/update-server.sh | bash`
 - Journaux : `journalctl -u better-ou -f`.
 - Comme le serveur tourne sans la connexion officielle (`--no-security`), les pseudos ne sont pas protégés : ne donne pas de rang dans `config/usergroups.csv`.

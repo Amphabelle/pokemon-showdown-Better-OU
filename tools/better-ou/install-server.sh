@@ -191,6 +191,9 @@ UNIT
 sudo systemctl daemon-reload
 sudo systemctl enable better-ou better-ou-client
 sudo systemctl restart better-ou better-ou-client
+# automatic updates from GitHub, and remember which version is installed
+bash "$SERVER_DIR/tools/better-ou/install-auto-update.sh"
+git -C "$SERVER_DIR" rev-parse HEAD > "$HOME/.better-ou-deployed"
 
 ip=$(public_ip || echo IP_DU_SERVEUR)
 if [ -z "${NO_HTTPS:-}" ]; then

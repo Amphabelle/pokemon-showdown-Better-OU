@@ -19,6 +19,8 @@ exports.subprocesses = {
 CONF
 fi
 npm install --no-audit --no-fund --silent
+# keep the latest data from the sheet (the reset above restored the repository's copy)
+if [ -d dist ]; then node tools/better-ou/sync-sheet.js >/dev/null 2>&1 || true; fi
 node build
 
 CLIENT_DIR=$HOME/pokemon-showdown-client
@@ -31,6 +33,9 @@ if [ -d "$CLIENT_DIR/.git" ] && { [ -n "${CLIENT:-}" ] || [ "$(cat "$CLIENT_DIR/
 	node build full --no-update
 	echo "$patch_hash" > .betterou-patch
 	cd "$SERVER_DIR"
+elif [ -d "$CLIENT_DIR/.git" ]; then
+	# same interface, but the Better OU data (abilities, moves, tiers) may have changed
+	(cd "$CLIENT_DIR" && node build-tools/build-betterou)
 fi
 # the build is done above: don't let the server rebuild itself at every start (very slow on small VMs)
 if ! grep -q -- '--skip-build' /etc/systemd/system/better-ou.service; then
@@ -38,6 +43,9 @@ if ! grep -q -- '--skip-build' /etc/systemd/system/better-ou.service; then
 	sudo systemctl daemon-reload
 fi
 sudo systemctl restart better-ou better-ou-client
+# automatic updates from GitHub, and remember which version is installed
+bash "$SERVER_DIR/tools/better-ou/install-auto-update.sh"
+git -C "$SERVER_DIR" rev-parse HEAD > "$HOME/.better-ou-deployed"
 echo "Redémarrage en cours, attente du serveur..."
 for _ in $(seq 1 120); do
 	if curl -s -m 2 localhost:8000/showdown/info >/dev/null; then
