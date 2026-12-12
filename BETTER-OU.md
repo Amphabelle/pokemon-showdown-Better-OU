@@ -46,43 +46,39 @@ Si le téléchargement échoue, exporte l'onglet en CSV (Fichier > Télécharger
 
 La banlist n'est pas synchronisée automatiquement : modifie la liste dans `config/formats.ts` (format « [Gen 9] Better OU »).
 
-## Héberger le serveur gratuitement (Google Cloud, e2-micro)
+## Héberger le serveur gratuitement
 
-1. Sur https://console.cloud.google.com, crée une VM **e2-micro** dans **us-central1** (ou us-west1 / us-east1), image **Ubuntu 24.04 LTS x86/64** ou **Debian 12**, **disque persistant standard de 30 Go**, trafic HTTP autorisé. C'est le niveau gratuit permanent ; l'estimation de prix affichée n'inclut pas la remise gratuite.
-2. Dans *Réseau VPC > Pare-feu*, ajoute une règle d'entrée TCP **8000** (source `0.0.0.0/0`).
-3. Ouvre le terminal de la VM (bouton **SSH**) et lance :
+Tout est automatisé par `tools/better-ou/install-server.sh` : swap, Node.js 22, serveur (synchronisé avec la feuille toutes les 10 minutes), Teambuilder Better OU, HTTPS gratuit (Let's Encrypt via Caddy) sur `https://IP-AVEC-TIRETS.sslip.io/`, pare-feu du système, réglages mémoire pour les petites VM, et services qui redémarrent tout seuls. Le script marche sur Ubuntu/Debian, x86 ou ARM, lancé en SSH ou comme script de démarrage de la VM.
+
+Commande (dans le terminal SSH de la VM) :
+```
+curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/install-server.sh | bash
+```
+Options : `DOMAIN=bou.mondomaine.fr` pour un vrai nom de domaine, `NO_HTTPS=1` pour rester en http sur le port 80 (à mettre devant `bash`, par ex. `... | DOMAIN=bou.mondomaine.fr bash`).
+
+### Oracle Cloud Always Free (recommandé : plus de mémoire)
+
+1. *Compute > Instances > Create instance* : image **Canonical Ubuntu 24.04**, shape **VM.Standard.A1.Flex** (Ampere, 1 OCPU / 6 Go suffisent), adresse IPv4 publique attribuée, télécharge la clé SSH.
+2. Toujours dans le formulaire : *Show advanced options > Management > Initialization script*, choisis *Paste cloud-init script* et colle :
    ```
+   #!/bin/bash
    curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/install-server.sh | bash
    ```
-   Le script ajoute 2 Go de swap, installe Node.js 22, le serveur (port 8000, synchronisé avec la feuille toutes les 10 minutes) et le Teambuilder Better OU (port 80), sous forme de services qui redémarrent tout seuls.
-4. Ouvre `http://IP_DE_LA_VM/` et choisis ton pseudo avec `/trn TonPseudo,0,`.
+3. Crée l'instance, puis dans *Networking > Virtual cloud networks > (ton VCN) > Security Lists > Default Security List*, ajoute deux règles d'entrée : source `0.0.0.0/0`, TCP, ports **80** et **443**.
+4. Attends 30 à 60 minutes (journal : `/var/log/better-ou-install.log` sur la VM), puis ouvre `https://IP-AVEC-TIRETS.sslip.io/` (ex. `https://141-147-10-20.sslip.io/`).
 
-Mettre à jour : relancer la même commande. Journaux : `journalctl -u better-ou -f`.
+### Google Cloud (e2-micro gratuite)
 
-Passer en HTTPS (certificat Let's Encrypt gratuit via Caddy, adresse `https://IP-AVEC-TIRETS.sslip.io/`) : la VM doit autoriser le trafic HTTP et HTTPS (ports 80 et 443), puis :
-```
-curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/enable-https.sh | bash
-```
-Pour un vrai nom de domaine : `DOMAIN=bou.mondomaine.fr bash enable-https.sh`. Le port 8000 peut ensuite être fermé dans le pare-feu.
+1. VM **e2-micro** dans **us-central1** (ou us-west1 / us-east1), image Ubuntu 24.04 LTS x86/64 ou Debian, **disque persistant standard de 30 Go**, trafic HTTP et HTTPS autorisés. L'estimation de prix affichée n'inclut pas la remise gratuite.
+2. Le script peut être collé dans *Gestion > Automatisation > Script de démarrage* à la création, ou lancé ensuite par le bouton **SSH**.
+3. Avec 1 Go de RAM, le serveur tourne avec seulement 3 processus (réglé automatiquement).
 
-Comme le serveur tourne sans la connexion officielle (`--no-security`), les pseudos ne sont pas protégés : ne donne pas de rang dans `config/usergroups.csv`.
+### Ensuite
 
-## Héberger le serveur gratuitement (Oracle Cloud Always Free)
-
-1. Crée un compte sur https://www.oracle.com/cloud/free/ (une carte bancaire est demandée pour vérifier l'identité ; rien n'est débité tant qu'on reste sur les ressources « Always Free »).
-2. Crée une instance **Ampere A1** (shape `VM.Standard.A1.Flex`, 1 OCPU / 6 Go suffisent) sous **Ubuntu**, et télécharge la clé SSH.
-3. Dans *Networking > Virtual Cloud Network > Security List*, ajoute une règle d'entrée TCP sur le port **8000** (source `0.0.0.0/0`).
-4. Connecte-toi en SSH puis :
-   ```
-   sudo iptables -I INPUT -p tcp --dport 8000 -j ACCEPT && sudo netfilter-persistent save
-   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y nodejs git
-   git clone https://github.com/Amphabelle/pokemon-showdown-Better-OU.git && cd pokemon-showdown-Better-OU
-   npm install && node build
-   sudo npm install -g pm2 && pm2 start pokemon-showdown --name showdown -- start 8000 && pm2 save && pm2 startup
-   ```
-5. Ouvre `http://IP_DU_SERVEUR:8000` : le client Showdown se connecte à ton serveur, le format est dans la section « Better OU ».
-6. Pour te donner les droits d'admin, crée `config/usergroups.csv` avec la ligne `tonpseudo,&` puis `pm2 restart showdown`.
-
-Mettre à jour le serveur : `git pull && node build && pm2 restart showdown`.
+- Choisir son pseudo : `/trn TonPseudo,0,` dans le chat.
+- Mise à jour rapide du serveur (sans recompiler l'interface) : `curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/update-server.sh | bash`
+- Journaux : `journalctl -u better-ou -f`.
+- Comme le serveur tourne sans la connexion officielle (`--no-security`), les pseudos ne sont pas protégés : ne donne pas de rang dans `config/usergroups.csv`.
+- `tools/better-ou/enable-https.sh` ajoute le HTTPS à une ancienne installation qui ne l'avait pas.
 
 Note : Oracle peut récupérer une instance gratuite jugée inactive (CPU, réseau et mémoire sous 20 % pendant 7 jours).

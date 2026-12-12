@@ -9,7 +9,6 @@
 set -euo pipefail
 
 SERVER_DIR=$HOME/pokemon-showdown-Better-OU
-CLIENT_DIR=$HOME/pokemon-showdown-client
 
 if [ -z "${DOMAIN:-}" ]; then
 	ip=$(curl -fsS -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip 2>/dev/null || curl -fsS https://api.ipify.org)

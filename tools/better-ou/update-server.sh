@@ -7,7 +7,7 @@ export PATH=$HOME/.local/node/bin:$PATH
 cd "$SERVER_DIR"
 git fetch -q origin better-ou
 git reset -q --hard origin/better-ou
-if ! grep -q 'Better OU: low memory' config/config.js; then
+if [ "$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)" -lt 2500 ] && ! grep -q 'Better OU: low memory' config/config.js; then
 	cat >> config/config.js <<'CONF'
 
 // Better OU: low memory (1 GB VM): only the network, battle and team validation processes

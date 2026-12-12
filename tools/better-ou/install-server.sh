@@ -1,12 +1,43 @@
 #!/usr/bin/env bash
-# Installs (or updates) a Better OU server on a fresh Ubuntu/Debian VM.
+# Installs (or updates) a complete Better OU server on a fresh Ubuntu/Debian VM
+# (Google Cloud, Oracle Cloud, x86 or ARM).
 #
 #   curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/install-server.sh | bash
 #
-# - Pokémon Showdown server (Better OU fork) on port 8000, auto-synced with the B.O.U. sheet
-# - Better OU teambuilder (patched client) on port 80
-# - both run as systemd services and restart on boot
+# Can also be given as the VM's startup / cloud-init script (it then runs as root and
+# installs everything for the VM's normal user). Progress: /var/log/better-ou-install.log
+#
+# - Pokémon Showdown server (Better OU fork), auto-synced with the B.O.U. sheet
+# - Better OU teambuilder (patched client)
+# - HTTPS with a free Let's Encrypt certificate (Caddy) on https://<ip-with-dashes>.sslip.io/
+#   (DOMAIN=your.domain to use your own, NO_HTTPS=1 for plain http on port 80)
+# - swap, low-memory settings on small VMs, OS firewall (Oracle images block ports by default)
+# - systemd services that restart on boot
 set -euo pipefail
+
+SCRIPT_URL=https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/install-server.sh
+
+# Started as root (cloud-init / startup script): run as the VM's normal user instead.
+if [ "$(id -u)" = 0 ]; then
+	target=${SUDO_USER:-}
+	if [ -z "$target" ] || [ "$target" = root ]; then
+		for u in ubuntu opc debian; do id "$u" >/dev/null 2>&1 && target=$u && break; done
+	fi
+	if [ -z "$target" ] || [ "$target" = root ]; then
+		target=$(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $1; exit}')
+	fi
+	if [ -z "$target" ]; then
+		target=betterou
+		useradd -m -s /bin/bash "$target"
+	fi
+	echo "$target ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/90-better-ou
+	chmod 440 /etc/sudoers.d/90-better-ou
+	tmp=$(mktemp /tmp/better-ou-install.XXXXXX.sh)
+	curl -fsSL "$SCRIPT_URL" -o "$tmp"
+	chmod 755 "$tmp"
+	exec sudo -u "$target" -H env SHEET="${SHEET:-}" DOMAIN="${DOMAIN:-}" NO_HTTPS="${NO_HTTPS:-}" \
+		bash -c "bash '$tmp' 2>&1 | tee -a /tmp/better-ou-install.log; sudo cp /tmp/better-ou-install.log /var/log/better-ou-install.log"
+fi
 
 REPO=https://github.com/Amphabelle/pokemon-showdown-Better-OU.git
 BRANCH=better-ou
@@ -18,6 +49,14 @@ CLIENT_DIR=$HOME/pokemon-showdown-client
 NODE_DIR=$HOME/.local/node
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
+
+public_ip() {
+	curl -fsS -m 3 -H 'Metadata-Flavor: Google' \
+		http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip 2>/dev/null ||
+		curl -fsS -m 5 https://api.ipify.org 2>/dev/null ||
+		curl -fsS -m 5 https://ifconfig.me 2>/dev/null
+}
+MEM_MB=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
 
 step "Swap (2 Go)"
 if ! sudo swapon --show | grep -q /swapfile; then
@@ -31,6 +70,19 @@ fi
 step "Paquets système"
 sudo apt-get update -qq
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl xz-utils python3 build-essential
+
+step "Pare-feu du système (ports 80, 443, 8000)"
+# Oracle's Ubuntu images reject everything except SSH in iptables
+if command -v iptables >/dev/null && sudo iptables -S INPUT 2>/dev/null | grep -q -- '-j REJECT'; then
+	for port in 80 443 8000; do
+		sudo iptables -C INPUT -p tcp --dport "$port" -j ACCEPT 2>/dev/null ||
+			sudo iptables -I INPUT 5 -p tcp --dport "$port" -m state --state NEW -j ACCEPT
+	done
+	if command -v netfilter-persistent >/dev/null; then sudo netfilter-persistent save; fi
+fi
+if command -v ufw >/dev/null && sudo ufw status | grep -q 'Status: active'; then
+	sudo ufw allow 80/tcp && sudo ufw allow 443/tcp && sudo ufw allow 8000/tcp
+fi
 
 step "Node.js 22"
 if ! "$NODE_DIR/bin/node" -e 'process.exit(+process.versions.node.split(".")[0] < 22)' 2>/dev/null; then
@@ -70,7 +122,7 @@ exports.betterousync = {
 };
 CONF
 fi
-if ! grep -q 'Better OU: low memory' config/config.js; then
+if [ "$MEM_MB" -lt 2500 ] && ! grep -q 'Better OU: low memory' config/config.js; then
 	cat >> config/config.js <<'CONF'
 
 // Better OU: low memory (1 GB VM): only the network, battle and team validation processes
@@ -101,8 +153,7 @@ npm install --no-audit --no-fund
 node build full --no-update
 
 step "Services systemd"
-# once HTTPS is enabled (enable-https.sh), Caddy owns ports 80/443 and the client listens locally
-if [ -f /etc/caddy/Caddyfile ] && grep -q 'better-ou' /etc/caddy/Caddyfile; then
+if [ -z "${NO_HTTPS:-}" ]; then
 	CLIENT_ARGS="8080 443 127.0.0.1"
 else
 	CLIENT_ARGS="80 8000"
@@ -124,7 +175,7 @@ WantedBy=multi-user.target
 UNIT
 sudo tee /etc/systemd/system/better-ou-client.service >/dev/null <<UNIT
 [Unit]
-Description=Better OU client (port 80)
+Description=Better OU client
 After=network-online.target
 
 [Service]
@@ -140,6 +191,48 @@ sudo systemctl daemon-reload
 sudo systemctl enable better-ou better-ou-client
 sudo systemctl restart better-ou better-ou-client
 
-ip=$(curl -fsS -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip 2>/dev/null || curl -fsS https://api.ipify.org 2>/dev/null || echo IP_DU_SERVEUR)
-printf '\n\033[1;32mC'"'"'est prêt ! Ouvre http://%s/ dans ton navigateur.\033[0m\n' "$ip"
+ip=$(public_ip || echo IP_DU_SERVEUR)
+if [ -z "${NO_HTTPS:-}" ]; then
+	step "HTTPS (Caddy + Let's Encrypt)"
+	DOMAIN=${DOMAIN:-${ip//./-}.sslip.io}
+	if ! sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq caddy; then
+		# not packaged by this distribution: official Caddy repository
+		sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gnupg
+		curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/gpg.key |
+			sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+		curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt |
+			sudo tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null
+		sudo apt-get update -qq
+		sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq caddy
+	fi
+	sudo tee /etc/caddy/Caddyfile >/dev/null <<CADDY
+# better-ou
+$DOMAIN {
+	encode gzip
+	@root path /
+	redir @root /testclient-old.html?~~{host}:443 302
+	@showdown path /showdown/* /avatars/* /custom.css
+	reverse_proxy @showdown 127.0.0.1:8000
+	reverse_proxy 127.0.0.1:8080
+}
+CADDY
+	if grep -q '^exports.proxyip' "$SERVER_DIR/config/config.js"; then
+		sed -i "s|^exports.proxyip = .*|exports.proxyip = ['127.0.0.1'];|" "$SERVER_DIR/config/config.js"
+	else
+		echo "exports.proxyip = ['127.0.0.1'];" >> "$SERVER_DIR/config/config.js"
+	fi
+	sudo systemctl enable caddy
+	sudo systemctl restart caddy better-ou
+	URL="https://$DOMAIN/"
+else
+	URL="http://$ip/"
+fi
+
+step "Démarrage du serveur"
+for _ in $(seq 1 120); do
+	curl -s -m 2 localhost:8000/showdown/info >/dev/null && break
+	sleep 5
+done
+
+printf '\n\033[1;32mC'"'"'est prêt ! Ouvre %s dans ton navigateur.\033[0m\n' "$URL"
 echo "Choisis ton pseudo en tapant /trn TonPseudo,0, dans le chat."
