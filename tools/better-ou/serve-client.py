@@ -4,7 +4,7 @@
 Opening http://HOST/ redirects to the test client connected to the
 Better OU server on the same host (port 8000 by default).
 
-Usage: serve-client.py <client build dir> [http port] [server port]
+Usage: serve-client.py <client build dir> [http port] [server port] [bind address]
 """
 import functools
 import http.server
@@ -13,6 +13,7 @@ import sys
 root = sys.argv[1]
 port = int(sys.argv[2]) if len(sys.argv) > 2 else 80
 server_port = sys.argv[3] if len(sys.argv) > 3 else '8000'
+bind = sys.argv[4] if len(sys.argv) > 4 else '0.0.0.0'
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -30,5 +31,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 http.server.ThreadingHTTPServer(
-	('0.0.0.0', port), functools.partial(Handler, directory=root)
+	(bind, port), functools.partial(Handler, directory=root)
 ).serve_forever()

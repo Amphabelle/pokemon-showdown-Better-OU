@@ -59,6 +59,12 @@ La banlist n'est pas synchronisée automatiquement : modifie la liste dans `conf
 
 Mettre à jour : relancer la même commande. Journaux : `journalctl -u better-ou -f`.
 
+Passer en HTTPS (certificat Let's Encrypt gratuit via Caddy, adresse `https://IP-AVEC-TIRETS.sslip.io/`) : la VM doit autoriser le trafic HTTP et HTTPS (ports 80 et 443), puis :
+```
+curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/enable-https.sh | bash
+```
+Pour un vrai nom de domaine : `DOMAIN=bou.mondomaine.fr bash enable-https.sh`. Le port 8000 peut ensuite être fermé dans le pare-feu.
+
 Comme le serveur tourne sans la connexion officielle (`--no-security`), les pseudos ne sont pas protégés : ne donne pas de rang dans `config/usergroups.csv`.
 
 ## Héberger le serveur gratuitement (Oracle Cloud Always Free)

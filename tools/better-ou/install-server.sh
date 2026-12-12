@@ -90,6 +90,12 @@ npm install --no-audit --no-fund
 node build full --no-update
 
 step "Services systemd"
+# once HTTPS is enabled (enable-https.sh), Caddy owns ports 80/443 and the client listens locally
+if [ -f /etc/caddy/Caddyfile ] && grep -q 'better-ou' /etc/caddy/Caddyfile; then
+	CLIENT_ARGS="8080 443 127.0.0.1"
+else
+	CLIENT_ARGS="80 8000"
+fi
 sudo tee /etc/systemd/system/better-ou.service >/dev/null <<UNIT
 [Unit]
 Description=Better OU Pokemon Showdown server
@@ -113,7 +119,7 @@ After=network-online.target
 [Service]
 User=$USER
 AmbientCapabilities=CAP_NET_BIND_SERVICE
-ExecStart=/usr/bin/python3 $SERVER_DIR/tools/better-ou/serve-client.py $CLIENT_DIR/play.pokemonshowdown.com 80 8000
+ExecStart=/usr/bin/python3 $SERVER_DIR/tools/better-ou/serve-client.py $CLIENT_DIR/play.pokemonshowdown.com $CLIENT_ARGS
 Restart=always
 
 [Install]
