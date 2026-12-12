@@ -190,6 +190,22 @@ async function main() {
 		})];
 	}
 
+	// a base forme whose other formes have their own tier (Arcanine / Arcanine-Hisui):
+	// banning "Arcanine" in a lower tier would also ban Arcanine-Hisui
+	for (const id in tiers) {
+		const base = Dex.species.get(id);
+		if (!base.exists || base.name !== base.baseSpecies || baseBans[base.id]) continue;
+		const hasTieredForme = (base.otherFormes || []).some(name => {
+			const forme = Dex.species.get(name);
+			return forme.exists && tiers[forme.id] && !forme.isMega && !forme.isPrimal;
+		});
+		if (!hasTieredForme) continue;
+		baseBans[base.id] = [`${base.name}-Base`, ...(base.otherFormes || []).filter(name => {
+			const forme = Dex.species.get(name);
+			return forme.exists && !forme.battleOnly && !tiers[forme.id];
+		})];
+	}
+
 	// Banlist tab: banned Pokémon, then "Other Bans" (items, "X on every Pokémon.", clauses)
 	let banlist = null;
 	if (banlistCSV) {
@@ -280,7 +296,7 @@ export const Megas: { [speciesid: string]: string[] } = ${sortObj(megas)};
 /** Battle-only formes that can start the battle as themselves, with their own abilities and movepool */
 export const PlayableFormes: string[] = [\n${playableFormes.sort((a, b) => a.localeCompare(b)).map(id => `\t${str(id)},\n`).join('')}];
 
-/** How to ban the base Pokémon of those formes without banning the formes ("Aegislash" would ban Aegislash-Blade) */
+/** How to ban a base Pokémon without banning its formes that have their own tier ("Aegislash" would ban Aegislash-Blade, "Arcanine" Arcanine-Hisui) */
 export const PlayableFormeBaseBans: { [speciesid: string]: string[] } = ${sortObj(baseBans)};
 
 /** Banlist tab: banned Pokémon ("-Base": the formes with their own tier stay legal), items, abilities and moves */
