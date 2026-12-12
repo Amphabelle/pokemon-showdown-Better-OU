@@ -32,6 +32,11 @@ if [ -d "$CLIENT_DIR/.git" ] && { [ -n "${CLIENT:-}" ] || [ "$(cat "$CLIENT_DIR/
 	echo "$patch_hash" > .betterou-patch
 	cd "$SERVER_DIR"
 fi
+# the build is done above: don't let the server rebuild itself at every start (very slow on small VMs)
+if ! grep -q -- '--skip-build' /etc/systemd/system/better-ou.service; then
+	sudo sed -i 's|pokemon-showdown start |pokemon-showdown start --skip-build |' /etc/systemd/system/better-ou.service
+	sudo systemctl daemon-reload
+fi
 sudo systemctl restart better-ou better-ou-client
 echo "Redémarrage en cours, attente du serveur..."
 for _ in $(seq 1 120); do

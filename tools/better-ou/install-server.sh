@@ -168,7 +168,7 @@ After=network-online.target
 User=$USER
 WorkingDirectory=$SERVER_DIR
 Environment=PATH=$NODE_DIR/bin:/usr/bin:/bin
-ExecStart=$NODE_DIR/bin/node pokemon-showdown start 8000 --no-security
+ExecStart=$NODE_DIR/bin/node pokemon-showdown start --skip-build 8000 --no-security
 Restart=always
 
 [Install]
