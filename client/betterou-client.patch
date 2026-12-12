@@ -1078,14 +1078,14 @@ index eea9ed4..6f725ca 100644
  			var supportsAVs = !supportsEVs;
  			if (!set) set = this.curSet;
 diff --git a/play.pokemonshowdown.com/src/oldclient/client.js b/play.pokemonshowdown.com/src/oldclient/client.js
-index 65c513d..179d128 100644
+index 65c513d..c820359 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client.js
 +++ b/play.pokemonshowdown.com/src/oldclient/client.js
 @@ -239,6 +239,16 @@ function toId() {
  		 *     triggered if the login server did not return a response
  		 */
  		finishRename: function (name, assertion) {
-+			if (Config.betterOUNoLogin && (!assertion || assertion.indexOf('bou:') === 0)) {
++			if (Config.betterOUNoLogin && (!assertion || /^bous?:/.test(assertion))) {
 +				// no login server: the name is claimed directly, with the
 +				// password (if the name is protected) as the token
 +				try {
@@ -1110,19 +1110,23 @@ index 65c513d..179d128 100644
  			$.post(this.getActionPHP(), {
  				act: 'login',
  				name: name,
-@@ -369,6 +384,11 @@ function toId() {
+@@ -369,6 +384,15 @@ function toId() {
  		 * Log out from the server (but remain connected as a guest).
  		 */
  		logout: function () {
 +			if (Config.betterOUNoLogin) {
++				// forget this device: the password will be asked again
 +				try {
++					var session = JSON.parse(localStorage.getItem('showdown_betterou_session') || 'null');
++					if (session && session.userid && session.key) app.send('/bouforget ' + session.userid + ',' + session.key);
 +					localStorage.removeItem('showdown_betterou_name');
++					localStorage.removeItem('showdown_betterou_session');
 +				} catch (e) {}
 +			}
  			$.post(this.getActionPHP(), {
  				act: 'logout',
  				userid: this.get('userid')
-@@ -1191,6 +1211,11 @@ function toId() {
+@@ -1191,6 +1215,11 @@ function toId() {
  				break;
  
  			case 'nametaken':
@@ -1135,16 +1139,24 @@ index 65c513d..179d128 100644
  				break;
  
 diff --git a/play.pokemonshowdown.com/src/oldclient/storage.js b/play.pokemonshowdown.com/src/oldclient/storage.js
-index 2c3f9ba..0152d50 100644
+index 2c3f9ba..17bbab8 100644
 --- a/play.pokemonshowdown.com/src/oldclient/storage.js
 +++ b/play.pokemonshowdown.com/src/oldclient/storage.js
-@@ -516,6 +516,29 @@ Storage.initTestClient = function () {
+@@ -516,6 +516,42 @@ Storage.initTestClient = function () {
  		sid = POKEMON_SHOWDOWN_TESTCLIENT_KEY.replace(/\%2C/g, ',');
  	}
  
 +	if (!sid && Config.betterOUNoLogin) {
 +		// Better OU server (--no-security): no login server, so no popups.
 +		// Names are claimed directly with `/trn NAME,0,` (see finishRename).
++		// a password login gives a "remember me" key, used instead of the password
++		var sessionAssertion = function (userid) {
++			try {
++				var session = JSON.parse(localStorage.getItem('showdown_betterou_session') || 'null');
++				if (session && session.key && session.userid === userid) return 'bous:' + session.key;
++			} catch (e) {}
++			return '';
++		};
 +		var fakeLoginServer = function (uri, data, callback) {
 +			if (typeof uri !== 'string' || uri.indexOf('action.php') < 0 || !callback || !data) return;
 +			if (data.act === 'upkeep') {
@@ -1152,12 +1164,17 @@ index 2c3f9ba..0152d50 100644
 +				try {
 +					name = localStorage.getItem('showdown_betterou_name') || '';
 +				} catch (e) {}
-+				callback(']' + JSON.stringify(name ? { username: name, assertion: '' } : {}));
++				callback(']' + JSON.stringify(name ? { username: name, assertion: sessionAssertion(toUserid(name)) } : {}));
 +			} else if (data.act === 'getassertion') {
-+				callback('');
++				callback(sessionAssertion(data.userid));
 +			}
 +		};
-+		Storage.whenAppLoaded(function () {
++		Storage.whenAppLoaded(function (app) {
++			app.on('response:betterousession', function (session) {
++				try {
++					localStorage.setItem('showdown_betterou_session', JSON.stringify(session));
++				} catch (e) {}
++			});
 +			$.get = function (uri, data, callback) { fakeLoginServer(uri, data, callback); };
 +			$.post = function (uri, data, callback) { fakeLoginServer(uri, data, callback); };
 +			Storage.whenPrefsLoaded.load();

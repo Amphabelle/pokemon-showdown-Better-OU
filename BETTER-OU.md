@@ -96,7 +96,8 @@ Dans le BOU (et ses tiers inférieurs), les attaques ont les propriétés de Pok
 Le serveur tourne sans le serveur de connexion officiel (`--no-security`), donc il gère ses propres mots de passe (`server/better-ou-accounts.ts`, stockés hachés dans `config/better-ou-accounts.json`, que les mises à jour ne touchent pas).
 
 - `/register MOTDEPASSE` : protège le pseudo qu'on utilise (6 caractères minimum). Ensuite, choisir ce pseudo ouvre une fenêtre qui demande le mot de passe.
-- `/changepassword ANCIEN, NOUVEAU` : change son mot de passe.
+- Le site se souvient de la connexion (une clé gardée 60 jours dans le navigateur, pas le mot de passe lui-même). Cliquer sur *Log out* efface cette clé : le mot de passe sera redemandé.
+- `/changepassword ANCIEN, NOUVEAU` : change son mot de passe (les autres appareils devront le retaper).
 - `/resetpassword PSEUDO` (admin ~) : supprime le mot de passe d'un pseudo (en cas d'oubli).
 - Seuls les pseudos protégés comptent comme « enregistrés » : les rangs globaux (~ & @ % +) ne s'appliquent qu'à eux, et un pseudo du staff sans mot de passe est refusé.
 

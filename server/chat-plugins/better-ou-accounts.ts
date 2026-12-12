@@ -29,7 +29,10 @@ export const commands: Chat.ChatCommands = {
 		if (problem) throw new Chat.ErrorMessage(problem);
 		const name = user.name;
 		void Accounts.setPassword(user.id, name, target).then(() => {
-			if (user.id === toID(name)) user.forceRename(name, true);
+			if (user.id === toID(name)) {
+				user.forceRename(name, true);
+				user.send(Accounts.createSession(user.id));
+			}
 			user.popup(
 				`Le pseudo ${name} est maintenant protégé.\n\n` +
 				`À la prochaine connexion, le site demandera ce mot de passe quand vous choisirez ce pseudo. ` +
@@ -61,7 +64,8 @@ export const commands: Chat.ChatCommands = {
 		void Accounts.checkPassword(userid, oldPassword).then(async ok => {
 			if (!ok) return user.popup(`L'ancien mot de passe est incorrect.`);
 			await Accounts.setPassword(userid, user.name, newPassword);
-			user.popup(`Mot de passe changé.`);
+			if (user.id === userid) user.send(Accounts.createSession(userid));
+			user.popup(`Mot de passe changé. Les autres appareils devront le retaper.`);
 		}).catch(err => {
 			Monitor.crashlog(err, 'Better OU /changepassword');
 			user.popup(`Le mot de passe n'a pas pu être changé, réessayez plus tard.`);
@@ -70,6 +74,15 @@ export const commands: Chat.ChatCommands = {
 	changepasswordhelp: [
 		`/changepassword [ancien], [nouveau] - Change le mot de passe de votre pseudo.`,
 	],
+
+	// sent by the client when clicking "Log out": forget this device
+	bouforget(target, room, user) {
+		const [userid, key] = Utils.splitFirst(target, ',').map(part => part.trim());
+		if (!userid || !key || !Config.noguestsecurity) return;
+		try {
+			Accounts.removeSession(toID(userid), key);
+		} catch {}
+	},
 
 	unregister: 'resetpassword',
 	resetpassword(target, room, user) {

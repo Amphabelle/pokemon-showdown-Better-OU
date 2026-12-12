@@ -11,6 +11,10 @@ import { FS } from '../lib';
 
 const ACCOUNTS_FILE = 'config/better-ou-accounts.json';
 export const TOKEN_PREFIX = 'bou:';
+/** "remember me" key given to the client after a password login */
+export const SESSION_PREFIX = 'bous:';
+const SESSION_DURATION = 60 * 24 * 60 * 60 * 1000; // 60 days
+const MAX_SESSIONS = 20;
 export const MIN_PASSWORD_LENGTH = 6;
 const KEY_LENGTH = 64;
 
@@ -19,6 +23,8 @@ interface Account {
 	salt: string;
 	hash: string;
 	created: number;
+	/** sha256 of session keys -> expiry */
+	sessions?: { [hash: string]: number };
 }
 
 let accounts: { [userid: string]: Account } | null = null;
@@ -66,7 +72,41 @@ export async function setPassword(userid: string, name: string, password: string
 	const salt = crypto.randomBytes(16).toString('hex');
 	const hash = await hashPassword(password, salt);
 	const all = load();
+	// a new password logs out every remembered session
 	all[userid] = { name, salt, hash, created: all[userid]?.created || Date.now() };
+	save();
+}
+
+function sessionHash(key: string) {
+	return crypto.createHash('sha256').update(key).digest('hex');
+}
+
+/** Creates a "remember me" key; returns the message to send to the client. */
+export function createSession(userid: string) {
+	const account = load()[userid];
+	if (!account) return '';
+	const key = crypto.randomBytes(32).toString('hex');
+	const now = Date.now();
+	const sessions = Object.entries(account.sessions || {})
+		.filter(([, expiry]) => expiry > now)
+		.sort((a, b) => b[1] - a[1])
+		.slice(0, MAX_SESSIONS - 1);
+	sessions.push([sessionHash(key), now + SESSION_DURATION]);
+	account.sessions = Object.fromEntries(sessions);
+	save();
+	return `|queryresponse|betterousession|${JSON.stringify({ userid, key })}`;
+}
+
+function checkSession(userid: string, key: string) {
+	const expiry = load()[userid]?.sessions?.[sessionHash(key)];
+	return !!expiry && expiry > Date.now();
+}
+
+export function removeSession(userid: string, key: string) {
+	const account = load()[userid];
+	const hash = sessionHash(key);
+	if (!account?.sessions?.[hash]) return;
+	delete account.sessions[hash];
 	save();
 }
 
@@ -99,8 +139,9 @@ const FAILURE_WINDOW = 10 * 60 * 1000;
 export async function validate(
 	token: string, name: string, userid: string, ip: string, send: (msg: string) => void
 ): Promise<string | null | undefined> {
+	const hasSession = token.startsWith(SESSION_PREFIX);
 	const hasPassword = token.startsWith(TOKEN_PREFIX);
-	if (!hasPassword && token) return undefined;
+	if (!hasPassword && !hasSession && token) return undefined;
 	let registered;
 	try {
 		registered = isRegistered(userid);
@@ -110,7 +151,12 @@ export async function validate(
 	}
 	if (!registered) {
 		// a password for a free name: just take the name, unregistered
-		return hasPassword ? '1' : undefined;
+		return (hasPassword || hasSession) ? '1' : undefined;
+	}
+	if (hasSession) {
+		if (checkSession(userid, token.slice(SESSION_PREFIX.length))) return '2';
+		send(`|nametaken|${name}|password:Entrez votre mot de passe pour ce pseudo.`);
+		return null;
 	}
 	if (!hasPassword) {
 		send(`|nametaken|${name}|password:Ce pseudo est protégé par un mot de passe.`);
@@ -132,5 +178,6 @@ export async function validate(
 		return null;
 	}
 	failures.delete(key);
+	send(createSession(userid));
 	return '2';
 }
