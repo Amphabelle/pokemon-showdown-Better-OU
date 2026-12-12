@@ -27,10 +27,24 @@ C=${OCI_TENANCY:-}
 [ -n "$C" ] || fail "Impossible de trouver ton compte (tenancy). Lance ce script dans la Cloud Shell d'Oracle."
 
 say "Recherche du réseau '$VCN_NAME'..."
-VCN=$(oci network vcn list --compartment-id "$C" --display-name "$VCN_NAME" --lifecycle-state AVAILABLE --query 'data[0].id' --raw-output)
-[ -n "$VCN" ] && [ "$VCN" != null ] || fail "Réseau '$VCN_NAME' introuvable. Crée-le avec Networking > Virtual cloud networks > Start VCN Wizard > 'Create VCN with Internet Connectivity'."
-SUBNET=$(oci network subnet list --compartment-id "$C" --vcn-id "$VCN" --query 'data[?"prohibit-public-ip-on-vnic"==`false`] | [0].id' --raw-output)
-[ -n "$SUBNET" ] && [ "$SUBNET" != null ] || fail "Pas de subnet public dans '$VCN_NAME'."
+VCN=$(oci network vcn list --compartment-id "$C" --display-name "$VCN_NAME" --lifecycle-state AVAILABLE --query 'data[0].id' --raw-output 2>/dev/null)
+SUBNET=
+if [ -n "$VCN" ] && [ "$VCN" != null ]; then
+	SUBNET=$(oci network subnet list --compartment-id "$C" --vcn-id "$VCN" --query 'data[?"prohibit-public-ip-on-vnic"==`false`] | [0].id' --raw-output)
+else
+	# not found by name: use the first network that has a public subnet
+	for v in $(oci network vcn list --compartment-id "$C" --lifecycle-state AVAILABLE --query 'data[].id' --raw-output | tr -d '[]", '); do
+		s=$(oci network subnet list --compartment-id "$C" --vcn-id "$v" --query 'data[?"prohibit-public-ip-on-vnic"==`false`] | [0].id' --raw-output)
+		if [ -n "$s" ] && [ "$s" != null ]; then
+			VCN=$v
+			SUBNET=$s
+			break
+		fi
+	done
+fi
+[ -n "$SUBNET" ] && [ "$SUBNET" != null ] ||
+	fail "Aucun réseau avec un subnet public. Crée-en un avec Networking > Virtual cloud networks > Start VCN Wizard > 'Create VCN with Internet Connectivity'."
+say "Réseau : $(oci network vcn get --vcn-id "$VCN" --query 'data."display-name"' --raw-output)"
 
 say "Ouverture des ports 80 et 443..."
 SL=$(oci network vcn get --vcn-id "$VCN" --query 'data."default-security-list-id"' --raw-output)
