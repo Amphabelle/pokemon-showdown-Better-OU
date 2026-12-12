@@ -23,6 +23,10 @@ const SHARED_LEARNSETS = [
 
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
+	// Champions PP: no PP Ups (a 20 PP move has 20 PP in battle, not 32)
+	calculatePP(move, ppUps) {
+		return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
+	},
 	init() {
 		// Moves work like in Pokémon Champions (e.g. Make It Rain: 95% accuracy, -2 Sp. Atk),
 		// but Better OU keeps every move: Champions' isNonstandard changes are ignored

@@ -899,9 +899,18 @@ index 00e1afe..85669b5 100644
  		sketchMoves.sort();
  
 diff --git a/play.pokemonshowdown.com/src/battle-tooltips.ts b/play.pokemonshowdown.com/src/battle-tooltips.ts
-index a825df4..0f5691a 100644
+index a825df4..dcd636b 100644
 --- a/play.pokemonshowdown.com/src/battle-tooltips.ts
 +++ b/play.pokemonshowdown.com/src/battle-tooltips.ts
+@@ -1615,7 +1615,7 @@ export class BattleTooltips {
+ 			move = this.battle.dex.moves.get(moveName);
+ 			maxpp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
+ 			if (this.battle.gen < 3) maxpp = Math.min(61, maxpp);
+-			if (this.battle.tier.includes('Champions')) {
++			if (this.battle.tier.includes('Champions') || /\] B[OURNPZ]U$/.test(this.battle.tier)) {
+ 				let pp = move.pp > 20 ? 20 : move.pp;
+ 				maxpp = (pp === 1 || move.noPPBoosts) ? pp : (pp / 5 + 1) * 4;
+ 			}
 @@ -3037,7 +3037,7 @@ export class BattleStatGuesser {
  			this.formatid.includes('metronomebattle') ||
  			this.formatid.endsWith('norestrictions')
@@ -920,6 +929,24 @@ index a825df4..0f5691a 100644
  	const supportsEVs = !formatid.includes('letsgo') && !useStatPoints;
  	if (!(useStatPoints || supportsEVs) || ignoreEVLimits) return null;
  
+diff --git a/play.pokemonshowdown.com/src/battle.ts b/play.pokemonshowdown.com/src/battle.ts
+index c7fbdb6..d91dcbe 100644
+--- a/play.pokemonshowdown.com/src/battle.ts
++++ b/play.pokemonshowdown.com/src/battle.ts
+@@ -367,9 +367,10 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
+ 			if (ppUsed[1] < 0) ppUsed[1] = 0;
+ 			const move = this.side.battle.dex.moves.get(entry[0]);
+ 			let maxpp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
+-			if (this.side.battle.format.isChampions) {
+-				maxpp = move.pp > 20 ? 20 : move.pp;
+-				maxpp = move.pp === 1 || move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
++			if (this.side.battle.format.isChampions || /\] B[OURNPZ]U$/.test(this.side.battle.tier)) {
++				// Champions and Better OU: 20 PP at most, no PP Ups
++				const pp = move.pp > 20 ? 20 : move.pp;
++				maxpp = pp === 1 || move.noPPBoosts ? pp : (pp / 5 + 1) * 4;
+ 			}
+ 			if (ppUsed[0] > maxpp) ppUsed[0] = maxpp;
+ 			if (ppUsed[0] < ppUsed[1]) ppUsed[0] = ppUsed[1];
 diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 index eea9ed4..6f725ca 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
