@@ -110,6 +110,14 @@ async function doSync() {
 	}
 	const message = `Better OU updated from the spreadsheet. ${report.split('\n')[0]}`;
 	Monitor.notice(message);
+	// players must reload the page to get the new teambuilder data
+	const lobby = Rooms.get('lobby');
+	if (lobby) {
+		lobby.add(
+			`|html|<div class="broadcast-blue"><strong>Le BOU a été mis à jour depuis le Sheet.</strong> ` +
+			`Rechargez la page (Ctrl+F5) pour voir les changements dans le Teambuilder.</div>`
+		).update();
+	}
 	return message;
 }
 
