@@ -36,7 +36,8 @@ step "Node.js 22"
 if ! "$NODE_DIR/bin/node" -e 'process.exit(+process.versions.node.split(".")[0] < 22)' 2>/dev/null; then
 	tmp=$(mktemp -d)
 	base=https://nodejs.org/dist/latest-v22.x
-	file=$(curl -fsSL "$base/SHASUMS256.txt" | awk '/linux-x64\.tar\.xz$/ {print $2}')
+	case "$(uname -m)" in aarch64|arm64) arch=arm64 ;; *) arch=x64 ;; esac
+	file=$(curl -fsSL "$base/SHASUMS256.txt" | awk "/linux-$arch\\.tar\\.xz\$/ {print \$2}")
 	curl -fsSL "$base/$file" -o "$tmp/$file"
 	(cd "$tmp" && curl -fsSL "$base/SHASUMS256.txt" | grep " $file\$" | sha256sum -c -)
 	rm -rf "$NODE_DIR" && mkdir -p "$NODE_DIR"
