@@ -20,6 +20,8 @@ fi
 if ! grep -qE "(^|[ ,])$DOMAIN([ ,]|$)" "$CADDYFILE"; then
 	sudo sed -i -E "0,/^[^#[:space:]].*\{$/s//$DOMAIN, &/" "$CADDYFILE"
 fi
+# show the site on the plain address (no more "/testclient-old.html?~~..." in the address bar)
+sudo sed -i -E 's|^([[:space:]]*)redir @root /testclient-old\.html.*$|\1rewrite @root /testclient-old.html|' "$CADDYFILE"
 sudo caddy validate --config "$CADDYFILE" --adapter caddyfile >/dev/null
 sudo systemctl reload caddy || sudo systemctl restart caddy
 echo "$DOMAIN" > "$HOME/.better-ou-domain"

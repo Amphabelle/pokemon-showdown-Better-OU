@@ -27,7 +27,7 @@ sudo tee /etc/caddy/Caddyfile >/dev/null <<CADDY
 $DOMAIN {
 	encode gzip
 	@root path /
-	redir @root /testclient-old.html?~~{host}:443 302
+	rewrite @root /testclient-old.html
 	@showdown path /showdown/* /avatars/* /custom.css
 	reverse_proxy @showdown 127.0.0.1:8000
 	reverse_proxy 127.0.0.1:8080

@@ -1143,7 +1143,7 @@ index 2c3f9ba..0152d50 100644
  		var get = $.get;
  		$.get = function (uri, data, callback, type) {
 diff --git a/play.pokemonshowdown.com/testclient-old.html b/play.pokemonshowdown.com/testclient-old.html
-index 024df44..8b51303 100644
+index 024df44..86f54ec 100644
 --- a/play.pokemonshowdown.com/testclient-old.html
 +++ b/play.pokemonshowdown.com/testclient-old.html
 @@ -12,7 +12,7 @@
@@ -1163,3 +1163,18 @@ index 024df44..8b51303 100644
  			(function() {
  				if (location.search !== '') {
  					var m = /\?~~(([^:\/]*)(:[0-9]*)?)/.exec(location.search);
+@@ -32,6 +33,14 @@
+ 					} else {
+ 						alert('Unrecognised query string syntax: ' + location.search);
+ 					}
++				} else if (location.protocol !== 'file:') {
++					// Better OU: the game server is on the same address as this page
++					var port = parseInt(location.port, 10) || (location.protocol === 'https:' ? 443 : 80);
++					Config.server = {
++						id: location.hostname + ':' + port,
++						host: location.hostname,
++						port: port
++					};
+ 				}
+ 			})();
+ 		</script>
