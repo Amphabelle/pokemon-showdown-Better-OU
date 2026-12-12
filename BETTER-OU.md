@@ -90,3 +90,20 @@ Note : Oracle peut récupérer une instance gratuite jugée inactive (CPU, rése
 - **[Gen 9] Twin Gambit** (Tournament Tiers) : 2 contre 2 à 4 joueurs avec les 6 Pokémon de chaque équipe, National Dex avec Téracristallisation, capacités Z et Méga-Évolutions (sans les changements du BOU). Règles : Sleep Moves Clause, Baton Pass Stat Clause, Species Reveal Clause, No Freeze Mod, Tera Type Preview, Terapagos Terastallization Clause ; bannis : ND Uber, ND AG, Berserk Gene, Arena Trap, Booster Energy, Last Respects, Hidden Power, King's Rock, Moody, Shadow Tag, Quick Claw, Shed Tail, Razor Fang, Assist, Dynamic Punch, Zippy Zap, Terrain Extender, Damp Rock, Light Clay. Pour lancer un match : défie un joueur dans ce format, puis dans la salle du combat tape `/addplayer Pseudo, p3` (ton coéquipier) et `/addplayer Pseudo, p4` (le coéquipier adverse).
 
 Dans le BOU (et ses tiers inférieurs), les attaques ont les propriétés de Pokémon Champions (précision, puissance, effets, PP plafonnés à 20), par exemple Make It Rain : 95 % de précision et -2 en Attaque Spéciale.
+
+## Pseudos protégés et admins
+
+Le serveur tourne sans le serveur de connexion officiel (`--no-security`), donc il gère ses propres mots de passe (`server/better-ou-accounts.ts`, stockés hachés dans `config/better-ou-accounts.json`, que les mises à jour ne touchent pas).
+
+- `/register MOTDEPASSE` : protège le pseudo qu'on utilise (6 caractères minimum). Ensuite, choisir ce pseudo ouvre une fenêtre qui demande le mot de passe.
+- `/changepassword ANCIEN, NOUVEAU` : change son mot de passe.
+- `/resetpassword PSEUDO` (admin ~) : supprime le mot de passe d'un pseudo (en cas d'oubli).
+- Seuls les pseudos protégés comptent comme « enregistrés » : les rangs globaux (~ & @ % +) ne s'appliquent qu'à eux, et un pseudo du staff sans mot de passe est refusé.
+
+Premier admin, depuis le terminal SSH du serveur (sans redémarrage) :
+
+```
+cd ~/pokemon-showdown-Better-OU && bash tools/better-ou/make-admin.sh PSEUDO
+```
+
+Ensuite, un admin peut nommer les autres directement sur le site avec `/globalpromote PSEUDO, ~` (ou `&`, `@`, `%`, `+`), toujours pour des pseudos déjà protégés.

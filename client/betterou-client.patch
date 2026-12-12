@@ -1078,25 +1078,39 @@ index eea9ed4..6f725ca 100644
  			var supportsAVs = !supportsEVs;
  			if (!set) set = this.curSet;
 diff --git a/play.pokemonshowdown.com/src/oldclient/client.js b/play.pokemonshowdown.com/src/oldclient/client.js
-index 65c513d..9fd3af4 100644
+index 65c513d..179d128 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client.js
 +++ b/play.pokemonshowdown.com/src/oldclient/client.js
-@@ -239,6 +239,14 @@ function toId() {
+@@ -239,6 +239,16 @@ function toId() {
  		 *     triggered if the login server did not return a response
  		 */
  		finishRename: function (name, assertion) {
-+			if (Config.betterOUNoLogin && !assertion) {
++			if (Config.betterOUNoLogin && (!assertion || assertion.indexOf('bou:') === 0)) {
++				// no login server: the name is claimed directly, with the
++				// password (if the name is protected) as the token
 +				try {
 +					localStorage.setItem('showdown_betterou_name', name);
 +				} catch (e) {}
 +				app.trigger('loggedin');
-+				app.send('/trn ' + name + ',0,');
++				app.send('/trn ' + name + ',0,' + (assertion || ''));
 +				return;
 +			}
  			if (assertion.slice(0, 14).toLowerCase() === '<!doctype html') {
  				// some sort of MitM proxy; ignore it
  				var endIndex = assertion.indexOf('>');
-@@ -369,6 +377,11 @@ function toId() {
+@@ -301,6 +311,11 @@ function toId() {
+ 		},
+ 		passwordRename: function (name, password, special) {
+ 			var self = this;
++			if (Config.betterOUNoLogin) {
++				// the Better OU server checks the password itself
++				this.finishRename(name, 'bou:' + password);
++				return;
++			}
+ 			$.post(this.getActionPHP(), {
+ 				act: 'login',
+ 				name: name,
+@@ -369,6 +384,11 @@ function toId() {
  		 * Log out from the server (but remain connected as a guest).
  		 */
  		logout: function () {
@@ -1108,6 +1122,18 @@ index 65c513d..9fd3af4 100644
  			$.post(this.getActionPHP(), {
  				act: 'logout',
  				userid: this.get('userid')
+@@ -1191,6 +1211,11 @@ function toId() {
+ 				break;
+ 
+ 			case 'nametaken':
++				if (Config.betterOUNoLogin && (parts[2] || '').indexOf('password:') === 0) {
++					// Better OU: this name is protected by a password
++					app.addPopup(LoginPasswordPopup, { username: parts[1] || '', error: parts.slice(2).join('|').slice(9) });
++					break;
++				}
+ 				app.addPopup(LoginPopup, { name: parts[1] || '', error: parts[2] || '' });
+ 				break;
+ 
 diff --git a/play.pokemonshowdown.com/src/oldclient/storage.js b/play.pokemonshowdown.com/src/oldclient/storage.js
 index 2c3f9ba..0152d50 100644
 --- a/play.pokemonshowdown.com/src/oldclient/storage.js
