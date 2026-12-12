@@ -78,7 +78,11 @@ IMAGE=$(oci compute image list --compartment-id "$C" --operating-system "Canonic
 
 ADS=$(oci iam availability-domain list --compartment-id "$C" --query 'data[].name' --raw-output | tr -d '[]", ' | grep -v '^$')
 
-[ -f "$WORK/ssh-key" ] || ssh-keygen -q -t ed25519 -N '' -f "$WORK/ssh-key"
+# RSA: the Cloud Shell runs in FIPS mode, which refuses ed25519 keys
+if [ ! -s "$WORK/ssh-key.pub" ]; then
+	rm -f "$WORK/ssh-key" "$WORK/ssh-key.pub"
+	ssh-keygen -q -t rsa -b 4096 -N '' -f "$WORK/ssh-key" || fail "Impossible de créer la clé SSH."
+fi
 printf '#!/bin/bash\ncurl -fsSL %s | bash\n' "$INSTALL_URL" > "$WORK/cloud-init.sh"
 
 existing() {
