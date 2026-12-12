@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Quick update of the Better OU server (without rebuilding the client):
+#   curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/update-server.sh | bash
+set -euo pipefail
+SERVER_DIR=$HOME/pokemon-showdown-Better-OU
+export PATH=$HOME/.local/node/bin:$PATH
+cd "$SERVER_DIR"
+git fetch -q origin better-ou
+git reset -q --hard origin/better-ou
+if ! grep -q 'Better OU: low memory' config/config.js; then
+	cat >> config/config.js <<'CONF'
+
+// Better OU: low memory (1 GB VM): only the network, battle and team validation processes
+exports.subprocesses = {
+	network: 0, simulator: 1, validator: 1, verifier: 0, localartemis: 0, remoteartemis: 0,
+	friends: 0, chatdb: 0, modlog: 0, pm: 0, battlesearch: 0, datasearch: 0,
+};
+CONF
+fi
+npm install --no-audit --no-fund --silent
+node build
+sudo systemctl restart better-ou better-ou-client
+echo "Redémarrage en cours, attente du serveur..."
+for _ in $(seq 1 120); do
+	if curl -s -m 2 localhost:8000/showdown/info >/dev/null; then
+		printf '\033[1;32mServeur Better OU prêt !\033[0m\n'
+		exit 0
+	fi
+	sleep 5
+done
+echo "Le serveur ne répond toujours pas après 10 minutes : journalctl -u better-ou -n 30"

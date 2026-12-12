@@ -70,6 +70,16 @@ exports.betterousync = {
 };
 CONF
 fi
+if ! grep -q 'Better OU: low memory' config/config.js; then
+	cat >> config/config.js <<'CONF'
+
+// Better OU: low memory (1 GB VM): only the network, battle and team validation processes
+exports.subprocesses = {
+	network: 0, simulator: 1, validator: 1, verifier: 0, localartemis: 0, remoteartemis: 0,
+	friends: 0, chatdb: 0, modlog: 0, pm: 0, battlesearch: 0, datasearch: 0,
+};
+CONF
+fi
 node build
 if node tools/better-ou/sync-sheet.js --sheet "$SHEET"; then
 	node build

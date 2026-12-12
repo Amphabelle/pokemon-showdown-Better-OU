@@ -56,9 +56,10 @@ function hotpatchFormats() {
 	global.TeamValidator = reRequire('../../sim/team-validator').TeamValidator;
 	global.Teams = reRequire('../../sim/teams').Teams;
 	Rooms.global.formatList = '';
-	void TeamValidatorAsync.PM.respawn();
-	void Rooms.PM.respawn();
-	void Chat.plugins.datasearch?.PM?.respawn();
+	// processes set to 0 in Config.subprocesses run in the main process and can't be respawned
+	for (const PM of [TeamValidatorAsync.PM, Rooms.PM, Chat.plugins.datasearch?.PM]) {
+		if (PM?.processes.length) void PM.respawn();
+	}
 	Rooms.global.sendAll(Rooms.global.formatListText);
 }
 
