@@ -150,6 +150,19 @@ index 0000000..541266e
 +
 +console.log(`DONE (${Object.keys(table.overrideSpeciesData).length} species with new abilities/legality, ` +
 +	`${Object.keys(table.learnsets).length} learnsets, ${extraItems.length} extra items)`);
+diff --git a/build-tools/build-indexes b/build-tools/build-indexes
+index fd9e98e..4793daf 100755
+--- a/build-tools/build-indexes
++++ b/build-tools/build-indexes
+@@ -66,6 +66,8 @@ function requireNoCache(pathSpec) {
+ 	].map(x => toID(x) + ' egggroup'));
+ 	index = index.concat([
+ 		'ou', 'uu', 'ru', 'nu', 'pu', 'zu', 'lc', 'nfe', 'uber', 'uubl', 'rubl', 'nubl', 'publ', 'zubl', 'cap', 'caplc', 'capnfe',
++		// Better OU tiers
++		'bou', 'buu', 'bru', 'bnu', 'bpu', 'bzu', 'buubl', 'brubl', 'bnubl', 'bpubl', 'bzubl',
+ 	].map(x => toID(x) + ' tier'));
+ 
+ 	const BattleArticleTitles = {};
 diff --git a/package-lock.json b/package-lock.json
 index 2d4c736..fdb4753 100644
 --- a/package-lock.json
@@ -755,18 +768,27 @@ index 2d4c736..fdb4753 100644
        "optional": true,
        "os": [
 diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
-index 00e1afe..58902b3 100644
+index 00e1afe..dfc5ca4 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-search.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
-@@ -688,6 +688,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -238,6 +238,8 @@ export class DexSearch {
+ 				};
+ 				entry[1] = toID(entry[1]);
+ 				entry[1] = tierTable[entry[1]] || entry[1].toUpperCase();
++				// Better OU: "OU" means the B.O.U. tier, "UUBL" means BUUBL, etc.
++				if (this.typedSearch.isBetterOU && /^[OURNPZ]U(BL)?$/.test(entry[1])) entry[1] = 'B' + entry[1];
+ 			}
+ 			if (!this.filters) this.filters = [];
+ 			this.results = null;
+@@ -688,6 +690,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
  	 */
  	baseIllegalResults: SearchRow[] | null = null;
  	illegalReasons: { [id: string]: string } | null = null;
-+	protected isBetterOU = false;
++	isBetterOU = false;
  	results: SearchRow[] | null = null;
  
  	protected readonly sortRow: SearchRow | null = null;
-@@ -789,6 +790,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -789,6 +792,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
  			this.formatType = 'letsgo';
  			this.dex = Dex.mod('gen7letsgo' as ID);
  		}
@@ -780,7 +802,7 @@ index 00e1afe..58902b3 100644
  		if (format.includes('nationaldex') || format.startsWith('nd') || format.includes('natdex')) {
  			format = (format.startsWith('nd') ? format.slice(2) :
  				format.includes('natdex') ? format.slice(6) : format.slice(11)) as ID;
-@@ -912,6 +920,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -912,6 +922,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
  		return BattleTeambuilderTable[key]?.learnsets ? BattleTeambuilderTable[key] : BattleTeambuilderTable;
  	}
  	protected getTableKey() {
@@ -788,7 +810,7 @@ index 00e1afe..58902b3 100644
  		const gen = this.dex.gen;
  		switch (this.formatType) {
  		case 'doubles': return `gen${gen}doubles`;
-@@ -977,7 +986,18 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -977,7 +988,18 @@ abstract class BattleTypedSearch<T extends SearchType> {
  
  		return '' as ID;
  	}
@@ -807,7 +829,7 @@ index 00e1afe..58902b3 100644
  		const move = this.dex.moves.get(moveid);
  		if (this.formatType?.includes('natdex') && move.isNonstandard &&
  			move.isNonstandard !== 'Past' && move.isNonstandard !== 'Unobtainable') {
-@@ -1389,6 +1409,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1389,6 +1411,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  			abilitySet.push(['header', TL`Special Event Ability`]);
  			abilitySet.push(['ability', toID(species.abilities['S'])]);
  		}
@@ -821,7 +843,7 @@ index 00e1afe..58902b3 100644
  		if (isAAA || format.includes('metronomebattle') || isHackmons) {
  			let abilities: ID[] = [];
  			for (let i in this.getTable()) {
-@@ -1967,6 +1994,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
+@@ -1967,6 +1996,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
  			}
  		}
  

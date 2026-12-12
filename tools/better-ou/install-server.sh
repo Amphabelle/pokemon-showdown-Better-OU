@@ -144,13 +144,14 @@ if [ ! -d "$CLIENT_DIR/.git" ]; then
 	git clone "$CLIENT_REPO" "$CLIENT_DIR"
 fi
 cd "$CLIENT_DIR"
-git checkout -q -- . && git clean -qfd -e caches/ -e node_modules/
+git checkout -q -- . && git clean -qfd -e caches/ -e node_modules/ -e .betterou-patch
 git checkout -q "$CLIENT_COMMIT"
 git apply "$SERVER_DIR/client/betterou-client.patch"
 mkdir -p caches
 ln -sfn "$SERVER_DIR" caches/pokemon-showdown
 npm install --no-audit --no-fund
 node build full --no-update
+sha256sum "$SERVER_DIR/client/betterou-client.patch" | cut -d' ' -f1 > .betterou-patch
 
 step "Services systemd"
 if [ -z "${NO_HTTPS:-}" ]; then

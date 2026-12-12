@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Quick update of the Better OU server (without rebuilding the client):
+# Quick update of the Better OU server. The teambuilder is only rebuilt when the
+# client patch changed (or with CLIENT=1).
 #   curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/update-server.sh | bash
 set -euo pipefail
 SERVER_DIR=$HOME/pokemon-showdown-Better-OU
@@ -19,6 +20,18 @@ CONF
 fi
 npm install --no-audit --no-fund --silent
 node build
+
+CLIENT_DIR=$HOME/pokemon-showdown-client
+patch_hash=$(sha256sum client/betterou-client.patch | cut -d' ' -f1)
+if [ -d "$CLIENT_DIR/.git" ] && { [ -n "${CLIENT:-}" ] || [ "$(cat "$CLIENT_DIR/.betterou-patch" 2>/dev/null)" != "$patch_hash" ]; }; then
+	echo "Mise à jour de l'interface (Teambuilder), ça peut prendre un moment..."
+	cd "$CLIENT_DIR"
+	git checkout -q -- . && git clean -qfd -e caches/ -e node_modules/ -e .betterou-patch
+	git apply "$SERVER_DIR/client/betterou-client.patch"
+	node build full --no-update
+	echo "$patch_hash" > .betterou-patch
+	cd "$SERVER_DIR"
+fi
 sudo systemctl restart better-ou better-ou-client
 echo "Redémarrage en cours, attente du serveur..."
 for _ in $(seq 1 120); do
