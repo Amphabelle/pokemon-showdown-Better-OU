@@ -1010,6 +1010,12 @@ export abstract class BasicRoom {
 		if (this.users[user.id]) return false;
 
 		Chat.runHandlers('onBeforeRoomJoin', this, user, connection);
+		// Better OU: count the user first, otherwise the join message isn't sent
+		// when the room was empty (send() skips rooms with userCount 0), e.g. a
+		// guest logging in alone in the Lobby left the user list empty
+		this.users[user.id] = user;
+		this.userCount++;
+
 		if (user.named) {
 			this.reportJoin('j', user.getIdentityWithStatus(this), user);
 		}
@@ -1017,8 +1023,6 @@ export abstract class BasicRoom {
 		const staffIntro = this.getStaffIntroMessage(user);
 		if (staffIntro) this.sendUser(user, staffIntro);
 
-		this.users[user.id] = user;
-		this.userCount++;
 		this.checkAutoModchat(user);
 
 		this.game?.onJoin?.(user, connection);
