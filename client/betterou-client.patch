@@ -1,0 +1,1223 @@
+diff --git a/build b/build
+index 6fb680a..84c8046 100755
+--- a/build
++++ b/build
+@@ -41,6 +41,7 @@ case 'full':
+ 	), options);
+ 	execSync(`node ./build-tools/build-learnsets`, options);
+ 	execSync(`node ./build-tools/build-minidex`, options);
++	execSync(`node ./build-tools/build-betterou`, options);
+ 	full = ' full';
+ 	break;
+ case 'indexes':
+diff --git a/build-tools/build-betterou b/build-tools/build-betterou
+new file mode 100644
+index 0000000..0310678
+--- /dev/null
++++ b/build-tools/build-betterou
+@@ -0,0 +1,141 @@
++#!/usr/bin/env node
++/**
++ * Better OU: adds the `gen9betterou` teambuilder table, built from the
++ * `betterou` mod of the server checkout in caches/pokemon-showdown.
++ *
++ * Run after `node build full`:  node build-tools/build-betterou
++ */
++'use strict';
++
++const fs = require('fs');
++const path = require('path');
++
++process.chdir(path.resolve(__dirname, '..'));
++
++const { Dex } = require('../caches/pokemon-showdown/dist/sim/dex');
++const TABLES_PATH = 'play.pokemonshowdown.com/data/teambuilder-tables.js';
++
++process.stdout.write("Building Better OU teambuilder table... ");
++
++const src = fs.readFileSync(TABLES_PATH, 'utf8');
++const mod = { exports: {} };
++new Function('exports', 'module', src)(mod.exports, mod);
++const BattleTeambuilderTable = mod.exports.BattleTeambuilderTable;
++
++const base = Dex.mod('gen9');
++const bou = Dex.mod('betterou');
++const format = Dex.formats.get('gen9bou');
++const ruleTable = Dex.formats.getRuleTable(format);
++const natdex = BattleTeambuilderTable['gen9natdex'];
++
++const table = {
++	overrideTier: {},
++	tiers: [],
++	items: natdex.items.slice(),
++	formatSlices: {},
++	metagameBans: {},
++	learnsets: {},
++	overrideSpeciesData: {},
++	overrideMoveData: {},
++	overrideAbilityData: {},
++	overrideItemData: {},
++};
++
++// B.O.U. tiers, from the 'Tiering and Boosts' sheet
++const BOU_TIERS = ['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL', 'BZU'];
++
++// Species: abilities, legality, tiers
++const tierTable = {};
++for (const id of Object.keys(Dex.data.Pokedex).sort()) {
++	const species = bou.species.get(id);
++	const baseSpecies = base.species.get(id);
++	if (!species.exists || species.gen > 9) continue;
++
++	const override = {};
++	if (JSON.stringify(species.abilities) !== JSON.stringify(baseSpecies.abilities)) {
++		override.abilities = { ...species.abilities };
++	}
++	if (species.isNonstandard !== baseSpecies.isNonstandard) override.isNonstandard = species.isNonstandard;
++	if (Object.keys(override).length) table.overrideSpeciesData[id] = override;
++
++	let tier = species.natDexTier || species.tier;
++	if (ruleTable.isBannedSpecies(species)) tier = 'Uber';
++	else if (species.isNonstandard && !['Past', 'Unobtainable'].includes(species.isNonstandard)) tier = 'Illegal';
++	else if (!BOU_TIERS.includes(tier) && !['NFE', 'LC', 'Illegal', 'CAP', 'CAP NFE', 'CAP LC'].includes(tier)) tier = 'Untiered';
++	table.overrideTier[id] = tier;
++
++	// Battle-only formes with their own row on the sheet are selectable (Aegislash-Blade, Darmanitan-Zen...)
++	if (!species.betterOUPlayable && species.forme && (
++		['Aegislash', 'Castform', 'Cherrim', 'Cramorant', 'Eiscue', 'Meloetta', 'Mimikyu', 'Minior', 'Morpeko',
++			'Wishiwashi'].includes(species.baseSpecies) ||
++		species.forme.includes('Totem') || species.forme.includes('Zen') ||
++		(species.baseSpecies === 'Ogerpon' && species.forme.includes('Tera')) || species.isCosmeticForme
++	)) continue;
++	(tierTable[tier] = tierTable[tier] || []).push(id);
++}
++const tierOrder = ["Uber", ...BOU_TIERS, "Untiered", "NFE", "LC"];
++const sliceNames = { Uber: 'Uber', BOU: 'OU', BUU: 'UU', BRU: 'RU', BNU: 'NU', BPU: 'PU', BZU: 'ZU', NFE: 'NFE', LC: 'LC' };
++for (const tier of tierOrder) {
++	if (sliceNames[tier]) table.formatSlices[sliceNames[tier]] = table.tiers.length;
++	if (!tierTable[tier]) continue;
++	if (tier === 'Uber') table.tiers.push(['header', "Banned (Uber)"]);
++	else if (tier.startsWith('(')) table.tiers.push(['header', tier.slice(1, -1) + " by technicality"]);
++	else if (tier === 'NFE') table.tiers.push(['header', "NFEs not in a higher tier"]);
++	else table.tiers.push(['header', tier]);
++	table.tiers.push(...tierTable[tier]);
++}
++table.formatSlices['New'] = table.formatSlices['OU'];
++
++// Learnsets: everything the mod allows is learnable in gen 9
++for (const id in bou.data.Learnsets) {
++	const learnset = bou.data.Learnsets[id].learnset;
++	if (!learnset) continue;
++	const out = {};
++	for (const moveid in learnset) {
++		const sources = learnset[moveid];
++		out[moveid] = '9' + (sources.some(s => s.charAt(1) === 'E') ? 'e' : '');
++	}
++	table.learnsets[id] = out;
++}
++
++// Moves / abilities / items: legacy restrictions removed, modded descriptions
++for (const [tableName, getBase, getMod, overrides] of [
++	['Moves', id => base.moves.get(id), id => bou.moves.get(id), table.overrideMoveData],
++	['Abilities', id => base.abilities.get(id), id => bou.abilities.get(id), table.overrideAbilityData],
++	['Items', id => base.items.get(id), id => bou.items.get(id), table.overrideItemData],
++]) {
++	for (const id in Dex.data[tableName]) {
++		const b = getBase(id);
++		const m = getMod(id);
++		const override = {};
++		if (m.isNonstandard !== b.isNonstandard) override.isNonstandard = m.isNonstandard;
++		if (m.desc !== b.desc) override.desc = m.desc;
++		if (m.shortDesc !== b.shortDesc) override.shortDesc = m.shortDesc;
++		// Moves work like in Pokémon Champions (accuracy, power, PP...)
++		if (tableName === 'Moves') {
++			for (const key of ['accuracy', 'basePower', 'category', 'pp', 'priority', 'target', 'type', 'flags']) {
++				if (JSON.stringify(m[key]) !== JSON.stringify(b[key])) override[key] = m[key];
++			}
++		}
++		if (Object.keys(override).length) overrides[id] = override;
++	}
++}
++// Items made legal by "Legacy" that are not in the National Dex item list
++const listed = new Set(table.items.filter(i => typeof i === 'string'));
++const extraItems = Object.keys(Dex.data.Items).sort().filter(id => {
++	const item = bou.items.get(id);
++	return !listed.has(id) && !item.isNonstandard && item.gen <= 9 && !ruleTable.isBanned('item:' + id);
++});
++if (extraItems.length) table.items.push(['header', "Better OU (Legacy)"], ...extraItems);
++
++// Moves crossed out (❌) on the sheet: removed from that Pokémon's (or Mega's) movepool
++table.bannedMoves = require('../caches/pokemon-showdown/dist/data/mods/betterou/boosts').BannedMoves;
++
++BattleTeambuilderTable['gen9betterou'] = table;
++
++const header = '// DO NOT EDIT - automatically built with build-tools/build-indexes\n\n';
++fs.writeFileSync(TABLES_PATH, header + 'exports.BattleTeambuilderTable = JSON.parse(\'' +
++	JSON.stringify(BattleTeambuilderTable).replace(/['\\]/g, "\\$&") + '\');\n\n');
++
++console.log(`DONE (${Object.keys(table.overrideSpeciesData).length} species with new abilities/legality, ` +
++	`${Object.keys(table.learnsets).length} learnsets, ${extraItems.length} extra items)`);
+diff --git a/build-tools/build-indexes b/build-tools/build-indexes
+index fd9e98e..4793daf 100755
+--- a/build-tools/build-indexes
++++ b/build-tools/build-indexes
+@@ -66,6 +66,8 @@ function requireNoCache(pathSpec) {
+ 	].map(x => toID(x) + ' egggroup'));
+ 	index = index.concat([
+ 		'ou', 'uu', 'ru', 'nu', 'pu', 'zu', 'lc', 'nfe', 'uber', 'uubl', 'rubl', 'nubl', 'publ', 'zubl', 'cap', 'caplc', 'capnfe',
++		// Better OU tiers
++		'bou', 'buu', 'bru', 'bnu', 'bpu', 'bzu', 'buubl', 'brubl', 'bnubl', 'bpubl', 'bzubl',
+ 	].map(x => toID(x) + ' tier'));
+ 
+ 	const BattleArticleTitles = {};
+diff --git a/package-lock.json b/package-lock.json
+index 2d4c736..fdb4753 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -118,9 +118,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -137,9 +134,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -156,9 +150,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -175,9 +166,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -430,9 +418,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -449,9 +434,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -468,9 +450,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -487,9 +466,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -704,9 +680,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -723,9 +696,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -742,9 +712,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -761,9 +728,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -780,9 +744,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -799,9 +760,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2546,9 +2504,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2562,9 +2517,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2578,9 +2530,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -2594,9 +2543,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3069,9 +3015,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3088,9 +3031,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3107,9 +3047,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3126,9 +3063,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3145,9 +3079,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3164,9 +3095,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3183,9 +3111,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3202,9 +3127,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "LGPL-3.0-or-later",
+       "optional": true,
+       "os": [
+@@ -3221,9 +3143,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3246,9 +3165,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3271,9 +3187,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3296,9 +3209,6 @@
+       "cpu": [
+         "riscv64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3321,9 +3231,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3346,9 +3253,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3371,9 +3275,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3396,9 +3297,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+@@ -3719,9 +3617,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3742,9 +3637,6 @@
+       "cpu": [
+         "arm"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3765,9 +3657,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3788,9 +3677,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3811,9 +3697,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -3834,9 +3717,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -4051,9 +3931,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -4070,9 +3947,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -4089,9 +3963,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -4108,9 +3979,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -4127,9 +3995,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -4146,9 +4011,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -5718,9 +5580,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -5737,9 +5596,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -5756,9 +5612,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -5775,9 +5628,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -7823,9 +7673,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -7846,9 +7693,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -7869,9 +7713,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -7892,9 +7733,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -10499,9 +10337,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -10518,9 +10353,6 @@
+       "cpu": [
+         "arm64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -10537,9 +10369,6 @@
+       "cpu": [
+         "ppc64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -10556,9 +10385,6 @@
+       "cpu": [
+         "s390x"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -10575,9 +10401,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -10594,9 +10417,6 @@
+       "cpu": [
+         "x64"
+       ],
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+diff --git a/play.pokemonshowdown.com/src/battle-dex-data.ts b/play.pokemonshowdown.com/src/battle-dex-data.ts
+index 55ff19d..a9e6ebd 100644
+--- a/play.pokemonshowdown.com/src/battle-dex-data.ts
++++ b/play.pokemonshowdown.com/src/battle-dex-data.ts
+@@ -79,9 +79,9 @@ export class BattleFormat implements FormatData {
+ 		const id = this.id;
+ 		this.gen = !id ? Dex.gen : id.startsWith('gen') ? parseInt(id.charAt(3)) || Dex.gen : 6;
+ 		this.isLetsGo = id.includes('letsgo');
+-		this.isNatDex = id.includes('nationaldex') || id.includes('natdex');
++		this.isNatDex = id.includes('nationaldex') || id.includes('natdex') || id.includes('twingambit');
+ 		this.isBDSP = id.includes('bdsp');
+-		this.isChampions = id.includes('champions');
++		this.isChampions = /champions(?!terazmoves)/.test(id);
+ 		this.allowMultipleMegas = id.includes('mega');
+ 		this.mod = `gen${this.gen}` as ID;
+ 		if (this.gen === 7 && this.isLetsGo) this.mod = 'gen7letsgo' as ID;
+diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
+index 00e1afe..85669b5 100644
+--- a/play.pokemonshowdown.com/src/battle-dex-search.ts
++++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
+@@ -238,6 +238,8 @@ export class DexSearch {
+ 				};
+ 				entry[1] = toID(entry[1]);
+ 				entry[1] = tierTable[entry[1]] || entry[1].toUpperCase();
++				// Better OU: "OU" means the B.O.U. tier, "UUBL" means BUUBL, etc.
++				if (this.typedSearch.isBetterOU && /^[OURNPZ]U(BL)?$/.test(entry[1])) entry[1] = 'B' + entry[1];
+ 			}
+ 			if (!this.filters) this.filters = [];
+ 			this.results = null;
+@@ -688,6 +690,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 	 */
+ 	baseIllegalResults: SearchRow[] | null = null;
+ 	illegalReasons: { [id: string]: string } | null = null;
++	isBetterOU = false;
+ 	results: SearchRow[] | null = null;
+ 
+ 	protected readonly sortRow: SearchRow | null = null;
+@@ -738,6 +741,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 			format = format.slice(7) as ID;
+ 			if (!format) format = 'ou' as ID;
+ 		}
++		// "[Gen 9] National Dex Champions [Tera + ZMoves]" (BOU server) is regular National Dex
++		if (format === 'nationaldexchampionsterazmoves') format = 'nationaldex' as ID;
++		// "[Gen 9] Twin Gambit" (BOU server): National Dex, 2v2 multi battles
++		if (format === 'twingambit') {
++			format = 'nationaldex' as ID;
++			this.isDoubles = true;
++		}
+ 		if (format.includes('champions')) {
+ 			this.formatType = 'champions';
+ 			this.dex = Dex.mod('champions' as ID);
+@@ -789,12 +799,21 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 			this.formatType = 'letsgo';
+ 			this.dex = Dex.mod('gen7letsgo' as ID);
+ 		}
++		const betterMatch = /^(multi)?b(ou|uu|ru|nu|pu|zu)$/.exec(format);
++		const betterTier = betterMatch?.[2];
++		if (betterTier) {
++			// BOU tiers (and Multi BOU): National Dex with the betterou mod's data
++			this.isBetterOU = true;
++			if (betterMatch[1]) this.isDoubles = true;
++			this.dex = Dex.mod('gen9betterou' as ID);
++			format = `natdex${betterTier}` as ID;
++		}
+ 		if (format.includes('nationaldex') || format.startsWith('nd') || format.includes('natdex')) {
+ 			format = (format.startsWith('nd') ? format.slice(2) :
+ 				format.includes('natdex') ? format.slice(6) : format.slice(11)) as ID;
+ 			this.formatType = this.formatType?.includes('champions') ? 'natdexchampions' : 'natdex';
+ 			if (!format) format = 'ou' as ID;
+-			this.isDoubles = format.includes('doubles');
++			this.isDoubles = this.isDoubles || format.includes('doubles');
+ 		}
+ 		if (format.includes('doubles') && this.dex.gen > 4 && !this.formatType) {
+ 			this.formatType = 'doubles';
+@@ -912,6 +931,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 		return BattleTeambuilderTable[key]?.learnsets ? BattleTeambuilderTable[key] : BattleTeambuilderTable;
+ 	}
+ 	protected getTableKey() {
++		if (this.isBetterOU) return 'gen9betterou';
+ 		const gen = this.dex.gen;
+ 		switch (this.formatType) {
+ 		case 'doubles': return `gen${gen}doubles`;
+@@ -977,7 +997,18 @@ abstract class BattleTypedSearch<T extends SearchType> {
+ 
+ 		return '' as ID;
+ 	}
++	/** Better OU: moves crossed out (❌) on the sheet for this Pokémon, or for the Mega its item gives */
++	protected betterOUBannedMoves(speciesid: ID): string[] {
++		const bannedMoves = window.BattleTeambuilderTable?.['gen9betterou']?.bannedMoves;
++		if (!this.isBetterOU || !bannedMoves) return [];
++		const ids: string[] = [speciesid];
++		const megaStone = this.set?.item ? this.dex.items.get(this.set.item).megaStone : null;
++		if (typeof megaStone === 'string') ids.push(toID(megaStone));
++		else if (megaStone) ids.push(...Object.values(megaStone).map(toID));
++		return ids.flatMap(id => bannedMoves[id] || []);
++	}
+ 	protected canLearn(speciesid: ID, moveid: ID) {
++		if (this.betterOUBannedMoves(speciesid).includes(moveid)) return false;
+ 		const move = this.dex.moves.get(moveid);
+ 		if (this.formatType?.includes('natdex') && move.isNonstandard &&
+ 			move.isNonstandard !== 'Past' && move.isNonstandard !== 'Unobtainable') {
+@@ -1389,6 +1420,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+ 			abilitySet.push(['header', TL`Special Event Ability`]);
+ 			abilitySet.push(['ability', toID(species.abilities['S'])]);
+ 		}
++		// Extra ability slots (Better OU adds slots '2', '3', ...)
++		const extraSlots = Object.keys(species.abilities).filter(slot => !['0', '1', 'H', 'S'].includes(slot));
++		if (extraSlots.length) abilitySet.push(['header', "BOU abilities"]);
++		for (const slot of extraSlots) {
++			abilitySet.push(['ability', toID((species.abilities as any)[slot])]);
++		}
++
+ 		if (isAAA || format.includes('metronomebattle') || isHackmons) {
+ 			let abilities: ID[] = [];
+ 			for (let i in this.getTable()) {
+@@ -1967,6 +2005,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
+ 			}
+ 		}
+ 
++		const betterOUBanned = this.betterOUBannedMoves(species.id);
++		if (betterOUBanned.length) moves = moves.filter(id => !betterOUBanned.includes(id));
+ 		moves.sort();
+ 		sketchMoves.sort();
+ 
+diff --git a/play.pokemonshowdown.com/src/battle-tooltips.ts b/play.pokemonshowdown.com/src/battle-tooltips.ts
+index a825df4..0f5691a 100644
+--- a/play.pokemonshowdown.com/src/battle-tooltips.ts
++++ b/play.pokemonshowdown.com/src/battle-tooltips.ts
+@@ -3037,7 +3037,7 @@ export class BattleStatGuesser {
+ 			this.formatid.includes('metronomebattle') ||
+ 			this.formatid.endsWith('norestrictions')
+ 		);
+-		this.useStatPoints = this.formatid.includes('champions');
++		this.useStatPoints = /champions(?!terazmoves)/.test(this.formatid);
+ 		this.supportsEVs = !this.formatid.includes('letsgo') && !this.useStatPoints;
+ 		this.supportsAVs = !this.supportsEVs && this.formatid.endsWith('norestrictions');
+ 	}
+@@ -3653,7 +3653,7 @@ export function BattleStatOptimizer(set: Dex.PokemonSet, formatid: ID) {
+ 		((formatid.endsWith('hackmons') || formatid.endsWith('bh')) && dex.gen !== 6) ||
+ 		formatid.includes('metronomebattle') || formatid.endsWith('norestrictions')
+ 	);
+-	const useStatPoints = formatid.includes('champions');
++	const useStatPoints = /champions(?!terazmoves)/.test(formatid);
+ 	const supportsEVs = !formatid.includes('letsgo') && !useStatPoints;
+ 	if (!(useStatPoints || supportsEVs) || ignoreEVLimits) return null;
+ 
+diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
+index eea9ed4..6f725ca 100644
+--- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
++++ b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
+@@ -30,9 +30,12 @@
+ 				if (this.curTeam.format.includes('bdsp')) {
+ 					this.curTeam.dex = Dex.mod('gen8bdsp');
+ 				}
+-				if (this.curTeam.format.includes('champions')) {
++				if (/champions(?!terazmoves)/.test(this.curTeam.format)) {
+ 					this.curTeam.dex = Dex.mod('champions');
+ 				}
++				if (/^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format)) {
++					this.curTeam.dex = Dex.mod('gen9betterou');
++				}
+ 				Storage.activeSetList = this.curSetList;
+ 			}
+ 		},
+@@ -758,9 +761,12 @@
+ 			if (this.curTeam.format.includes('bdsp')) {
+ 				this.curTeam.dex = Dex.mod('gen8bdsp');
+ 			}
+-			if (this.curTeam.format.includes('champions')) {
++			if (/champions(?!terazmoves)/.test(this.curTeam.format)) {
+ 				this.curTeam.dex = Dex.mod('champions');
+ 			}
++			if (/^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format)) {
++				this.curTeam.dex = Dex.mod('gen9betterou');
++			}
+ 			Storage.activeSetList = this.curSetList = Storage.unpackTeam(this.curTeam.team);
+ 			this.curTeamIndex = i;
+ 			this.update();
+@@ -917,7 +923,7 @@
+ 			$('label[name=editMessage]').hide();
+ 		},
+ 		pokepasteExport: function (type) {
+-			var team = Storage.exportTeam(this.curSetList, type === 'openteamsheet', this.curTeam.format.includes('champions'));
++			var team = Storage.exportTeam(this.curSetList, type === 'openteamsheet', /champions(?!terazmoves)/.test(this.curTeam.format));
+ 			if (!team) return app.addPopupMessage("Add a Pokémon to your team before uploading it!");
+ 			document.getElementById("pasteData").value = team;
+ 			document.getElementById("pasteTitle").value = this.curTeam.name;
+@@ -1286,10 +1292,10 @@
+ 			var baseFormat = this.curTeam.format;
+ 			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
+ 			var species = this.curTeam.dex.species.get(set.species);
+-			var isChampions = baseFormat.includes('champions');
++			var isChampions = /champions(?!terazmoves)/.test(baseFormat);
+ 			var isLetsGo = baseFormat.includes('letsgo');
+ 			var isBDSP = baseFormat.includes('bdsp');
+-			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex');
++			var isNatDex = baseFormat.includes('nationaldex') || baseFormat.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(baseFormat) || baseFormat.includes('twingambit');
+ 			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
+ 				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
+ 			var isLC = baseFormat.startsWith('lc') || baseFormat.endsWith('lc');
+@@ -1625,9 +1631,12 @@
+ 			if (this.curTeam.format.includes('bdsp')) {
+ 				this.curTeam.dex = Dex.mod('gen8bdsp');
+ 			}
+-			if (this.curTeam.format.includes('champions')) {
++			if (/champions(?!terazmoves)/.test(this.curTeam.format)) {
+ 				this.curTeam.dex = Dex.mod('champions');
+ 			}
++			if (/^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format)) {
++				this.curTeam.dex = Dex.mod('gen9betterou');
++			}
+ 			this.save();
+ 			if (this.curTeam.gen === 5 && !Dex.loadedSpriteData['bw']) Dex.loadSpriteData('bw');
+ 			this.update();
+@@ -1900,7 +1909,7 @@
+ 			curSet.name = this.curSet.name || undefined;
+ 
+ 			// never preserve current set tera, even if smogon set used default
+-			if (this.curSet.gen === 9 && !this.curTeam.format.includes('champions')) {
++			if (this.curSet.gen === 9 && !/champions(?!terazmoves)/.test(this.curTeam.format)) {
+ 				curSet.teraType = sampleSet.teraType || species.requiredTeraType || species.types[0];
+ 			}
+ 
+@@ -2073,7 +2082,7 @@
+ 
+ 			var baseFormat = this.curTeam.format;
+ 			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
+-			var usesStatPoints = baseFormat.includes('champions');
++			var usesStatPoints = /champions(?!terazmoves)/.test(baseFormat);
+ 			var supportsEVs = !baseFormat.includes('letsgo');
+ 			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
+ 				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
+@@ -2363,7 +2372,7 @@
+ 
+ 			var baseFormat = this.curTeam.format;
+ 			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
+-			var usesStatPoints = baseFormat.includes('champions');
++			var usesStatPoints = /champions(?!terazmoves)/.test(baseFormat);
+ 			var supportsEVs = !baseFormat.includes('letsgo') && !usesStatPoints;
+ 			// var supportsAVs = !supportsEVs && baseFormat.endsWith('norestrictions');
+ 			var defaultEV = this.curTeam.gen <= 2 ? 252 : 0;
+@@ -2670,7 +2679,7 @@
+ 			var inputName = '';
+ 			inputName = e.currentTarget.name;
+ 			var val = Math.abs(parseInt(e.currentTarget.value, 10));
+-			var usesStatPoints = this.curTeam.format.includes('champions');
++			var usesStatPoints = /champions(?!terazmoves)/.test(this.curTeam.format);
+ 			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
+ 			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
+ 			var set = this.curSet;
+@@ -2793,7 +2802,7 @@
+ 			var val = +slider.value;
+ 			var originalVal = val;
+ 			var result = this.getStat(stat, set, val);
+-			var usesStatPoints = this.curTeam.format.includes('champions');
++			var usesStatPoints = /champions(?!terazmoves)/.test(this.curTeam.format);
+ 			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
+ 			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
+ 			var step = usesStatPoints ? 1 : 4;
+@@ -2895,10 +2904,10 @@
+ 		updateDetailsForm: function () {
+ 			var buf = '';
+ 			var set = this.curSet;
+-			var isChampions = this.curTeam.format.includes('champions');
++			var isChampions = /champions(?!terazmoves)/.test(this.curTeam.format);
+ 			var isLetsGo = this.curTeam.format.includes('letsgo');
+ 			var isBDSP = this.curTeam.format.includes('bdsp');
+-			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format) || this.curTeam.format.includes('twingambit');
+ 			var isHackmons = this.curTeam.format.includes('hackmons') || this.curTeam.format.endsWith('bh');
+ 			var species = this.curTeam.dex.species.get(set.species);
+ 			if (!set) return;
+@@ -3002,10 +3011,10 @@
+ 			var set = this.curSet;
+ 			if (!set) return;
+ 			var species = this.curTeam.dex.species.get(set.species);
+-			var isChampions = this.curTeam.format.includes('champions');
++			var isChampions = /champions(?!terazmoves)/.test(this.curTeam.format);
+ 			var isLetsGo = this.curTeam.format.includes('letsgo');
+ 			var isBDSP = this.curTeam.format.includes('bdsp');
+-			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex');
++			var isNatDex = this.curTeam.format.includes('nationaldex') || this.curTeam.format.includes('natdex') || /^gen9(multi)?b[ournpz]u$/.test(this.curTeam.format) || this.curTeam.format.includes('twingambit');
+ 
+ 			// level
+ 			var level = parseInt(this.$chart.find('input[name=level]').val(), 10);
+@@ -3526,7 +3535,7 @@
+ 			if (this.curTeam.format.includes('1v1') || this.curTeam.format.includes('categoryswap') ||
+ 				this.curTeam.format.includes('partnersincrime') || this.curTeam.format.includes('typesplit') ||
+ 				this.curTeam.format.includes('noholdsbarred') ||
+-				this.curTeam.format.includes('champions')) return;
++				/champions(?!terazmoves)/.test(this.curTeam.format)) return;
+ 			if (this.curTeam.format === 'gen7hiddentype') return;
+ 
+ 			var minAtk = true;
+@@ -3652,7 +3661,7 @@
+ 		// Stat calculator
+ 
+ 		getStat: function (stat, set, evOverride, natureOverride) {
+-			var usesStatPoints = this.curTeam.format.includes('champions');
++			var usesStatPoints = /champions(?!terazmoves)/.test(this.curTeam.format);
+ 			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
+ 			var supportsAVs = !supportsEVs;
+ 			if (!set) set = this.curSet;
+diff --git a/play.pokemonshowdown.com/src/oldclient/client.js b/play.pokemonshowdown.com/src/oldclient/client.js
+index 65c513d..c820359 100644
+--- a/play.pokemonshowdown.com/src/oldclient/client.js
++++ b/play.pokemonshowdown.com/src/oldclient/client.js
+@@ -239,6 +239,16 @@ function toId() {
+ 		 *     triggered if the login server did not return a response
+ 		 */
+ 		finishRename: function (name, assertion) {
++			if (Config.betterOUNoLogin && (!assertion || /^bous?:/.test(assertion))) {
++				// no login server: the name is claimed directly, with the
++				// password (if the name is protected) as the token
++				try {
++					localStorage.setItem('showdown_betterou_name', name);
++				} catch (e) {}
++				app.trigger('loggedin');
++				app.send('/trn ' + name + ',0,' + (assertion || ''));
++				return;
++			}
+ 			if (assertion.slice(0, 14).toLowerCase() === '<!doctype html') {
+ 				// some sort of MitM proxy; ignore it
+ 				var endIndex = assertion.indexOf('>');
+@@ -301,6 +311,11 @@ function toId() {
+ 		},
+ 		passwordRename: function (name, password, special) {
+ 			var self = this;
++			if (Config.betterOUNoLogin) {
++				// the Better OU server checks the password itself
++				this.finishRename(name, 'bou:' + password);
++				return;
++			}
+ 			$.post(this.getActionPHP(), {
+ 				act: 'login',
+ 				name: name,
+@@ -369,6 +384,15 @@ function toId() {
+ 		 * Log out from the server (but remain connected as a guest).
+ 		 */
+ 		logout: function () {
++			if (Config.betterOUNoLogin) {
++				// forget this device: the password will be asked again
++				try {
++					var session = JSON.parse(localStorage.getItem('showdown_betterou_session') || 'null');
++					if (session && session.userid && session.key) app.send('/bouforget ' + session.userid + ',' + session.key);
++					localStorage.removeItem('showdown_betterou_name');
++					localStorage.removeItem('showdown_betterou_session');
++				} catch (e) {}
++			}
+ 			$.post(this.getActionPHP(), {
+ 				act: 'logout',
+ 				userid: this.get('userid')
+@@ -1191,6 +1215,11 @@ function toId() {
+ 				break;
+ 
+ 			case 'nametaken':
++				if (Config.betterOUNoLogin && (parts[2] || '').indexOf('password:') === 0) {
++					// Better OU: this name is protected by a password
++					app.addPopup(LoginPasswordPopup, { username: parts[1] || '', error: parts.slice(2).join('|').slice(9) });
++					break;
++				}
+ 				app.addPopup(LoginPopup, { name: parts[1] || '', error: parts[2] || '' });
+ 				break;
+ 
+diff --git a/play.pokemonshowdown.com/src/oldclient/storage.js b/play.pokemonshowdown.com/src/oldclient/storage.js
+index 2c3f9ba..17bbab8 100644
+--- a/play.pokemonshowdown.com/src/oldclient/storage.js
++++ b/play.pokemonshowdown.com/src/oldclient/storage.js
+@@ -516,6 +516,42 @@ Storage.initTestClient = function () {
+ 		sid = POKEMON_SHOWDOWN_TESTCLIENT_KEY.replace(/\%2C/g, ',');
+ 	}
+ 
++	if (!sid && Config.betterOUNoLogin) {
++		// Better OU server (--no-security): no login server, so no popups.
++		// Names are claimed directly with `/trn NAME,0,` (see finishRename).
++		// a password login gives a "remember me" key, used instead of the password
++		var sessionAssertion = function (userid) {
++			try {
++				var session = JSON.parse(localStorage.getItem('showdown_betterou_session') || 'null');
++				if (session && session.key && session.userid === userid) return 'bous:' + session.key;
++			} catch (e) {}
++			return '';
++		};
++		var fakeLoginServer = function (uri, data, callback) {
++			if (typeof uri !== 'string' || uri.indexOf('action.php') < 0 || !callback || !data) return;
++			if (data.act === 'upkeep') {
++				var name = '';
++				try {
++					name = localStorage.getItem('showdown_betterou_name') || '';
++				} catch (e) {}
++				callback(']' + JSON.stringify(name ? { username: name, assertion: sessionAssertion(toUserid(name)) } : {}));
++			} else if (data.act === 'getassertion') {
++				callback(sessionAssertion(data.userid));
++			}
++		};
++		Storage.whenAppLoaded(function (app) {
++			app.on('response:betterousession', function (session) {
++				try {
++					localStorage.setItem('showdown_betterou_session', JSON.stringify(session));
++				} catch (e) {}
++			});
++			$.get = function (uri, data, callback) { fakeLoginServer(uri, data, callback); };
++			$.post = function (uri, data, callback) { fakeLoginServer(uri, data, callback); };
++			Storage.whenPrefsLoaded.load();
++		});
++		return;
++	}
++
+ 	Storage.whenAppLoaded(function (app) {
+ 		var get = $.get;
+ 		$.get = function (uri, data, callback, type) {
+diff --git a/play.pokemonshowdown.com/testclient-old.html b/play.pokemonshowdown.com/testclient-old.html
+index 024df44..86f54ec 100644
+--- a/play.pokemonshowdown.com/testclient-old.html
++++ b/play.pokemonshowdown.com/testclient-old.html
+@@ -12,7 +12,7 @@
+ 		<link rel="stylesheet" href="style/font-awesome.css" />
+ 		<meta name="robots" content="noindex" />
+ 		<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+-		<script src="https://play.pokemonshowdown.com/config/config.js"></script>
++		<script src="config/config.js"></script>
+ 		<script>
+ 			function loadRemoteData(src) {
+ 				var scriptEl = document.createElement('script');
+@@ -20,6 +20,7 @@
+ 				document.head.appendChild(scriptEl);
+ 			}
+ 			Config.testclient = true;
++			Config.betterOUNoLogin = true; // Better OU server: no login server
+ 			(function() {
+ 				if (location.search !== '') {
+ 					var m = /\?~~(([^:\/]*)(:[0-9]*)?)/.exec(location.search);
+@@ -32,6 +33,14 @@
+ 					} else {
+ 						alert('Unrecognised query string syntax: ' + location.search);
+ 					}
++				} else if (location.protocol !== 'file:') {
++					// Better OU: the game server is on the same address as this page
++					var port = parseInt(location.port, 10) || (location.protocol === 'https:' ? 443 : 80);
++					Config.server = {
++						id: location.hostname + ':' + port,
++						host: location.hostname,
++						port: port
++					};
+ 				}
+ 			})();
+ 		</script>

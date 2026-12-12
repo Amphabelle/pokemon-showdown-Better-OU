@@ -1630,6 +1630,9 @@ export class TeamValidator {
 		const item = dex.items.get(set.item);
 		const species = dex.species.get(set.species);
 
+		// Better OU: some battle-only formes can start the battle as themselves
+		if ((species as any).betterOUPlayable) return [];
+
 		if (species.name === 'Necrozma-Ultra') {
 			const whichMoves = (set.moves.map(toID).includes('sunsteelstrike' as ID) ? 1 : 0) +
 				(set.moves.map(toID).includes('moongeistbeam' as ID) ? 2 : 0);

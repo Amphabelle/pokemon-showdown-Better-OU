@@ -49,6 +49,7 @@ import { Utils, type ProcessManager } from '../lib';
 import {
 	Auth, GlobalAuth, PLAYER_SYMBOL, HOST_SYMBOL, type RoomPermission, type GlobalPermission,
 } from './user-groups';
+import * as BetterOUAccounts from './better-ou-accounts';
 
 const MINUTES = 60 * 1000;
 const IDLE_TIMER = 60 * MINUTES;
@@ -640,6 +641,17 @@ export class User extends Chat.MessageContext {
 		}
 	}
 	async validateToken(token: string, name: string, userid: ID, connection: Connection) {
+		if (Config.noguestsecurity) {
+			// Better OU: password-protected names (server/better-ou-accounts.ts)
+			const userType = await BetterOUAccounts.validate(
+				token, name, userid, connection?.ip || this.latestIp, msg => this.send(msg)
+			);
+			if (userType === '1' && Users.isTrusted(userid)) {
+				this.send(`|nametaken|${name}|Ce pseudo est réservé au staff.`);
+				return null;
+			}
+			if (userType !== undefined) return userType;
+		}
 		if (!token && Config.noguestsecurity) {
 			if (Users.isTrusted(userid)) {
 				this.send(`|nametaken|${name}|You need an authentication token to log in as a trusted user.`);

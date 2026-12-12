@@ -1881,9 +1881,11 @@ export class GlobalRoomState {
 		const devRoom = Rooms.get('development');
 		if (devRoom) {
 			devRoom.add(crashMessage).update();
+		} else if (Rooms.get('staff')) {
+			// Better OU: crash reports go to the staff room only, not to every player in the Lobby
+			Rooms.get('staff')!.add(crashMessage).update();
 		} else {
 			Rooms.lobby?.add(crashMessage).update();
-			Rooms.get('staff')?.add(crashMessage).update();
 		}
 		if (privateCrashMessage) {
 			upperStaffRoom!.add(privateCrashMessage).update();

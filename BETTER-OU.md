@@ -1,0 +1,110 @@
+# Better OU (B.O.U.)
+
+Ce fork ajoute le format **[Gen 9] BOU** (Better OU, avec ses tiers inférieurs BUU, BRU, BNU, BPU et BZU) : National Dex où chaque Pokémon reçoit de nouveaux talents et capacités, d'après le [B.O.U. File](https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit).
+
+## Ce qui est implémenté
+
+| Règle de la feuille | Où |
+| --- | --- |
+| Nouveaux talents, capacités et « Legacy » de l'onglet *Tiering & Boosts* | `data/mods/betterou/boosts.ts` (généré), appliqué par `data/mods/betterou/scripts.ts` |
+| Capacités données à tous (Hidden Power, Return, Frustration, Protect, Rest, Substitute, Toxic, Facade, Sleep Talk, Tera Blast, Natural Gift) | `scripts.ts` |
+| Tous les Pokémon qui apprennent Hail apprennent Snowscape | `scripts.ts` |
+| Legacy : Pokémon, capacités, talents et objets « Past / Future / Unobtainable / LGPE / Legends » autorisés, incompatibilités d'event supprimées | `scripts.ts` |
+| Les Méga gardent leur talent officiel, leurs boosts vont à la forme de base | générateur |
+| Cases ❌ : capacité interdite pour ce Pokémon (ou sa Méga si elle tient la Méga-Gemme) | `config/formats.ts` (`onValidateSet`) |
+| Dry Pass : Baton Pass ne transmet rien | `data/mods/betterou/moves.ts` |
+| Banlist et clauses de l'onglet *Banlist*, unban de l'Eevium Z | `config/formats.ts` |
+| Better UU / RU / NU / PU / ZU : mêmes règles, avec les tiers B.O.U. supérieurs (et leurs BL) bannis | `config/formats.ts` |
+| Teambuilder qui affiche les changements | `client/` (patch de l'interface) |
+
+## Mise à jour automatique depuis la feuille
+
+Le serveur vérifie la feuille toutes les 10 minutes. Si l'onglet *Tiering & Boosts* a changé, il régénère le mod, se recompile et recharge les formats **sans redémarrer** : les combats en cours continuent, les nouveaux utilisent les nouvelles données. Un admin peut forcer la vérification avec `/betterousync`.
+
+Réglages dans `config/config.js` (tous facultatifs) :
+
+```js
+exports.betterousync = {
+	sheet: 'https://docs.google.com/spreadsheets/d/.../edit', // une autre copie de la feuille (par défaut : celle du B.O.U.)
+	intervalMinutes: 10, // 0 pour désactiver
+	clientPath: '/home/ubuntu/pokemon-showdown-client', // pour mettre aussi à jour le Teambuilder
+};
+```
+
+La feuille doit être partagée en « Tous les utilisateurs disposant du lien : Lecteur ».
+
+## Mettre à jour à la main après un changement de la feuille
+
+```
+node build
+node tools/better-ou/sync-sheet.js
+node build
+```
+
+Le script télécharge l'onglet *Tiering & Boosts*, régénère `boosts.ts` et liste les cases qu'il n'a pas pu reconnaître.
+Si le téléchargement échoue, exporte l'onglet en CSV (Fichier > Télécharger > CSV) et lance `node tools/better-ou/sync-sheet.js chemin/vers/le.csv`.
+
+La banlist (onglet Banlist : Pokémon, objets, « X on every Pokémon ») est synchronisée automatiquement comme le reste. Les « -X » de la Challenge Command (onglet Rules) sont aussi bannis. Les clauses restent réglées dans `config/formats.ts`, alignées sur la Challenge Command.
+
+## Héberger le serveur gratuitement
+
+Les versions sont compilées par GitHub (workflow « Better OU build ») et le serveur télécharge le résultat : les mises à jour prennent une à deux minutes même sur une petite VM. Tout est automatisé par `tools/better-ou/install-server.sh` : swap, Node.js 22, serveur (synchronisé avec la feuille toutes les 10 minutes), Teambuilder Better OU, HTTPS gratuit (Let's Encrypt via Caddy) sur `https://IP-AVEC-TIRETS.sslip.io/`, pare-feu du système, réglages mémoire pour les petites VM, et services qui redémarrent tout seuls. Le script marche sur Ubuntu/Debian, x86 ou ARM, lancé en SSH ou comme script de démarrage de la VM.
+
+Commande (dans le terminal SSH de la VM) :
+```
+curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/install-server.sh | bash
+```
+Options : `DOMAIN=bou.mondomaine.fr` pour un vrai nom de domaine, `NO_HTTPS=1` pour rester en http sur le port 80 (à mettre devant `bash`, par ex. `... | DOMAIN=bou.mondomaine.fr bash`).
+
+### Oracle Cloud Always Free (recommandé : plus de mémoire)
+
+1. *Compute > Instances > Create instance* : image **Canonical Ubuntu 24.04**, shape **VM.Standard.A1.Flex** (Ampere, 1 OCPU / 6 Go suffisent), adresse IPv4 publique attribuée, télécharge la clé SSH.
+2. Toujours dans le formulaire : *Show advanced options > Management > Initialization script*, choisis *Paste cloud-init script* et colle :
+   ```
+   #!/bin/bash
+   curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/install-server.sh | bash
+   ```
+3. Crée l'instance, puis dans *Networking > Virtual cloud networks > (ton VCN) > Security Lists > Default Security List*, ajoute deux règles d'entrée : source `0.0.0.0/0`, TCP, ports **80** et **443**.
+4. Attends 30 à 60 minutes (journal : `/var/log/better-ou-install.log` sur la VM), puis ouvre `https://IP-AVEC-TIRETS.sslip.io/` (ex. `https://141-147-10-20.sslip.io/`).
+
+### Google Cloud (e2-micro gratuite)
+
+1. VM **e2-micro** dans **us-central1** (ou us-west1 / us-east1), image Ubuntu 24.04 LTS x86/64 ou Debian, **disque persistant standard de 30 Go**, trafic HTTP et HTTPS autorisés. L'estimation de prix affichée n'inclut pas la remise gratuite.
+2. Le script peut être collé dans *Gestion > Automatisation > Script de démarrage* à la création, ou lancé ensuite par le bouton **SSH**.
+3. Avec 1 Go de RAM, le serveur tourne avec seulement 3 processus (réglé automatiquement).
+
+### Ensuite
+
+- Choisir son pseudo : `/trn TonPseudo,0,` dans le chat.
+- Mises à jour automatiques : toutes les 15 minutes, le serveur vérifie la branche `better-ou` sur GitHub et installe tout seul la nouvelle version (timer `better-ou-update`, journal : `journalctl -u better-ou-update`).
+- Mise à jour rapide du serveur (sans recompiler l'interface) : `curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/update-server.sh | bash`
+- Journaux : `journalctl -u better-ou -f`.
+- Comme le serveur tourne sans la connexion officielle (`--no-security`), les pseudos ne sont pas protégés : ne donne pas de rang dans `config/usergroups.csv`.
+- `tools/better-ou/enable-https.sh` ajoute le HTTPS à une ancienne installation qui ne l'avait pas.
+
+Note : Oracle peut récupérer une instance gratuite jugée inactive (CPU, réseau et mémoire sous 20 % pendant 7 jours).
+
+## Autres formats
+
+- **[Gen 9] National Dex Champions [Tera + ZMoves]** (Tournament Tiers) : National Dex classique, mais la Téracristallisation est autorisée en plus des Méga-Évolutions et des capacités Z. Un Pokémon qui tient une Méga-Gemme ou un Cristal Z ne peut pas téracristalliser.
+- **[Gen 9] Twin Gambit** (Tournament Tiers) : 2 contre 2 à 4 joueurs avec les 6 Pokémon de chaque équipe, National Dex avec Téracristallisation, capacités Z et Méga-Évolutions (sans les changements du BOU). Règles : Sleep Moves Clause, Baton Pass Stat Clause, Species Reveal Clause, No Freeze Mod, Tera Type Preview, Terapagos Terastallization Clause ; bannis : ND Uber, ND AG, Berserk Gene, Arena Trap, Booster Energy, Last Respects, Hidden Power, King's Rock, Moody, Shadow Tag, Quick Claw, Shed Tail, Razor Fang, Assist, Dynamic Punch, Zippy Zap, Terrain Extender, Damp Rock, Light Clay. Pour lancer un match : défie un joueur dans ce format, puis dans la salle du combat tape `/addplayer Pseudo, p3` (ton coéquipier) et `/addplayer Pseudo, p4` (le coéquipier adverse).
+
+Dans le BOU (et ses tiers inférieurs), les attaques ont les propriétés de Pokémon Champions (précision, puissance, effets, PP plafonnés à 20), par exemple Make It Rain : 95 % de précision et -2 en Attaque Spéciale.
+
+## Pseudos protégés et admins
+
+Le serveur tourne sans le serveur de connexion officiel (`--no-security`), donc il gère ses propres mots de passe (`server/better-ou-accounts.ts`, stockés hachés dans `config/better-ou-accounts.json`, que les mises à jour ne touchent pas).
+
+- `/register MOTDEPASSE` : protège le pseudo qu'on utilise (6 caractères minimum). Ensuite, choisir ce pseudo ouvre une fenêtre qui demande le mot de passe.
+- Le site se souvient de la connexion (une clé gardée 60 jours dans le navigateur, pas le mot de passe lui-même). Cliquer sur *Log out* efface cette clé : le mot de passe sera redemandé.
+- `/changepassword ANCIEN, NOUVEAU` : change son mot de passe (les autres appareils devront le retaper).
+- `/resetpassword PSEUDO` (admin ~) : supprime le mot de passe d'un pseudo (en cas d'oubli).
+- Seuls les pseudos protégés comptent comme « enregistrés » : les rangs globaux (~ & @ % +) ne s'appliquent qu'à eux, et un pseudo du staff sans mot de passe est refusé.
+
+Premier admin, depuis le terminal SSH du serveur (sans redémarrage) :
+
+```
+cd ~/pokemon-showdown-Better-OU && bash tools/better-ou/make-admin.sh PSEUDO
+```
+
+Ensuite, un admin peut nommer les autres directement sur le site avec `/globalpromote PSEUDO, ~` (ou `&`, `@`, `%`, `+`), toujours pour des pseudos déjà protégés.

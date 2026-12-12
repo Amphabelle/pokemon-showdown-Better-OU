@@ -17,7 +17,157 @@ New sections will be added to the bottom of the specified column.
 The column value will be ignored for repeat sections.
 */
 
+import {
+	Tiers as BetterOUTiers, Megas as BetterOUMegas, PlayableFormeBaseBans as BetterOUBaseBans,
+	Banlist as BetterOUBanlist,
+} from '../data/mods/betterou/boosts';
+
+// Same clauses as the mandatory challenge command of the sheet's Rules tab
+const BETTER_OU_RULESET = [
+	'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod', 'No Freeze Mod',
+	'Baton Pass Stat Clause', 'Species Reveal Clause', '!! EV Limit = 508',
+	'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
+];
+
+/** Everything the rules above already ban (banning it twice is an error) */
+function rulesetBans(ruleset: string[], seen = new Set<string>()): Set<string> {
+	const { Rulesets } = require('../data/rulesets');
+	const bans = new Set<string>();
+	for (const rule of ruleset) {
+		if (/^[!+*-]/.test(rule) || rule.includes('=')) continue;
+		const id = rule.toLowerCase().replace(/[^a-z0-9]+/g, '');
+		if (seen.has(id) || !Rulesets[id]) continue;
+		seen.add(id);
+		for (const ban of Rulesets[id].banlist || []) bans.add(ban.toLowerCase().replace(/[^a-z0-9]+/g, ''));
+		for (const ban of rulesetBans(Rulesets[id].ruleset || [], seen)) bans.add(ban);
+	}
+	return bans;
+}
+
+/** Better OU banlist: Banlist tab of the B.O.U. sheet (kept in sync by tools/better-ou/sync-sheet.js) */
+const BETTER_OU_BANLIST: string[] = (() => {
+	const alreadyBanned = rulesetBans(BETTER_OU_RULESET);
+	return BetterOUBanlist.filter(ban => !alreadyBanned.has(ban.toLowerCase().replace(/[^a-z0-9]+/g, '')));
+})();
+
+/**
+ * Better OU lower tiers: bans every Pokémon from the given B.O.U. tiers.
+ * A Pokémon whose Mega Evolution is in an allowed tier stays legal, but only
+ * while holding that Mega Stone (e.g. Clefable-Mega is BNU while Clefable is BRU).
+ */
+function betterOUTier(name: string, desc: string, bannedTiers: string[]): import('../sim/dex-formats').FormatData {
+	const isAllowed = (id: string) => !bannedTiers.includes(BetterOUTiers[id]);
+	const megaOnly: { [id: string]: string[] } = {};
+	const banlist: string[] = [];
+	for (const id in BetterOUTiers) {
+		if (isAllowed(id)) continue;
+		const allowedMegas = (BetterOUMegas[id] || []).filter(isAllowed);
+		if (allowedMegas.length) {
+			megaOnly[id] = allowedMegas;
+		} else if (BetterOUBaseBans[id]) {
+			// "Aegislash" would also ban Aegislash-Blade, which has its own tier
+			banlist.push(...BetterOUBaseBans[id].filter(ban => !BETTER_OU_BANLIST.includes(ban)));
+		} else {
+			banlist.push(id);
+		}
+	}
+	return {
+		name,
+		desc,
+		mod: 'betterou',
+		ruleset: ['[Gen 9] BOU'],
+		banlist,
+		onValidateSet(set) {
+			const species = this.dex.species.get(set.species);
+			const allowedMegas = megaOnly[species.id];
+			if (!allowedMegas) return;
+			const item = this.dex.items.get(set.item);
+			const mega = item.megaStone?.[species.name];
+			if (mega && allowedMegas.includes(this.toID(mega))) return;
+			const megaNames = allowedMegas.map(id => this.dex.species.get(id).name).join(' / ');
+			return [`${species.name} is only allowed in ${name} as ${megaNames}: it must hold its Mega Stone.`];
+		},
+	};
+}
+
 export const Formats: import('../sim/dex-formats').FormatList = [
+
+	// Better OU
+	///////////////////////////////////////////////////////////////////
+
+	{
+		section: "Better OU",
+	},
+	{
+		name: "[Gen 9] BOU",
+		desc: `National Dex where every Pok&eacute;mon gets new abilities and moves related to its design, Pok&eacute;dex entries and lore.`,
+		threads: [
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit">B.O.U. File (changes, tiers, banlist)</a>`,
+			`&bullet; <a href="https://discord.gg/laclaque">B.O.U. Discord</a>`,
+		],
+		mod: 'betterou',
+		ruleset: BETTER_OU_RULESET,
+		banlist: BETTER_OU_BANLIST,
+		unbanlist: ['Eevium Z', 'Light of Ruin'],
+		onValidateSet(set) {
+			// Moves marked with a cross on the sheet: forbidden for that Pokémon (or its Mega)
+			const { BannedMoves } = require('../data/mods/betterou/boosts');
+			const species = this.dex.species.get(set.species);
+			const item = this.dex.items.get(set.item);
+			const ids = [species.id];
+			if (item.megaStone) {
+				for (const mega of Object.values(item.megaStone)) ids.push(this.dex.species.get(mega).id);
+			}
+			const problems: string[] = [];
+			for (const id of ids) {
+				for (const moveid of (BannedMoves[id] || []) as string[]) {
+					if (set.moves.some(m => this.toID(m) === moveid)) {
+						problems.push(`${this.dex.species.get(id).name} can't use ${this.dex.moves.get(moveid).name} in BOU.`);
+					}
+				}
+			}
+			return problems;
+		},
+	},
+	betterOUTier("[Gen 9] BUU", `BOU with Pok&eacute;mon from BOU and BUUBL banned.`, ['BOU', 'BUUBL']),
+	betterOUTier("[Gen 9] BRU", `BOU with Pok&eacute;mon from BUU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL']),
+	betterOUTier("[Gen 9] BNU", `BOU with Pok&eacute;mon from BRU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL']),
+	betterOUTier("[Gen 9] BPU", `BOU with Pok&eacute;mon from BNU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL']),
+	betterOUTier("[Gen 9] BZU", `BOU with Pok&eacute;mon from BPU and above banned.`,
+		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL']),
+
+	// Tournament Tiers
+	///////////////////////////////////////////////////////////////////
+
+	{
+		section: "Tournament Tiers",
+	},
+	{
+		name: "[Gen 9] National Dex Champions [Tera + ZMoves]",
+		desc: `National Dex where Terastallization is allowed alongside Z-Moves and Mega Evolution. ` +
+			`A Pok&eacute;mon holding a Mega Stone or a Z-Crystal can't Terastallize.`,
+		mod: 'gen9',
+		ruleset: ['[Gen 9] National Dex', '!Terastal Clause'],
+	},
+	{
+		name: "[Gen 9] Twin Gambit",
+		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with Terastallization, Z-Moves and Mega Evolution.`,
+		mod: 'gen9',
+		gameType: 'multi',
+		tournamentShow: false,
+		ruleset: [
+			'Standard NatDex', 'Sleep Moves Clause', 'Baton Pass Stat Clause', 'Species Reveal Clause', 'No Freeze Mod',
+			'Tera Type Preview', 'Terapagos Terastallization Clause',
+		],
+		banlist: [
+			'ND Uber', 'ND AG', 'Berserk Gene', 'Arena Trap', 'Booster Energy', 'Last Respects', 'Hidden Power',
+			'King\'s Rock', 'Moody', 'Shadow Tag', 'Quick Claw', 'Shed Tail', 'Razor Fang', 'Assist', 'Dynamic Punch',
+			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay',
+		],
+	},
 
 	// Featured Tiers
 	///////////////////////////////////////////////////////////////////
