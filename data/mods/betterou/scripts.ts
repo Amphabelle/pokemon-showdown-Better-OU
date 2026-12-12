@@ -1,4 +1,4 @@
-import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, Tiers } from './boosts';
+import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, PlayableFormes, Tiers } from './boosts';
 
 /** Moves every Pokémon can learn in Better OU */
 const UNIVERSAL_MOVES = [
@@ -49,6 +49,39 @@ export const Scripts: ModdedBattleScriptsData = {
 				formatsData.tier = Tiers[id] as any;
 				formatsData.natDexTier = Tiers[id] as any;
 			}
+		}
+
+		// Battle-only formes with their own row on the sheet (Aegislash-Blade, Darmanitan-Zen...) can start the battle
+		// as themselves: they get their own tier, abilities (below) and a movepool starting from their base forme's
+		for (const id of PlayableFormes) {
+			const data = this.data.Pokedex[id];
+			if (!data?.battleOnly) continue;
+			(this.modData('Pokedex', id) as any).betterOUPlayable = true;
+			if (!this.data.FormatsData[id]) this.data.FormatsData[id] = {};
+			const formatsData = this.modData('FormatsData', id);
+			const tier = Tiers[id] && Tiers[id] !== 'Untiered' ? Tiers[id] : '(PU)';
+			formatsData.tier = tier as any;
+			formatsData.natDexTier = tier as any;
+			formatsData.isNonstandard = null;
+
+			const learnset: { [move: string]: any[] } = { ...this.data.Learnsets[id]?.learnset };
+			const queue = [this.toID(Array.isArray(data.battleOnly) ? data.battleOnly[0] : data.battleOnly)];
+			const seen = new Set<string>();
+			while (queue.length) {
+				const parentId = queue.shift()!;
+				if (!parentId || seen.has(parentId)) continue;
+				seen.add(parentId);
+				const parent: any = this.data.Pokedex[parentId];
+				const parentLearnset: { [move: string]: any[] } | undefined = this.data.Learnsets[parentId]?.learnset;
+				for (const move in parentLearnset || {}) {
+					if (!learnset[move]) learnset[move] = [...parentLearnset![move]];
+				}
+				if (!parent) continue;
+				if (parent.changesFrom) queue.push(this.toID(parent.changesFrom));
+				else if (!parentLearnset && parent.baseSpecies !== parent.name) queue.push(this.toID(parent.baseSpecies));
+				if (parent.prevo) queue.push(this.toID(parent.prevo));
+			}
+			this.data.Learnsets[id] = { ...this.data.Learnsets[id], learnset };
 		}
 
 		// Moves given to everyone

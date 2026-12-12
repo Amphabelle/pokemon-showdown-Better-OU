@@ -12,10 +12,10 @@ index 6fb680a..84c8046 100755
  case 'indexes':
 diff --git a/build-tools/build-betterou b/build-tools/build-betterou
 new file mode 100644
-index 0000000..541266e
+index 0000000..afb580a
 --- /dev/null
 +++ b/build-tools/build-betterou
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,135 @@
 +#!/usr/bin/env node
 +/**
 + * Better OU: adds the `gen9betterou` teambuilder table, built from the
@@ -82,7 +82,8 @@ index 0000000..541266e
 +	else if (!BOU_TIERS.includes(tier) && !['NFE', 'LC', 'Illegal', 'CAP', 'CAP NFE', 'CAP LC'].includes(tier)) tier = 'Untiered';
 +	table.overrideTier[id] = tier;
 +
-+	if (species.forme && (
++	// Battle-only formes with their own row on the sheet are selectable (Aegislash-Blade, Darmanitan-Zen...)
++	if (!species.betterOUPlayable && species.forme && (
 +		['Aegislash', 'Castform', 'Cherrim', 'Cramorant', 'Eiscue', 'Meloetta', 'Mimikyu', 'Minior', 'Morpeko',
 +			'Wishiwashi'].includes(species.baseSpecies) ||
 +		species.forme.includes('Totem') || species.forme.includes('Zen') ||

@@ -17,7 +17,28 @@ New sections will be added to the bottom of the specified column.
 The column value will be ignored for repeat sections.
 */
 
-import { Tiers as BetterOUTiers, Megas as BetterOUMegas } from '../data/mods/betterou/boosts';
+import {
+	Tiers as BetterOUTiers, Megas as BetterOUMegas, PlayableFormeBaseBans as BetterOUBaseBans,
+} from '../data/mods/betterou/boosts';
+
+/** Better OU banlist (Banlist tab of the B.O.U. sheet) */
+const BETTER_OU_BANLIST = [
+	// Banned Pokémon ("-Base": the other formes are not banned)
+	'Arceus', 'Blaziken-Mega', 'Calyrex-Ice', 'Calyrex-Shadow', 'Darmanitan-Galar', 'Deoxys-Base', 'Deoxys-Attack',
+	'Dialga-Base', 'Dracovish', 'Espathra', 'Eternatus', 'Eternatus-Eternamax', 'Flutter Mane', 'Gengar-Mega',
+	'Giratina', 'Giratina-Origin', 'Groudon', 'Groudon-Primal', 'Ho-Oh', 'Koraidon', 'Kyogre', 'Kyogre-Primal',
+	'Kyurem-White', 'Lucario-Mega', 'Lucario-Mega-Z', 'Lugia', 'Lunala', 'Magearna', 'Magearna-Mega', 'Marshadow',
+	'Metagross-Mega', 'Mewtwo', 'Mewtwo-Mega-X', 'Mewtwo-Mega-Y', 'Miraidon', 'Necrozma-Dawn-Wings',
+	'Necrozma-Dusk-Mane', 'Necrozma-Ultra', 'Palkia', 'Palkia-Origin', 'Rayquaza', 'Rayquaza-Mega', 'Reshiram',
+	'Salamence-Mega', 'Shaymin-Sky', 'Shedinja', 'Solgaleo', 'Spectrier', 'Terapagos-Stellar', 'Xerneas',
+	'Yveltal', 'Zacian', 'Zacian-Crowned', 'Zekrom', 'Zygarde-Complete', 'Zygarde-Complete-Mega',
+	// Banned items
+	'Berserk Gene', 'Damp Rock', 'King\'s Rock', 'Light Clay', 'Quick Claw',
+	'Razor Fang', 'Terrain Extender',
+	// Banned on every Pokémon (Bright Powder, Lax Incense, Sand Veil, Snow Cloak: Evasion Clause)
+	'Arena Trap', 'Assist', 'Dynamic Punch', 'Electrify', 'Last Respects', 'Moody', 'Power Construct',
+	'Shadow Tag', 'Shed Tail', 'Teraform Zero', 'Zippy Zap',
+];
 
 /**
  * Better OU lower tiers: bans every Pokémon from the given B.O.U. tiers.
@@ -33,6 +54,9 @@ function betterOUTier(name: string, desc: string, bannedTiers: string[]): import
 		const allowedMegas = (BetterOUMegas[id] || []).filter(isAllowed);
 		if (allowedMegas.length) {
 			megaOnly[id] = allowedMegas;
+		} else if (BetterOUBaseBans[id]) {
+			// "Aegislash" would also ban Aegislash-Blade, which has its own tier
+			banlist.push(...BetterOUBaseBans[id].filter(ban => !BETTER_OU_BANLIST.includes(ban)));
 		} else {
 			banlist.push(id);
 		}
@@ -76,23 +100,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod',
 			'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
 		],
-		banlist: [
-			// Banned Pokémon ("-Base": the other formes are not banned)
-			'Arceus', 'Blaziken-Mega', 'Calyrex-Ice', 'Calyrex-Shadow', 'Darmanitan-Galar', 'Deoxys-Base', 'Deoxys-Attack',
-			'Dialga-Base', 'Dracovish', 'Espathra', 'Eternatus', 'Eternatus-Eternamax', 'Flutter Mane', 'Gengar-Mega',
-			'Giratina', 'Giratina-Origin', 'Groudon', 'Groudon-Primal', 'Ho-Oh', 'Koraidon', 'Kyogre', 'Kyogre-Primal',
-			'Kyurem-White', 'Lucario-Mega', 'Lucario-Mega-Z', 'Lugia', 'Lunala', 'Magearna', 'Magearna-Mega', 'Marshadow',
-			'Metagross-Mega', 'Mewtwo', 'Mewtwo-Mega-X', 'Mewtwo-Mega-Y', 'Miraidon', 'Necrozma-Dawn-Wings',
-			'Necrozma-Dusk-Mane', 'Necrozma-Ultra', 'Palkia', 'Palkia-Origin', 'Rayquaza', 'Rayquaza-Mega', 'Reshiram',
-			'Salamence-Mega', 'Shaymin-Sky', 'Shedinja', 'Solgaleo', 'Spectrier', 'Terapagos-Stellar', 'Xerneas',
-			'Yveltal', 'Zacian', 'Zacian-Crowned', 'Zekrom', 'Zygarde-Complete', 'Zygarde-Complete-Mega',
-			// Banned items
-			'Berserk Gene', 'Damp Rock', 'King\'s Rock', 'Light Clay', 'Quick Claw',
-			'Razor Fang', 'Terrain Extender',
-			// Banned on every Pokémon (Bright Powder, Lax Incense, Sand Veil, Snow Cloak: Evasion Clause)
-			'Arena Trap', 'Assist', 'Dynamic Punch', 'Electrify', 'Last Respects', 'Moody', 'Power Construct',
-			'Shadow Tag', 'Shed Tail', 'Teraform Zero', 'Zippy Zap',
-		],
+		banlist: BETTER_OU_BANLIST,
 		unbanlist: ['Eevium Z', 'Light of Ruin'],
 		onValidateSet(set) {
 			// Moves marked with a cross on the sheet: forbidden for that Pokémon (or its Mega)

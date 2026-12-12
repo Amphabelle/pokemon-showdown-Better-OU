@@ -88,8 +88,11 @@ async function main() {
 
 	const learnsetOf = id => Dex.data.Learnsets[id]?.learnset;
 	/** Where moves given to `species` must be stored */
+	/** Battle-only formes with their own row (Aegislash-Blade, Darmanitan-Zen...) can start the battle as themselves */
+	const isPlayableForme = species => !!species.battleOnly && !species.isMega && !species.isPrimal;
 	function moveTarget(species) {
 		let s = species;
+		if (isPlayableForme(s)) return s.id;
 		if (s.battleOnly) s = Dex.species.get(Array.isArray(s.battleOnly) ? s.battleOnly[0] : s.battleOnly);
 		if (learnsetOf(s.id) || s.changesFrom || !s.forme) return s.id;
 		return Dex.species.get(s.baseSpecies).id;
@@ -100,6 +103,7 @@ async function main() {
 	const bannedMoves = {}; // speciesid -> move ids (❌ entries)
 	const bannedAbilities = {}; // speciesid -> ability names (❌ entries)
 	const tiers = {}; // speciesid -> tier
+	const playableFormes = []; // battle-only formes that become normal, selectable Pokémon
 	const warnings = [];
 	const add = (obj, key, val) => {
 		if (!obj[key]) obj[key] = [];
@@ -117,7 +121,8 @@ async function main() {
 		const tier = (r[COL_TIER] || '').trim();
 		if (tier) tiers[species.id] = tier;
 		const isMegaLike = species.isMega || species.isPrimal;
-		const abilityTarget = species.battleOnly ?
+		if (isPlayableForme(species) && !playableFormes.includes(species.id)) playableFormes.push(species.id);
+		const abilityTarget = species.battleOnly && !isPlayableForme(species) ?
 			Dex.species.get(Array.isArray(species.battleOnly) ? species.battleOnly[0] : species.battleOnly).id :
 			species.id;
 
@@ -166,6 +171,16 @@ async function main() {
 		add(megas, baseId, species.id);
 	}
 
+	const baseBans = {};
+	for (const id of playableFormes) {
+		const base = Dex.species.get(Dex.species.get(id).baseSpecies);
+		if (baseBans[base.id]) continue;
+		baseBans[base.id] = [`${base.name}-Base`, ...(base.otherFormes || []).filter(name => {
+			const forme = Dex.species.get(name);
+			return forme.exists && !forme.battleOnly && !tiers[forme.id];
+		})];
+	}
+
 	// Serializes an object in the repository's code style (tabs, trailing commas)
 	const str = v => `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 	const sortObj = o => {
@@ -194,6 +209,12 @@ export const BannedAbilities: { [speciesid: string]: string[] } = ${sortObj(bann
 
 /** Mega Evolutions of each tiered Pokémon */
 export const Megas: { [speciesid: string]: string[] } = ${sortObj(megas)};
+
+/** Battle-only formes that can start the battle as themselves, with their own abilities and movepool */
+export const PlayableFormes: string[] = [\n${playableFormes.sort((a, b) => a.localeCompare(b)).map(id => `\t${str(id)},\n`).join('')}];
+
+/** How to ban the base Pokémon of those formes without banning the formes ("Aegislash" would ban Aegislash-Blade) */
+export const PlayableFormeBaseBans: { [speciesid: string]: string[] } = ${sortObj(baseBans)};
 
 /** B.O.U. tiers */
 export const Tiers: { [speciesid: string]: string } = ${sortObj(tiers)};
