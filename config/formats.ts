@@ -139,19 +139,33 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	betterOUTier("[Gen 9] BZU", `BOU with Pok&eacute;mon from BPU and above banned.`,
 		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL']),
 
+	// Tournament Tiers
+	///////////////////////////////////////////////////////////////////
+
+	{
+		section: "Tournament Tiers",
+	},
+	{
+		name: "[Gen 9] National Dex Champions [Tera + ZMoves]",
+		desc: `National Dex where Terastallization is allowed alongside Z-Moves and Mega Evolution. ` +
+			`A Pok&eacute;mon holding a Mega Stone or a Z-Crystal can't Terastallize.`,
+		mod: 'gen9',
+		ruleset: ['[Gen 9] National Dex', '!Terastal Clause'],
+	},
+	{
+		name: "[Gen 9] Twin Gambit",
+		desc: `4-player 2v2 Doubles (each player brings 3 Pok&eacute;mon) with the National Dex Champions [Tera + ZMoves] rules.`,
+		mod: 'gen9',
+		gameType: 'multi',
+		tournamentShow: false,
+		ruleset: ['[Gen 9] National Dex Champions [Tera + ZMoves]', 'Picked Team Size = 3'],
+	},
+
 	// Featured Tiers
 	///////////////////////////////////////////////////////////////////
 
 	{
 		section: "Featured Tiers",
-	},
-	{
-		name: "[Gen 9] Multi BOU",
-		desc: `4-player 2v2 Doubles (each player brings 3 Pok&eacute;mon) with the BOU rules and changes.`,
-		mod: 'betterou',
-		gameType: 'multi',
-		tournamentShow: false,
-		ruleset: ['[Gen 9] BOU', 'Picked Team Size = 3'],
 	},
 	{
 		name: "[Gen 9] Random Battle",
@@ -1258,13 +1272,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
 			'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail',
 		],
-	},
-	{
-		name: "[Gen 9] National Dex Champions [Tera + ZMoves]",
-		desc: `National Dex where Terastallization is allowed alongside Z-Moves and Mega Evolution. ` +
-			`A Pok&eacute;mon holding a Mega Stone or a Z-Crystal can't Terastallize.`,
-		mod: 'gen9',
-		ruleset: ['[Gen 9] National Dex', '!Terastal Clause'],
 	},
 	{
 		name: "[Gen 9] National Dex Ubers",

@@ -1,6 +1,6 @@
 # Better OU (B.O.U.)
 
-Ce fork ajoute le format **[Gen 9] BOU** (Better OU, avec ses tiers inférieurs BUU, BRU, BNU, BPU et BZU, et le **[Gen 9] Multi BOU** en 2 contre 2 à 4 joueurs) : National Dex où chaque Pokémon reçoit de nouveaux talents et capacités, d'après le [B.O.U. File](https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit).
+Ce fork ajoute le format **[Gen 9] BOU** (Better OU, avec ses tiers inférieurs BUU, BRU, BNU, BPU et BZU) : National Dex où chaque Pokémon reçoit de nouveaux talents et capacités, d'après le [B.O.U. File](https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit).
 
 ## Ce qui est implémenté
 
@@ -86,5 +86,5 @@ Note : Oracle peut récupérer une instance gratuite jugée inactive (CPU, rése
 
 ## Autres formats
 
-- **[Gen 9] Multi BOU** (Featured Tiers) : 2 contre 2 à 4 joueurs, chacun amène 3 Pokémon, avec les règles et changements du BOU. Pour lancer un match : défie un joueur dans ce format, puis dans la salle du combat tape `/addplayer Pseudo, p3` (ton coéquipier) et `/addplayer Pseudo, p4` (le coéquipier adverse).
-- **[Gen 9] National Dex Champions [Tera + ZMoves]** (National Dex) : National Dex classique, mais la Téracristallisation est autorisée en plus des Méga-Évolutions et des capacités Z. Un Pokémon qui tient une Méga-Gemme ou un Cristal Z ne peut pas téracristalliser.
+- **[Gen 9] National Dex Champions [Tera + ZMoves]** (Tournament Tiers) : National Dex classique, mais la Téracristallisation est autorisée en plus des Méga-Évolutions et des capacités Z. Un Pokémon qui tient une Méga-Gemme ou un Cristal Z ne peut pas téracristalliser.
+- **[Gen 9] Twin Gambit** (Tournament Tiers) : 2 contre 2 à 4 joueurs, chacun amène 3 Pokémon, avec les règles du National Dex Champions [Tera + ZMoves] (sans les changements du BOU). Pour lancer un match : défie un joueur dans ce format, puis dans la salle du combat tape `/addplayer Pseudo, p3` (ton coéquipier) et `/addplayer Pseudo, p4` (le coéquipier adverse).
