@@ -65,7 +65,7 @@ function betterOUTier(name: string, desc: string, bannedTiers: string[]): import
 		name,
 		desc,
 		mod: 'betterou',
-		ruleset: ['[Gen 9] Better OU'],
+		ruleset: ['[Gen 9] BOU'],
 		banlist,
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
@@ -89,7 +89,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		section: "Better OU",
 	},
 	{
-		name: "[Gen 9] Better OU",
+		name: "[Gen 9] BOU",
 		desc: `National Dex where every Pok&eacute;mon gets new abilities and moves related to its design, Pok&eacute;dex entries and lore.`,
 		threads: [
 			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit">B.O.U. File (changes, tiers, banlist)</a>`,
@@ -115,21 +115,21 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			for (const id of ids) {
 				for (const moveid of (BannedMoves[id] || []) as string[]) {
 					if (set.moves.some(m => this.toID(m) === moveid)) {
-						problems.push(`${this.dex.species.get(id).name} can't use ${this.dex.moves.get(moveid).name} in Better OU.`);
+						problems.push(`${this.dex.species.get(id).name} can't use ${this.dex.moves.get(moveid).name} in BOU.`);
 					}
 				}
 			}
 			return problems;
 		},
 	},
-	betterOUTier("[Gen 9] Better UU", `Better OU with Pok&eacute;mon from BOU and BUUBL banned.`, ['BOU', 'BUUBL']),
-	betterOUTier("[Gen 9] Better RU", `Better OU with Pok&eacute;mon from BUU and above banned.`,
+	betterOUTier("[Gen 9] BUU", `BOU with Pok&eacute;mon from BOU and BUUBL banned.`, ['BOU', 'BUUBL']),
+	betterOUTier("[Gen 9] BRU", `BOU with Pok&eacute;mon from BUU and above banned.`,
 		['BOU', 'BUUBL', 'BUU', 'BRUBL']),
-	betterOUTier("[Gen 9] Better NU", `Better OU with Pok&eacute;mon from BRU and above banned.`,
+	betterOUTier("[Gen 9] BNU", `BOU with Pok&eacute;mon from BRU and above banned.`,
 		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL']),
-	betterOUTier("[Gen 9] Better PU", `Better OU with Pok&eacute;mon from BNU and above banned.`,
+	betterOUTier("[Gen 9] BPU", `BOU with Pok&eacute;mon from BNU and above banned.`,
 		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL']),
-	betterOUTier("[Gen 9] Better ZU", `Better OU with Pok&eacute;mon from BPU and above banned.`,
+	betterOUTier("[Gen 9] BZU", `BOU with Pok&eacute;mon from BPU and above banned.`,
 		['BOU', 'BUUBL', 'BUU', 'BRUBL', 'BRU', 'BNUBL', 'BNU', 'BPUBL', 'BPU', 'BZUBL']),
 
 	// Featured Tiers
@@ -137,6 +137,14 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 
 	{
 		section: "Featured Tiers",
+	},
+	{
+		name: "[Gen 9] Multi BOU",
+		desc: `4-player 2v2 Doubles (each player brings 3 Pok&eacute;mon) with the BOU rules and changes.`,
+		mod: 'betterou',
+		gameType: 'multi',
+		tournamentShow: false,
+		ruleset: ['[Gen 9] BOU', 'Picked Team Size = 3'],
 	},
 	{
 		name: "[Gen 9] Random Battle",
@@ -1243,6 +1251,13 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
 			'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail',
 		],
+	},
+	{
+		name: "[Gen 9] National Dex Champions [Tera + ZMoves]",
+		desc: `National Dex where Terastallization is allowed alongside Z-Moves and Mega Evolution. ` +
+			`A Pok&eacute;mon holding a Mega Stone or a Z-Crystal can't Terastallize.`,
+		mod: 'gen9',
+		ruleset: ['[Gen 9] National Dex', '!Terastal Clause'],
 	},
 	{
 		name: "[Gen 9] National Dex Ubers",

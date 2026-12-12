@@ -3,9 +3,9 @@
 L'interface officielle de Showdown ne lit pas les mods personnalisés : sans ce patch, le Teambuilder affiche les données National Dex classiques.
 `betterou-client.patch` ajoute au client [smogon/pokemon-showdown-client](https://github.com/smogon/pokemon-showdown-client) :
 
-- `build-tools/build-betterou` : génère la table `gen9betterou` du Teambuilder (talents, capacités, tiers B.O.U., légalité Legacy, objets, description de Dry Pass) à partir du mod `betterou` de ce dépôt. Il est lancé automatiquement par `node build full`.
+- `build-tools/build-betterou` : génère la table `gen9betterou` du Teambuilder (utilisée par les formats BOU, BUU… et Multi BOU) (talents, capacités, tiers B.O.U., légalité Legacy, objets, description de Dry Pass) à partir du mod `betterou` de ce dépôt. Il est lancé automatiquement par `node build full`.
 - l'affichage des talents ajoutés par Better OU (section « Better OU abilities ») ;
-- la reconnaissance du format `gen9betterou` dans le Teambuilder.
+- la reconnaissance des formats BOU (`gen9bou`, `gen9buu`… `gen9multibou`) dans le Teambuilder.
 
 ## Compiler le client
 

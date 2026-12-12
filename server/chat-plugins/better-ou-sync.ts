@@ -61,6 +61,28 @@ function hotpatchFormats() {
 		if (PM?.processes.length) void PM.respawn();
 	}
 	Rooms.global.sendAll(Rooms.global.formatListText);
+	setTimeout(() => void warmUpValidator(), 10 * 1000);
+}
+
+/**
+ * The first team validated in a format makes the validator load that format's
+ * data, which is slow on a small VM (and slower again once the idle validator
+ * has been swapped out). Validating a small team in every BOU format at startup,
+ * after each update and every few minutes keeps "Validate" fast.
+ */
+const WARM_UP_TEAM = `Garchomp||choicescarf|roughskin|earthquake,outrage,stoneedge,firefang|Jolly|,252,,,4,252|||||`;
+let warmingUp = false;
+async function warmUpValidator() {
+	if (warmingUp) return;
+	warmingUp = true;
+	try {
+		for (const format of Dex.formats.all()) {
+			if (format.mod !== 'betterou' || format.gameType === 'multi') continue;
+			await TeamValidatorAsync.get(format.id).validateTeam(WARM_UP_TEAM);
+		}
+	} catch {} finally {
+		warmingUp = false;
+	}
 }
 
 let currentSync: Promise<string> | null = null;
@@ -92,9 +114,13 @@ async function doSync() {
 }
 
 let timer: NodeJS.Timeout | null = null;
+let warmUpTimer: NodeJS.Timeout | null = null;
 
 export function start() {
 	if (timer) clearInterval(timer);
+	if (warmUpTimer) clearInterval(warmUpTimer);
+	setTimeout(() => void warmUpValidator(), 30 * 1000);
+	warmUpTimer = setInterval(() => void warmUpValidator(), 5 * 60 * 1000);
 	const minutes = getConfig().intervalMinutes ?? 10;
 	if (!minutes) return;
 	timer = setInterval(() => {
@@ -104,7 +130,9 @@ export function start() {
 
 export function destroy() {
 	if (timer) clearInterval(timer);
+	if (warmUpTimer) clearInterval(warmUpTimer);
 	timer = null;
+	warmUpTimer = null;
 }
 
 export const commands: Chat.ChatCommands = {

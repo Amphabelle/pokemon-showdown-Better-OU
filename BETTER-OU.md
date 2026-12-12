@@ -1,6 +1,6 @@
 # Better OU (B.O.U.)
 
-Ce fork ajoute le format **[Gen 9] Better OU** (et ses tiers inférieurs Better UU, RU, NU, PU et ZU) : National Dex où chaque Pokémon reçoit de nouveaux talents et capacités, d'après le [B.O.U. File](https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit).
+Ce fork ajoute le format **[Gen 9] BOU** (Better OU, avec ses tiers inférieurs BUU, BRU, BNU, BPU et BZU, et le **[Gen 9] Multi BOU** en 2 contre 2 à 4 joueurs) : National Dex où chaque Pokémon reçoit de nouveaux talents et capacités, d'après le [B.O.U. File](https://docs.google.com/spreadsheets/d/1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8/edit).
 
 ## Ce qui est implémenté
 
@@ -44,7 +44,7 @@ node build
 Le script télécharge l'onglet *Tiering & Boosts*, régénère `boosts.ts` et liste les cases qu'il n'a pas pu reconnaître.
 Si le téléchargement échoue, exporte l'onglet en CSV (Fichier > Télécharger > CSV) et lance `node tools/better-ou/sync-sheet.js chemin/vers/le.csv`.
 
-La banlist n'est pas synchronisée automatiquement : modifie la liste dans `config/formats.ts` (format « [Gen 9] Better OU »).
+La banlist n'est pas synchronisée automatiquement : modifie la liste dans `config/formats.ts` (format « [Gen 9] BOU »).
 
 ## Héberger le serveur gratuitement
 
@@ -83,3 +83,8 @@ Options : `DOMAIN=bou.mondomaine.fr` pour un vrai nom de domaine, `NO_HTTPS=1` p
 - `tools/better-ou/enable-https.sh` ajoute le HTTPS à une ancienne installation qui ne l'avait pas.
 
 Note : Oracle peut récupérer une instance gratuite jugée inactive (CPU, réseau et mémoire sous 20 % pendant 7 jours).
+
+## Autres formats
+
+- **[Gen 9] Multi BOU** (Featured Tiers) : 2 contre 2 à 4 joueurs, chacun amène 3 Pokémon, avec les règles et changements du BOU. Pour lancer un match : défie un joueur dans ce format, puis dans la salle du combat tape `/addplayer Pseudo, p3` (ton coéquipier) et `/addplayer Pseudo, p4` (le coéquipier adverse).
+- **[Gen 9] National Dex Champions [Tera + ZMoves]** (National Dex) : National Dex classique, mais la Téracristallisation est autorisée en plus des Méga-Évolutions et des capacités Z. Un Pokémon qui tient une Méga-Gemme ou un Cristal Z ne peut pas téracristalliser.
