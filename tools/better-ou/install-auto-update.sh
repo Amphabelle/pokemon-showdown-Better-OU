@@ -3,6 +3,13 @@
 set -euo pipefail
 SERVER_DIR=$HOME/pokemon-showdown-Better-OU
 NODE_DIR=$HOME/.local/node
+# Run by the timer itself without sudo rights: everything is already installed
+if ! sudo -n true 2>/dev/null && [ ! -t 2 ]; then exit 0; fi
+# Lets the timer restart the Better OU services (and nothing else) without a password
+SYSTEMCTL=$(command -v systemctl)
+echo "$USER ALL=(root) NOPASSWD: $SYSTEMCTL restart better-ou better-ou-client, $SYSTEMCTL daemon-reload" |
+	sudo tee /etc/sudoers.d/better-ou >/dev/null
+sudo chmod 440 /etc/sudoers.d/better-ou
 sudo tee /etc/systemd/system/better-ou-update.service >/dev/null <<UNIT
 [Unit]
 Description=Better OU: install new versions from GitHub
