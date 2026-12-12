@@ -16,10 +16,9 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_SHEET_ID = '1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8';
-const sheetUrl = sheet => {
+const sheetUrl = (sheet, tab = 'Tiering & Boosts') => {
 	const id = /\/d\/([\w-]+)/.exec(sheet)?.[1] || sheet;
-	return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=` +
-		encodeURIComponent('Tiering & Boosts');
+	return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=` + encodeURIComponent(tab);
 };
 const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(ROOT, 'data/mods/betterou/boosts.ts');
@@ -71,13 +70,21 @@ async function main() {
 	const sheet = sheetIndex >= 0 ? args[sheetIndex + 1] : (process.env.BETTER_OU_SHEET || DEFAULT_SHEET_ID);
 	// a local CSV file can be given directly, or as --sheet (useful for tests)
 	const file = sheetIndex >= 0 ? (fs.existsSync(sheet) ? sheet : null) : args[0];
-	let csv;
+	// the Banlist tab can be given as a local file with --banlist
+	const banlistIndex = args.indexOf('--banlist');
+	const banlistFile = banlistIndex >= 0 ? args[banlistIndex + 1] : null;
+	const download = async tab => {
+		const res = await fetch(sheetUrl(sheet, tab));
+		if (!res.ok) throw new Error(`Download failed (${tab}): HTTP ${res.status}`);
+		return res.text();
+	};
+	let csv, banlistCSV = null;
 	if (file) {
 		csv = fs.readFileSync(file, 'utf8');
+		if (banlistFile) banlistCSV = fs.readFileSync(banlistFile, 'utf8');
 	} else {
-		const res = await fetch(sheetUrl(sheet));
-		if (!res.ok) throw new Error(`Download failed: HTTP ${res.status}`);
-		csv = await res.text();
+		csv = await download('Tiering & Boosts');
+		banlistCSV = banlistFile ? fs.readFileSync(banlistFile, 'utf8') : await download('Banlist');
 	}
 	const allRows = parseCSV(csv);
 	if (allRows[0]?.[COL_TIER] !== 'Tier') {
@@ -181,6 +188,48 @@ async function main() {
 		})];
 	}
 
+	// Banlist tab: banned Pokémon, then "Other Bans" (items, "X on every Pokémon.", clauses)
+	let banlist = null;
+	if (banlistCSV) {
+		const banRows = parseCSV(banlistCSV);
+		const header = banRows[0] || [];
+		const pokeCol = header.findIndex(c => /^banned pok/i.test(c.trim()));
+		const otherCol = header.findIndex(c => /^other bans/i.test(c.trim()));
+		if (pokeCol < 0 || otherCol < 0) {
+			throw new Error("The Banlist tab doesn't have its 'Banned Pokémon' and 'Other Bans' headers.");
+		}
+		const bannedPokemon = [], otherBans = [];
+		for (const row of banRows.slice(1)) {
+			row.forEach((cell, col) => {
+				const text = cell.trim();
+				if (!text || col < pokeCol) return;
+				if (col < otherCol) {
+					const species = Dex.species.get(text);
+					if (!species.exists) return warnings.push(`Banlist: unknown Pokémon "${text}"`);
+					// "Deoxys" when Deoxys-Speed has its own tier: only ban the base forme
+					const tieredForme = species.name === species.baseSpecies &&
+						(species.otherFormes || []).some(f => tiers[Dex.toID(f)] && !bannedPokemon.includes(f));
+					bannedPokemon.push(tieredForme ? `${species.name}-Base` : species.name);
+					return;
+				}
+				if (/clause/i.test(text)) return; // clauses are rules, set in config/formats.ts
+				const name = text.replace(/\s+on every pok[eé]mon\.?$/i, '').replace(/\.$/, '');
+				const found = [Dex.items, Dex.abilities, Dex.moves].map(t => t.get(name)).find(e => e.exists);
+				if (!found) return warnings.push(`Banlist: unknown entry "${text}"`);
+				otherBans.push(found.name);
+			});
+		}
+		const byName = (a, b) => a.localeCompare(b);
+		banlist = [...new Set([...bannedPokemon.sort(byName), ...otherBans.sort(byName)])];
+	} else {
+		// no Banlist tab given (local CSV test): keep the current one
+		try {
+			banlist = require(path.join(ROOT, 'dist/data/mods/betterou/boosts')).Banlist || [];
+		} catch {
+			banlist = [];
+		}
+	}
+
 	// Serializes an object in the repository's code style (tabs, trailing commas)
 	const str = v => `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 	const sortObj = o => {
@@ -216,12 +265,15 @@ export const PlayableFormes: string[] = [\n${playableFormes.sort((a, b) => a.loc
 /** How to ban the base Pokémon of those formes without banning the formes ("Aegislash" would ban Aegislash-Blade) */
 export const PlayableFormeBaseBans: { [speciesid: string]: string[] } = ${sortObj(baseBans)};
 
+/** Banlist tab: banned Pokémon ("-Base": the formes with their own tier stay legal), items, abilities and moves */
+export const Banlist: string[] = [\n${banlist.map(name => `\t${str(name)},\n`).join('')}];
+
 /** B.O.U. tiers */
 export const Tiers: { [speciesid: string]: string } = ${sortObj(tiers)};
 `;
 	fs.writeFileSync(OUT, out);
 	console.log(`Wrote ${path.relative(ROOT, OUT)}: ${Object.keys(abilities).length} Pokémon with new abilities, ` +
-		`${Object.keys(moves).length} learnsets changed, ${Object.keys(bannedMoves).length} with banned moves.`);
+		`${Object.keys(moves).length} learnsets changed, ${Object.keys(bannedMoves).length} with banned moves, ${banlist.length} bans.`);
 	if (warnings.length) {
 		console.log(`\n${warnings.length} entries could not be matched and were skipped:`);
 		for (const w of warnings) console.log(`  - ${w}`);

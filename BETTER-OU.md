@@ -44,7 +44,7 @@ node build
 Le script télécharge l'onglet *Tiering & Boosts*, régénère `boosts.ts` et liste les cases qu'il n'a pas pu reconnaître.
 Si le téléchargement échoue, exporte l'onglet en CSV (Fichier > Télécharger > CSV) et lance `node tools/better-ou/sync-sheet.js chemin/vers/le.csv`.
 
-La banlist n'est pas synchronisée automatiquement : modifie la liste dans `config/formats.ts` (format « [Gen 9] BOU »).
+La banlist (onglet Banlist : Pokémon, objets, « X on every Pokémon ») est synchronisée automatiquement comme le reste. Les clauses de cet onglet restent réglées dans `config/formats.ts`.
 
 ## Héberger le serveur gratuitement
 

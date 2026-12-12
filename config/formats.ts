@@ -19,26 +19,34 @@ The column value will be ignored for repeat sections.
 
 import {
 	Tiers as BetterOUTiers, Megas as BetterOUMegas, PlayableFormeBaseBans as BetterOUBaseBans,
+	Banlist as BetterOUBanlist,
 } from '../data/mods/betterou/boosts';
 
-/** Better OU banlist (Banlist tab of the B.O.U. sheet) */
-const BETTER_OU_BANLIST = [
-	// Banned Pokémon ("-Base": the other formes are not banned)
-	'Arceus', 'Blaziken-Mega', 'Calyrex-Ice', 'Calyrex-Shadow', 'Darmanitan-Galar', 'Deoxys-Base', 'Deoxys-Attack',
-	'Dialga-Base', 'Dracovish', 'Espathra', 'Eternatus', 'Eternatus-Eternamax', 'Flutter Mane', 'Gengar-Mega',
-	'Giratina', 'Giratina-Origin', 'Groudon', 'Groudon-Primal', 'Ho-Oh', 'Koraidon', 'Kyogre', 'Kyogre-Primal',
-	'Kyurem-White', 'Lucario-Mega', 'Lucario-Mega-Z', 'Lugia', 'Lunala', 'Magearna', 'Magearna-Mega', 'Marshadow',
-	'Metagross-Mega', 'Mewtwo', 'Mewtwo-Mega-X', 'Mewtwo-Mega-Y', 'Miraidon', 'Necrozma-Dawn-Wings',
-	'Necrozma-Dusk-Mane', 'Necrozma-Ultra', 'Palkia', 'Palkia-Origin', 'Rayquaza', 'Rayquaza-Mega', 'Reshiram',
-	'Salamence-Mega', 'Shaymin-Sky', 'Shedinja', 'Solgaleo', 'Spectrier', 'Terapagos-Stellar', 'Xerneas',
-	'Yveltal', 'Zacian', 'Zacian-Crowned', 'Zekrom', 'Zygarde-Complete', 'Zygarde-Complete-Mega',
-	// Banned items
-	'Berserk Gene', 'Damp Rock', 'King\'s Rock', 'Light Clay', 'Quick Claw',
-	'Razor Fang', 'Terrain Extender',
-	// Banned on every Pokémon (Bright Powder, Lax Incense, Sand Veil, Snow Cloak: Evasion Clause)
-	'Arena Trap', 'Assist', 'Dynamic Punch', 'Electrify', 'Last Respects', 'Moody', 'Power Construct',
-	'Shadow Tag', 'Shed Tail', 'Teraform Zero', 'Zippy Zap',
+const BETTER_OU_RULESET = [
+	'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod',
+	'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
 ];
+
+/** Everything the rules above already ban (banning it twice is an error) */
+function rulesetBans(ruleset: string[], seen = new Set<string>()): Set<string> {
+	const { Rulesets } = require('../data/rulesets');
+	const bans = new Set<string>();
+	for (const rule of ruleset) {
+		if (/^[!+*-]/.test(rule) || rule.includes('=')) continue;
+		const id = rule.toLowerCase().replace(/[^a-z0-9]+/g, '');
+		if (seen.has(id) || !Rulesets[id]) continue;
+		seen.add(id);
+		for (const ban of Rulesets[id].banlist || []) bans.add(ban.toLowerCase().replace(/[^a-z0-9]+/g, ''));
+		for (const ban of rulesetBans(Rulesets[id].ruleset || [], seen)) bans.add(ban);
+	}
+	return bans;
+}
+
+/** Better OU banlist: Banlist tab of the B.O.U. sheet (kept in sync by tools/better-ou/sync-sheet.js) */
+const BETTER_OU_BANLIST: string[] = (() => {
+	const alreadyBanned = rulesetBans(BETTER_OU_RULESET);
+	return BetterOUBanlist.filter(ban => !alreadyBanned.has(ban.toLowerCase().replace(/[^a-z0-9]+/g, '')));
+})();
 
 /**
  * Better OU lower tiers: bans every Pokémon from the given B.O.U. tiers.
@@ -96,10 +104,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			`&bullet; <a href="https://discord.gg/laclaque">B.O.U. Discord</a>`,
 		],
 		mod: 'betterou',
-		ruleset: [
-			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod',
-			'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
-		],
+		ruleset: BETTER_OU_RULESET,
 		banlist: BETTER_OU_BANLIST,
 		unbanlist: ['Eevium Z', 'Light of Ruin'],
 		onValidateSet(set) {
