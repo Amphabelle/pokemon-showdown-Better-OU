@@ -878,9 +878,18 @@ index 55ff19d..2025a29 100644
  		this.mod = `gen${this.gen}` as ID;
  		if (this.gen === 7 && this.isLetsGo) this.mod = 'gen7letsgo' as ID;
 diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
-index 00e1afe..ddeb5d1 100644
+index 00e1afe..0dcc262 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-search.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
+@@ -88,7 +88,7 @@ export class DexSearch {
+ 		default: return DexSearch.typeName[type];
+ 		}
+ 	}
+-	static unselectableResultTypes = ['header', 'html', 'sortpokemon', 'sortmove'];
++	static unselectableResultTypes = ['header', 'html', 'passive', 'sortpokemon', 'sortmove'];
+ 	firstPokemonColumn: 'Tier' | 'Number' = 'Number';
+ 	numAbilityCols: 0 | 1 | 2 = 0;
+ 
 @@ -238,6 +238,8 @@ export class DexSearch {
  				};
  				entry[1] = toID(entry[1]);
@@ -994,10 +1003,18 @@ index 00e1afe..ddeb5d1 100644
  		}
  		abilitySet.push(['ability', toID(species.abilities['0'])]);
  		if (species.abilities['1']) {
-@@ -1389,6 +1436,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1389,6 +1436,21 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  			abilitySet.push(['header', TL`Special Event Ability`]);
  			abilitySet.push(['ability', toID(species.abilities['S'])]);
  		}
++		// Pokerogue OU: the passive ability, always active in battle in addition to the chosen ability (not selectable)
++		const passives = window.BattleTeambuilderTable?.gen9pokerogue?.passives;
++		const passive = this.isPokerogue ?
++			passives?.[species.id] || passives?.[toID(species.changesFrom || species.baseSpecies)] : null;
++		if (passive) {
++			abilitySet.push(['header', "Passive"]);
++			abilitySet.push(['passive', toID(passive)] as any);
++		}
 +		// Extra ability slots (Better OU adds slots '2', '3', ...)
 +		const extraSlots = Object.keys(species.abilities).filter(slot => !['0', '1', 'H', 'S'].includes(slot));
 +		if (extraSlots.length) abilitySet.push(['header', "BOU abilities"]);
@@ -1008,7 +1025,7 @@ index 00e1afe..ddeb5d1 100644
  		if (isAAA || format.includes('metronomebattle') || isHackmons) {
  			let abilities: ID[] = [];
  			for (let i in this.getTable()) {
-@@ -1967,6 +2021,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
+@@ -1967,6 +2029,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
  			}
  		}
  
@@ -1402,10 +1419,23 @@ index 65c513d..c820359 100644
  				break;
  
 diff --git a/play.pokemonshowdown.com/src/oldclient/search.js b/play.pokemonshowdown.com/src/oldclient/search.js
-index f34856e..ec80c4d 100644
+index f34856e..e291a82 100644
 --- a/play.pokemonshowdown.com/src/oldclient/search.js
 +++ b/play.pokemonshowdown.com/src/oldclient/search.js
-@@ -575,7 +575,7 @@
+@@ -217,6 +217,12 @@
+ 		case 'ability':
+ 			var ability = this.engine.dex.abilities.get(id);
+ 			return this.renderAbilityRow(ability, matchStart, matchLength, errorMessage, attrs);
++		case 'passive':
++			// Pokerogue OU: the passive ability, shown like an ability but can't be chosen
++			var passive = this.engine.dex.abilities.get(id);
++			return '<li class="result"><span style="display:block;padding:2px 4px;cursor:default;opacity:.85" title="Always active in battle, in addition to the chosen ability">' +
++				'<span class="col namecol">' + BattleLog.escapeHTML(passive.name) + '</span> ' +
++				'<span class="col abilitydesccol">' + BattleLog.escapeHTML(this.dex().text.get(passive).shortDesc) + '</span></span></li>';
+ 		case 'type':
+ 			var type = { name: id[0].toUpperCase() + id.substr(1) };
+ 			return this.renderTypeRow(type, matchStart, matchLength, errorMessage);
+@@ -575,7 +581,7 @@
  		// power, accuracy, pp
  		var pp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
  		if (this.engine && this.engine.dex.gen < 3) pp = Math.min(61, pp);
@@ -1414,7 +1444,7 @@ index f34856e..ec80c4d 100644
  			pp = move.pp > 20 ? 20 : move.pp;
  			if (!move.noPPBoosts) pp = (pp / 5 + 1) * 4;
  		}
-@@ -616,7 +616,7 @@
+@@ -616,7 +622,7 @@
  		// power, accuracy, pp
  		var pp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
  		if (this.engine && this.engine.dex.gen < 3) pp = Math.min(61, pp);
@@ -1423,7 +1453,7 @@ index f34856e..ec80c4d 100644
  			pp = move.pp > 20 ? 20 : move.pp;
  			if (!move.noPPBoosts) pp = (pp / 5 + 1) * 4;
  		}
-@@ -659,7 +659,7 @@
+@@ -659,7 +665,7 @@
  		// power, accuracy, pp
  		var pp = move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5;
  		if (this.engine && this.engine.dex.gen < 3) pp = Math.min(61, pp);
