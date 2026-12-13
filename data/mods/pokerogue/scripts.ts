@@ -62,6 +62,9 @@ export const Scripts: ModdedBattleScriptsData = {
 
 		for (const id in this.data.Pokedex) {
 			const dexData = this.data.Pokedex[id];
+			// cosmetic formes (Alcremie colours...) share their base forme's data: a FormatsData entry
+			// would make the Dex treat them as special event formes (without their abilities)
+			if (dexData.isCosmeticForme) continue;
 			const pokerogue = PokerogueDex[id];
 			if (!this.data.FormatsData[id]) this.data.FormatsData[id] = {};
 			const formatsData = this.modData('FormatsData', id);
