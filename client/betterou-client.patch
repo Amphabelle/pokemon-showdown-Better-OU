@@ -12,10 +12,10 @@ index 6fb680a..84c8046 100755
  case 'indexes':
 diff --git a/build-tools/build-betterou b/build-tools/build-betterou
 new file mode 100644
-index 0000000..9655bfe
+index 0000000..0b4f81a
 --- /dev/null
 +++ b/build-tools/build-betterou
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,234 @@
 +#!/usr/bin/env node
 +/**
 + * Better OU: adds the `gen9betterou` teambuilder table, built from the
@@ -167,7 +167,7 @@ index 0000000..9655bfe
 +		overrideAbilityData: {},
 +		overrideItemData: {},
 +	};
-+	const prTiers = { AG: [], Uber: [], OU: [], NFE: [], LC: [] };
++	const prTiers = { AG: [], Uber: [], 'Banned (passive)': [], OU: [], NFE: [], LC: [] };
 +	for (const id of Object.keys(Dex.data.Pokedex).sort()) {
 +		const species = pokerogueDex.species.get(id);
 +		const baseSpecies = base.species.get(id);
@@ -178,14 +178,20 @@ index 0000000..9655bfe
 +		}
 +		if (species.isNonstandard !== baseSpecies.isNonstandard) override.isNonstandard = species.isNonstandard;
 +		if (Object.keys(override).length) pr.overrideSpeciesData[id] = override;
-+		const tier = species.isNonstandard ? 'Illegal' : species.tier;
++		let tier = species.isNonstandard ? 'Illegal' : species.tier;
++		// a passive banned as an ability (Arena Trap, Shadow Tag, Moody) or Wonder Guard bans the Pokémon
++		const passive = species.pokeroguePassive ||
++			pokerogueDex.species.get(species.changesFrom || species.baseSpecies).pokeroguePassive;
++		if (tier !== 'Illegal' && passive && (Dex.toID(passive) === 'wonderguard' || prRules.isBanned('ability:' + Dex.toID(passive)))) {
++			tier = 'Banned (passive)';
++		}
 +		pr.overrideTier[id] = tier;
 +		if (!prTiers[tier]) continue;
 +		if (species.battleOnly && !species.requiredItem) continue;
 +		if (species.isCosmeticForme) continue;
 +		prTiers[tier].push(id);
 +	}
-+	for (const tier of ['AG', 'Uber', 'OU', 'NFE', 'LC']) {
++	for (const tier of ['AG', 'Uber', 'Banned (passive)', 'OU', 'NFE', 'LC']) {
 +		pr.formatSlices[tier] = pr.tiers.length;
 +		pr.tiers.push(['header', tier], ...prTiers[tier]);
 +	}
@@ -878,7 +884,7 @@ index 55ff19d..2025a29 100644
  		this.mod = `gen${this.gen}` as ID;
  		if (this.gen === 7 && this.isLetsGo) this.mod = 'gen7letsgo' as ID;
 diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
-index 00e1afe..0dcc262 100644
+index 00e1afe..e988616 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-search.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
 @@ -88,7 +88,7 @@ export class DexSearch {
@@ -899,16 +905,32 @@ index 00e1afe..0dcc262 100644
  			}
  			if (!this.filters) this.filters = [];
  			this.results = null;
-@@ -688,6 +690,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -592,7 +594,8 @@ export class DexSearch {
+ 				buf.push(['header', TL`${abilityName} Pokémon`]);
+ 				for (let id in BattlePokedex) {
+ 					if (!BattlePokedex[id].abilities) continue;
+-					if (Dex.hasAbility(this.dex.species.get(id), ability)) {
++					if (Dex.hasAbility(this.dex.species.get(id), ability) ||
++						this.typedSearch?.pokeroguePassive(this.dex.species.get(id)) === ability) {
+ 						(illegal && id in illegal ? illegalBuf : buf).push(['pokemon', id as ID]);
+ 					}
+ 				}
+@@ -688,6 +691,14 @@ abstract class BattleTypedSearch<T extends SearchType> {
  	 */
  	baseIllegalResults: SearchRow[] | null = null;
  	illegalReasons: { [id: string]: string } | null = null;
 +	isBetterOU = false;
 +	isPokerogue = false;
++	/** Pokerogue OU: the species' passive ability (shown in the Pokémon list, found by ability searches) */
++	pokeroguePassive(species: Dex.Species): string {
++		if (!this.isPokerogue) return '';
++		const passives = window.BattleTeambuilderTable?.gen9pokerogue?.passives;
++		return passives?.[species.id] || passives?.[toID(species.changesFrom || species.baseSpecies)] || '';
++	}
  	results: SearchRow[] | null = null;
  
  	protected readonly sortRow: SearchRow | null = null;
-@@ -738,6 +742,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -738,6 +749,13 @@ abstract class BattleTypedSearch<T extends SearchType> {
  			format = format.slice(7) as ID;
  			if (!format) format = 'ou' as ID;
  		}
@@ -922,7 +944,7 @@ index 00e1afe..0dcc262 100644
  		if (format.includes('champions')) {
  			this.formatType = 'champions';
  			this.dex = Dex.mod('champions' as ID);
-@@ -789,12 +800,27 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -789,12 +807,27 @@ abstract class BattleTypedSearch<T extends SearchType> {
  			this.formatType = 'letsgo';
  			this.dex = Dex.mod('gen7letsgo' as ID);
  		}
@@ -951,7 +973,7 @@ index 00e1afe..0dcc262 100644
  		}
  		if (format.includes('doubles') && this.dex.gen > 4 && !this.formatType) {
  			this.formatType = 'doubles';
-@@ -912,6 +938,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -912,6 +945,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
  		return BattleTeambuilderTable[key]?.learnsets ? BattleTeambuilderTable[key] : BattleTeambuilderTable;
  	}
  	protected getTableKey() {
@@ -960,7 +982,7 @@ index 00e1afe..0dcc262 100644
  		const gen = this.dex.gen;
  		switch (this.formatType) {
  		case 'doubles': return `gen${gen}doubles`;
-@@ -977,7 +1005,18 @@ abstract class BattleTypedSearch<T extends SearchType> {
+@@ -977,7 +1012,18 @@ abstract class BattleTypedSearch<T extends SearchType> {
  
  		return '' as ID;
  	}
@@ -979,7 +1001,7 @@ index 00e1afe..0dcc262 100644
  		const move = this.dex.moves.get(moveid);
  		if (this.formatType?.includes('natdex') && move.isNonstandard &&
  			move.isNonstandard !== 'Past' && move.isNonstandard !== 'Unobtainable') {
-@@ -1285,7 +1324,9 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
+@@ -1285,7 +1331,9 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
  		}
  
  		// Filter out Gmax Pokemon from standard tier selection
@@ -990,7 +1012,16 @@ index 00e1afe..0dcc262 100644
  			tierSet = tierSet.filter(([type, id]) => {
  				if (type === 'header' && id === 'DUber by technicality') return false;
  				if (type === 'header' && id === 'Uber by technicality') return false;
-@@ -1376,6 +1417,12 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1313,7 +1361,7 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
+ 				if (this.getTier(species) !== value) return false;
+ 				break;
+ 			case 'ability':
+-				if (!Dex.hasAbility(species, value)) return false;
++				if (!Dex.hasAbility(species, value) && this.pokeroguePassive(species) !== value) return false;
+ 				break;
+ 			case 'move':
+ 				if (!this.canLearn(species.id, value as ID)) return false;
+@@ -1376,6 +1424,12 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  		if (species.isMega) {
  			abilitySet.unshift(['html', `Will be <strong>${species.abilities['0']}</strong> after Mega Evolving.`]);
  			species = dex.species.get(species.baseSpecies);
@@ -1003,7 +1034,7 @@ index 00e1afe..0dcc262 100644
  		}
  		abilitySet.push(['ability', toID(species.abilities['0'])]);
  		if (species.abilities['1']) {
-@@ -1389,6 +1436,21 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1389,6 +1443,21 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  			abilitySet.push(['header', TL`Special Event Ability`]);
  			abilitySet.push(['ability', toID(species.abilities['S'])]);
  		}
@@ -1025,7 +1056,7 @@ index 00e1afe..0dcc262 100644
  		if (isAAA || format.includes('metronomebattle') || isHackmons) {
  			let abilities: ID[] = [];
  			for (let i in this.getTable()) {
-@@ -1967,6 +2029,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
+@@ -1967,6 +2036,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
  			}
  		}
  
@@ -1452,7 +1483,7 @@ index 65c513d..c820359 100644
  				break;
  
 diff --git a/play.pokemonshowdown.com/src/oldclient/search.js b/play.pokemonshowdown.com/src/oldclient/search.js
-index f34856e..e291a82 100644
+index f34856e..6c11a45 100644
 --- a/play.pokemonshowdown.com/src/oldclient/search.js
 +++ b/play.pokemonshowdown.com/src/oldclient/search.js
 @@ -217,6 +217,12 @@
@@ -1468,7 +1499,25 @@ index f34856e..e291a82 100644
  		case 'type':
  			var type = { name: id[0].toUpperCase() + id.substr(1) };
  			return this.renderTypeRow(type, matchStart, matchLength, errorMessage);
-@@ -575,7 +581,7 @@
+@@ -363,7 +369,16 @@
+ 				}
+ 				var unreleasedHidden = pokemon.unreleasedHidden;
+ 				if (unreleasedHidden === 'Past' && (this.mod === 'natdex' || gen < 8)) unreleasedHidden = false;
+-				if (abilities['S']) {
++				// Pokerogue OU: the passive, in parentheses (under the Hidden Ability, or in its place)
++				var passive = this.engine && this.engine.typedSearch && this.engine.typedSearch.pokeroguePassive ?
++					this.engine.typedSearch.pokeroguePassive(pokemon) : '';
++				if (passive) {
++					if (abilities['H']) {
++						buf += '<span class="col twoabilitycol">' + abilities['H'] + '<br />(' + passive + ')</span>';
++					} else {
++						buf += '<span class="col abilitycol">(' + passive + ')</span>';
++					}
++				} else if (abilities['S']) {
+ 					if (abilities['H']) {
+ 						buf += '<span class="col twoabilitycol' + (unreleasedHidden ? ' unreleasedhacol' : '') + '">' + (abilities['H'] || '') + '<br />(' + abilities['S'] + ')</span>';
+ 					} else {
+@@ -575,7 +590,7 @@
  		// power, accuracy, pp
  		var pp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
  		if (this.engine && this.engine.dex.gen < 3) pp = Math.min(61, pp);
@@ -1477,7 +1526,7 @@ index f34856e..e291a82 100644
  			pp = move.pp > 20 ? 20 : move.pp;
  			if (!move.noPPBoosts) pp = (pp / 5 + 1) * 4;
  		}
-@@ -616,7 +622,7 @@
+@@ -616,7 +631,7 @@
  		// power, accuracy, pp
  		var pp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
  		if (this.engine && this.engine.dex.gen < 3) pp = Math.min(61, pp);
@@ -1486,7 +1535,7 @@ index f34856e..e291a82 100644
  			pp = move.pp > 20 ? 20 : move.pp;
  			if (!move.noPPBoosts) pp = (pp / 5 + 1) * 4;
  		}
-@@ -659,7 +665,7 @@
+@@ -659,7 +674,7 @@
  		// power, accuracy, pp
  		var pp = move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5;
  		if (this.engine && this.engine.dex.gen < 3) pp = Math.min(61, pp);

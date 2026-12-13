@@ -46,6 +46,23 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		effectType: 'Rule',
 		name: 'Pokerogue Passives',
 		desc: "Each Pok&eacute;mon also has its Pokerogue passive ability, always active.",
+		onValidateSet(set) {
+			// a passive that is banned as an ability (Arena Trap, Shadow Tag...) bans the Pokémon,
+			// including the passive of its Mega Evolution or G-Max forme
+			const species = this.dex.species.get(set.species);
+			const item = this.dex.items.get(set.item);
+			const formes = [species];
+			const megaForme = item.megaStone?.[species.name];
+			if (megaForme) formes.push(this.dex.species.get(megaForme));
+			for (const forme of formes) {
+				const passive = this.dex.abilities.get((forme as any).pokeroguePassive ||
+					(this.dex.species.get(forme.changesFrom || forme.baseSpecies) as any).pokeroguePassive);
+				if (!passive.exists) continue;
+				// Wonder Guard is allowed as an ability (Shedinja) but not as a passive
+				const banReason = passive.id === 'wonderguard' ? 'banned' : this.ruleTable.check('ability:' + passive.id);
+				if (banReason) return [`${forme.name}'s passive ${passive.name} is ${banReason}.`];
+			}
+		},
 		onBegin() {
 			this.add('rule', 'Pokerogue Passives: Each Pokémon also has its Pokerogue passive ability');
 		},
