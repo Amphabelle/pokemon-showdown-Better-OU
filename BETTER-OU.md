@@ -113,7 +113,7 @@ Ensuite, un admin peut nommer les autres directement sur le site avec `/globalpr
 
 Aussi « [Gen 9] Pokerogue VGC » : mêmes Pokémon et changements (passifs, Dynamax Band, règles « Pokerogue Passives » et « Pokerogue Dynamax Band » de data/mods/pokerogue/rulesets.ts), règles VGC (Flat Rules : doubles, 6 choisis 4, niveau 50, Item Clause), les Restricted Legendary et les Mythiques sont bannis.
 
-Format « [Gen 9] Pokerogue OU » (section Other Metagames), mod `data/mods/pokerogue` :
+Format « [Gen 9] Pokerogue OU » (section Pokerogue, sous Tournament Tiers), mod `data/mods/pokerogue` :
 
 - Seuls les Pokémon de [Pokerogue](https://github.com/pagefaultgames/pokerogue) sont autorisés, avec leurs stats, types, talents et movepools de Pokerogue (attaques par niveau, CT et les 4 attaques œuf de leur starter). Les fusions ne sont pas encore gérées.
 - Tiers : Uber (les Uber de National Dex ou de [Gen 9 Champions] National Dex, leurs formes G-Max, et Eternatus-Eternamax ; les AG restent AG), OU (Pokémon complètement évolués ou sans évolution), NFE (stades intermédiaires), LC (bases qui évoluent). Uber et AG sont bannis de Pokerogue OU.

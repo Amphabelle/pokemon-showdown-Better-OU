@@ -169,6 +169,40 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		],
 	},
 
+	// Pokerogue
+	///////////////////////////////////////////////////////////////////
+
+	{
+		section: "Pokerogue",
+	},
+	{
+		name: "[Gen 9] Pokerogue OU",
+		desc: `The Pok&eacute;mon of Pokerogue, with their Pokerogue stats, abilities and movepools (egg moves included). ` +
+			`A Pok&eacute;mon holding the Dynamax Band Gigantamaxes for the whole battle, like a Mega Evolution.`,
+		mod: 'pokerogue',
+		// rules of [Gen 9 Champions] National Dex, but Terastallization is allowed
+		ruleset: [
+			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
+		],
+		banlist: [
+			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
+			'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail',
+		],
+	},
+	{
+		name: "[Gen 9] Pokerogue VGC",
+		desc: `Pokerogue OU's Pok&eacute;mon and changes (passives, Dynamax Band) with VGC rules: Doubles, Bring 6 Pick 4, level 50. ` +
+			`Restricted Legendaries and Mythicals are banned.`,
+		mod: 'pokerogue',
+		gameType: 'doubles',
+		bestOfDefault: true,
+		ruleset: [
+			'Flat Rules', 'NatDex Mod', 'VGC Timer', 'Open Team Sheets', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
+		],
+		// Flat Rules bans Mythicals and Restricted Legendaries
+		unbanlist: ['Greninja-Bond'],
+	},
+
 	// Featured Tiers
 	///////////////////////////////////////////////////////////////////
 
@@ -881,33 +915,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		section: "Other Metagames",
 		column: 2,
-	},
-	{
-		name: "[Gen 9] Pokerogue OU",
-		desc: `The Pok&eacute;mon of Pokerogue, with their Pokerogue stats, abilities and movepools (egg moves included). ` +
-			`A Pok&eacute;mon holding the Dynamax Band Gigantamaxes for the whole battle, like a Mega Evolution.`,
-		mod: 'pokerogue',
-		// rules of [Gen 9 Champions] National Dex, but Terastallization is allowed
-		ruleset: [
-			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
-		],
-		banlist: [
-			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
-			'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail',
-		],
-	},
-	{
-		name: "[Gen 9] Pokerogue VGC",
-		desc: `Pokerogue OU's Pok&eacute;mon and changes (passives, Dynamax Band) with VGC rules: Doubles, Bring 6 Pick 4, level 50. ` +
-			`Restricted Legendaries and Mythicals are banned.`,
-		mod: 'pokerogue',
-		gameType: 'doubles',
-		bestOfDefault: true,
-		ruleset: [
-			'Flat Rules', 'NatDex Mod', 'VGC Timer', 'Open Team Sheets', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
-		],
-		// Flat Rules bans Mythicals and Restricted Legendaries
-		unbanlist: ['Greninja-Bond'],
 	},
 	{
 		name: "[Gen 9 Champions] Almost Any Ability",
