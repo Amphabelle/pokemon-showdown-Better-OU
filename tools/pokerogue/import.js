@@ -82,6 +82,8 @@ const SPECIES_IDS = {
 const FORM_IDS = {
 	'MEOWSTIC|mega': 'meowsticmmega', 'MEOWSTIC|female': 'meowsticf', 'INDEEDEE|female': 'indeedeef',
 	'BASCULEGION|female': 'basculegionf', 'OINKOLOGNE|female': 'oinkolognef',
+	// Pokerogue's Partner Pikachu and Eevee are the Let's Go starters (Showdown's Pikachu-Partner is a cap Pikachu)
+	'PIKACHU|partner': 'pikachustarter', 'EEVEE|partner': 'eeveestarter',
 	'MAGEARNA|mega-original': 'magearnaoriginalmega',
 	'TATSUGIRI|mega-curly': 'tatsugiricurlymega', 'TATSUGIRI|mega-droopy': 'tatsugiridroopymega',
 	'TATSUGIRI|mega-stretchy': 'tatsugiristretchymega',
