@@ -1182,6 +1182,20 @@ index 43da388..21d5f0c 100644
  								targetPos = parts[3];
  							}
  							if (targetPos === 'megax') {
+diff --git a/play.pokemonshowdown.com/src/oldclient/client-mainmenu.js b/play.pokemonshowdown.com/src/oldclient/client-mainmenu.js
+index 5122549..3a70de4 100644
+--- a/play.pokemonshowdown.com/src/oldclient/client-mainmenu.js
++++ b/play.pokemonshowdown.com/src/oldclient/client-mainmenu.js
+@@ -145,7 +145,8 @@
+ 			this.$pmBox = this.$activityMenu.find('.pmbox');
+ 
+ 			var newClientMessage = NEW_CLIENT_LANGUAGE_MESSAGES[Dex.text.getBrowserLanguage()];
+-			if (newClientMessage) {
++			// Better OU: no "try the new client" pop-up (the new client doesn't support this server)
++			if (newClientMessage && !Config.betterOUNoLogin) {
+ 				this.addPseudoPM({
+ 					title: newClientMessage.title,
+ 					html: '<div class="pad"><p>' + newClientMessage.body + '</p>' +
 diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 index eea9ed4..7bc40a9 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
