@@ -25,9 +25,24 @@ export const Scripts: ModdedBattleScriptsData = {
 	},
 	actions: {
 		canMegaEvo(pokemon) {
-			// the Dynamax Band works by itself on switch-in, it never offers a Mega Evolution button
-			if (pokemon.getItem().id === 'dynamaxband') return null;
+			// the Dynamax Band Gigantamaxes with the Mega Evolution button (one Mega Evolution or Gigantamax per team)
+			const item = pokemon.getItem();
+			if (item.id === 'dynamaxband') return item.megaStone?.[pokemon.baseSpecies.name] || null;
 			return BattleActions.prototype.canMegaEvo.call(this, pokemon);
+		},
+		runMegaEvo(pokemon) {
+			if (pokemon.getItem().id !== 'dynamaxband' || !pokemon.canMegaEvo) {
+				return BattleActions.prototype.runMegaEvo.call(this, pokemon);
+			}
+			const speciesid = pokemon.canMegaEvo;
+			this.battle.add('-activate', pokemon, 'item: Dynamax Band');
+			// a Condition source: no Mega Evolution message
+			pokemon.formeChange(speciesid, this.dex.conditions.get('dynamax'), true);
+			this.battle.add('-message', `${pokemon.name} Gigantamaxed!`);
+			pokemon.canTerastallize = null;
+			for (const ally of pokemon.side.pokemon) ally.canMegaEvo = false;
+			this.battle.runEvent('AfterMega', pokemon);
+			return true;
 		},
 	},
 	init() {

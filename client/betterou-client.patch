@@ -878,7 +878,7 @@ index 55ff19d..2025a29 100644
  		this.mod = `gen${this.gen}` as ID;
  		if (this.gen === 7 && this.isLetsGo) this.mod = 'gen7letsgo' as ID;
 diff --git a/play.pokemonshowdown.com/src/battle-dex-search.ts b/play.pokemonshowdown.com/src/battle-dex-search.ts
-index 00e1afe..6fc60e4 100644
+index 00e1afe..ddeb5d1 100644
 --- a/play.pokemonshowdown.com/src/battle-dex-search.ts
 +++ b/play.pokemonshowdown.com/src/battle-dex-search.ts
 @@ -238,6 +238,8 @@ export class DexSearch {
@@ -981,7 +981,20 @@ index 00e1afe..6fc60e4 100644
  			tierSet = tierSet.filter(([type, id]) => {
  				if (type === 'header' && id === 'DUber by technicality') return false;
  				if (type === 'header' && id === 'Uber by technicality') return false;
-@@ -1389,6 +1430,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+@@ -1376,6 +1417,12 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
+ 		if (species.isMega) {
+ 			abilitySet.unshift(['html', `Will be <strong>${species.abilities['0']}</strong> after Mega Evolving.`]);
+ 			species = dex.species.get(species.baseSpecies);
++		} else if (species.forme.endsWith('Gmax') && species.requiredItems.includes('Dynamax Band')) {
++			// Pokerogue OU: G-Max formes work like Megas
++			const gmaxPassive = window.BattleTeambuilderTable?.gen9pokerogue?.passives?.[species.id];
++			abilitySet.unshift(['html', `Will be <strong>${species.abilities['0']}</strong>` +
++				(gmaxPassive ? ` (passive: <strong>${gmaxPassive}</strong>)` : '') + ` after Gigantamaxing.`]);
++			species = dex.species.get(species.battleOnly as string || species.baseSpecies);
+ 		}
+ 		abilitySet.push(['ability', toID(species.abilities['0'])]);
+ 		if (species.abilities['1']) {
+@@ -1389,6 +1436,13 @@ class BattleAbilitySearch extends BattleTypedSearch<'ability'> {
  			abilitySet.push(['header', TL`Special Event Ability`]);
  			abilitySet.push(['ability', toID(species.abilities['S'])]);
  		}
@@ -995,7 +1008,7 @@ index 00e1afe..6fc60e4 100644
  		if (isAAA || format.includes('metronomebattle') || isHackmons) {
  			let abilities: ID[] = [];
  			for (let i in this.getTable()) {
-@@ -1967,6 +2015,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
+@@ -1967,6 +2021,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
  			}
  		}
  
@@ -1103,8 +1116,32 @@ index c7fbdb6..7f3ff2b 100644
  			this.log(args);
  			break;
  		}
+diff --git a/play.pokemonshowdown.com/src/oldclient/client-battle.js b/play.pokemonshowdown.com/src/oldclient/client-battle.js
+index 43da388..21d5f0c 100644
+--- a/play.pokemonshowdown.com/src/oldclient/client-battle.js
++++ b/play.pokemonshowdown.com/src/oldclient/client-battle.js
+@@ -734,7 +734,9 @@
+ 				}
+ 				var checkboxes = [];
+ 				if (canMegaEvo) {
+-					checkboxes.push('<label class="megaevo"><input type="checkbox" name="megaevo" />&nbsp;Mega&nbsp;Evolution</label>');
++					// Pokerogue OU: the Dynamax Band Gigantamaxes with the Mega Evolution button
++					var megaLabel = switchables[pos].item === 'dynamaxband' ? 'Gigantamax' : 'Mega&nbsp;Evolution';
++					checkboxes.push('<label class="megaevo"><input type="checkbox" name="megaevo" />&nbsp;' + megaLabel + '</label>');
+ 				}
+ 				if (canMegaEvoX) {
+ 					checkboxes.push('<label class="megaevo"><input type="checkbox" name="megaevox" />&nbsp;Mega&nbsp;Evolution&nbsp;X</label>');
+@@ -1015,7 +1017,7 @@
+ 						if (parts.length > 2) {
+ 							var targetPos = parts[2];
+ 							if (targetPos === 'mega') {
+-								buf += 'Mega Evolve, then ';
++								buf += (myPokemon[i].item === 'dynamaxband' ? 'Gigantamax' : 'Mega Evolve') + ', then ';
+ 								targetPos = parts[3];
+ 							}
+ 							if (targetPos === 'megax') {
 diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
-index eea9ed4..3bd3d01 100644
+index eea9ed4..b113dac 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 +++ b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 @@ -30,9 +30,15 @@
@@ -1172,19 +1209,21 @@ index eea9ed4..3bd3d01 100644
  			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
  				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
  			var isLC = baseFormat.startsWith('lc') || baseFormat.endsWith('lc');
-@@ -1380,7 +1397,10 @@
+@@ -1380,7 +1397,12 @@
  
  			buf += '<div class="setrow">';
  			if (this.curTeam.gen > 1 && !isLetsGo) buf += '<div class="setcell setcell-item"><label>Item</label><input type="text" name="item" class="textbox chartinput" value="' + BattleLog.escapeHTML(set.item) + '" autocomplete="off" /></div>';
 -			if (this.curTeam.gen > 2 && !isLetsGo) buf += '<div class="setcell setcell-ability"><label>Ability</label><input type="text" name="ability" class="textbox chartinput" value="' + BattleLog.escapeHTML(set.ability) + '" autocomplete="off" /></div>';
 +			// Pokerogue OU: the passive ability (always active) next to the ability
-+			var passive = this.getPokeroguePassive(species);
++			// (a G-Max forme has its base forme's passive until it Gigantamaxes)
++			var isGmaxForme = species.forme.endsWith('Gmax') && species.requiredItems.indexOf('Dynamax Band') >= 0;
++			var passive = this.getPokeroguePassive(isGmaxForme ? this.curTeam.dex.species.get(species.battleOnly || species.baseSpecies) : species);
 +			var abilityLabel = passive ? '<label title="Passive ability (always active): ' + BattleLog.escapeHTML(passive) + '">Ability <small>+ ' + BattleLog.escapeHTML(passive) + '</small></label>' : '<label>Ability</label>';
 +			if (this.curTeam.gen > 2 && !isLetsGo) buf += '<div class="setcell setcell-ability">' + abilityLabel + '<input type="text" name="ability" class="textbox chartinput" value="' + BattleLog.escapeHTML(set.ability) + '" autocomplete="off" /></div>';
  			buf += '</div></div>';
  
  			// moves
-@@ -1625,9 +1645,15 @@
+@@ -1625,9 +1647,15 @@
  			if (this.curTeam.format.includes('bdsp')) {
  				this.curTeam.dex = Dex.mod('gen8bdsp');
  			}
@@ -1201,7 +1240,7 @@ index eea9ed4..3bd3d01 100644
  			this.save();
  			if (this.curTeam.gen === 5 && !Dex.loadedSpriteData['bw']) Dex.loadSpriteData('bw');
  			this.update();
-@@ -1900,7 +1926,7 @@
+@@ -1900,7 +1928,7 @@
  			curSet.name = this.curSet.name || undefined;
  
  			// never preserve current set tera, even if smogon set used default
@@ -1210,7 +1249,7 @@ index eea9ed4..3bd3d01 100644
  				curSet.teraType = sampleSet.teraType || species.requiredTeraType || species.types[0];
  			}
  
-@@ -2073,7 +2099,7 @@
+@@ -2073,7 +2101,7 @@
  
  			var baseFormat = this.curTeam.format;
  			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
@@ -1219,7 +1258,7 @@ index eea9ed4..3bd3d01 100644
  			var supportsEVs = !baseFormat.includes('letsgo');
  			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
  				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
-@@ -2363,7 +2389,7 @@
+@@ -2363,7 +2391,7 @@
  
  			var baseFormat = this.curTeam.format;
  			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
@@ -1228,7 +1267,7 @@ index eea9ed4..3bd3d01 100644
  			var supportsEVs = !baseFormat.includes('letsgo') && !usesStatPoints;
  			// var supportsAVs = !supportsEVs && baseFormat.endsWith('norestrictions');
  			var defaultEV = this.curTeam.gen <= 2 ? 252 : 0;
-@@ -2670,7 +2696,7 @@
+@@ -2670,7 +2698,7 @@
  			var inputName = '';
  			inputName = e.currentTarget.name;
  			var val = Math.abs(parseInt(e.currentTarget.value, 10));
@@ -1237,7 +1276,7 @@ index eea9ed4..3bd3d01 100644
  			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
  			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
  			var set = this.curSet;
-@@ -2793,7 +2819,7 @@
+@@ -2793,7 +2821,7 @@
  			var val = +slider.value;
  			var originalVal = val;
  			var result = this.getStat(stat, set, val);
@@ -1246,7 +1285,7 @@ index eea9ed4..3bd3d01 100644
  			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
  			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
  			var step = usesStatPoints ? 1 : 4;
-@@ -2895,10 +2921,10 @@
+@@ -2895,10 +2923,10 @@
  		updateDetailsForm: function () {
  			var buf = '';
  			var set = this.curSet;
@@ -1259,7 +1298,7 @@ index eea9ed4..3bd3d01 100644
  			var isHackmons = this.curTeam.format.includes('hackmons') || this.curTeam.format.endsWith('bh');
  			var species = this.curTeam.dex.species.get(set.species);
  			if (!set) return;
-@@ -3002,10 +3028,10 @@
+@@ -3002,10 +3030,10 @@
  			var set = this.curSet;
  			if (!set) return;
  			var species = this.curTeam.dex.species.get(set.species);
@@ -1272,7 +1311,7 @@ index eea9ed4..3bd3d01 100644
  
  			// level
  			var level = parseInt(this.$chart.find('input[name=level]').val(), 10);
-@@ -3526,7 +3552,7 @@
+@@ -3526,7 +3554,7 @@
  			if (this.curTeam.format.includes('1v1') || this.curTeam.format.includes('categoryswap') ||
  				this.curTeam.format.includes('partnersincrime') || this.curTeam.format.includes('typesplit') ||
  				this.curTeam.format.includes('noholdsbarred') ||
@@ -1281,7 +1320,18 @@ index eea9ed4..3bd3d01 100644
  			if (this.curTeam.format === 'gen7hiddentype') return;
  
  			var minAtk = true;
-@@ -3652,7 +3678,7 @@
+@@ -3636,6 +3664,10 @@
+ 				set.item = '';
+ 			}
+ 			set.ability = species.abilities['0'];
++			// Pokerogue OU: a G-Max forme keeps its base forme's ability until it Gigantamaxes (like a Mega)
++			if (species.forme.endsWith('Gmax') && species.requiredItems.indexOf('Dynamax Band') >= 0) {
++				set.ability = this.curTeam.dex.species.get(species.battleOnly || species.baseSpecies).abilities['0'];
++			}
+ 
+ 			set.moves = [];
+ 			set.evs = {};
+@@ -3652,7 +3684,7 @@
  		// Stat calculator
  
  		getStat: function (stat, set, evOverride, natureOverride) {

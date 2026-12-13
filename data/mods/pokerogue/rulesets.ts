@@ -11,13 +11,6 @@ function passiveOf(battle: Battle, species: Species): ID | undefined {
 	return passive ? battle.toID(passive) : undefined;
 }
 
-/** The species a Pokémon will be once it's on the field (the Dynamax Band Gigantamaxes it on switch-in) */
-function upcomingSpecies(battle: Battle, pokemon: Pokemon): Species {
-	const gmax = pokemon.getItem().id === 'dynamaxband' &&
-		pokemon.getItem().megaStone?.[pokemon.baseSpecies.name];
-	return gmax ? battle.dex.species.get(gmax) : pokemon.species;
-}
-
 function removePassives(pokemon: Pokemon) {
 	for (const volatile of Object.keys(pokemon.volatiles)) {
 		if (volatile.startsWith('ability:')) pokemon.removeVolatile(volatile);
@@ -57,7 +50,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			this.add('rule', 'Pokerogue Passives: Each Pokémon also has its Pokerogue passive ability');
 		},
 		onBeforeSwitchIn(pokemon) {
-			updatePassive(this, pokemon, upcomingSpecies(this, pokemon), false);
+			updatePassive(this, pokemon, pokemon.species, false);
 		},
 		onSwitchOut(pokemon) {
 			removePassives(pokemon);
