@@ -899,15 +899,15 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		name: "[Gen 9] Pokerogue VGC",
 		desc: `Pokerogue OU's Pok&eacute;mon and changes (passives, Dynamax Band) with VGC rules: Doubles, Bring 6 Pick 4, level 50. ` +
-			`Only Restricted Legendaries are banned.`,
+			`Restricted Legendaries and Mythicals are banned.`,
 		mod: 'pokerogue',
 		gameType: 'doubles',
 		bestOfDefault: true,
 		ruleset: [
 			'Flat Rules', 'NatDex Mod', 'VGC Timer', 'Open Team Sheets', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
 		],
-		// Flat Rules bans Mythicals and Restricted Legendaries: only Restricted Legendaries stay banned
-		unbanlist: ['Mythical', 'Greninja-Bond'],
+		// Flat Rules bans Mythicals and Restricted Legendaries
+		unbanlist: ['Greninja-Bond'],
 	},
 	{
 		name: "[Gen 9 Champions] Almost Any Ability",

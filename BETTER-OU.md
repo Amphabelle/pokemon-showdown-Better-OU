@@ -111,7 +111,7 @@ Ensuite, un admin peut nommer les autres directement sur le site avec `/globalpr
 
 ## Pokerogue OU
 
-Aussi « [Gen 9] Pokerogue VGC » : mêmes Pokémon et changements (passifs, Dynamax Band, règles « Pokerogue Passives » et « Pokerogue Dynamax Band » de data/mods/pokerogue/rulesets.ts), règles VGC (Flat Rules : doubles, 6 choisis 4, niveau 50, Item Clause), seuls les Restricted Legendary sont bannis (Mythiques autorisés).
+Aussi « [Gen 9] Pokerogue VGC » : mêmes Pokémon et changements (passifs, Dynamax Band, règles « Pokerogue Passives » et « Pokerogue Dynamax Band » de data/mods/pokerogue/rulesets.ts), règles VGC (Flat Rules : doubles, 6 choisis 4, niveau 50, Item Clause), les Restricted Legendary et les Mythiques sont bannis.
 
 Format « [Gen 9] Pokerogue OU » (section Other Metagames), mod `data/mods/pokerogue` :
 
