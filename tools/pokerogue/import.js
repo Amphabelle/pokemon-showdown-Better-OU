@@ -239,6 +239,15 @@ async function main() {
 		else if (bannedPassive) species[id].tier = 'Uber';
 		else if (tiers.includes('Uber') || id === 'eternatuseternamax') species[id].tier = 'Uber';
 	}
+	// a Mega / Primal / G-Max forme of an Uber (or AG) Pokémon is Uber (or AG) too
+	for (const id in species) {
+		const forme = Dex.species.get(id);
+		if (!species[id].gmax && !forme.isMega && !forme.isPrimal) continue;
+		const base = species[toID(forme.changesFrom || forme.baseSpecies)];
+		if (!base) continue;
+		if (base.tier === 'AG') species[id].tier = 'AG';
+		else if (base.tier === 'Uber' && species[id].tier !== 'AG') species[id].tier = 'Uber';
+	}
 
 	const ids = Object.keys(species).sort();
 	let out = `/**

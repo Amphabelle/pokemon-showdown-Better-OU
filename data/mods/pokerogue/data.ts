@@ -12514,7 +12514,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 70, atk: 120, def: 130, spa: 165, spd: 130, spe: 85 },
 		abilities: { 0: "Bad Dreams" },
 		passive: "Unnerve",
-		tier: "OU",
+		tier: "Uber",
 	},
 	darmanitan: {
 		types: ["Fire"],
@@ -21663,14 +21663,14 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 108, atk: 170, def: 115, spa: 120, spd: 95, spe: 92 },
 		abilities: { 0: "Sand Force" },
 		passive: "Mold Breaker",
-		tier: "OU",
+		tier: "Uber",
 	},
 	garchompmegaz: {
 		types: ["Dragon"],
 		baseStats: { hp: 108, atk: 130, def: 85, spa: 141, spd: 85, spe: 151 },
 		abilities: { 0: "Levitate" },
 		passive: "Intimidate",
-		tier: "OU",
+		tier: "Uber",
 	},
 	gardevoir: {
 		types: ["Psychic", "Fairy"],
@@ -35606,7 +35606,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
 		abilities: { 0: "Soul-Heart" },
 		passive: "Mirror Armor",
-		tier: "OU",
+		tier: "Uber",
 	},
 	magearnaoriginal: {
 		types: ["Steel", "Fairy"],
@@ -35620,7 +35620,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
 		abilities: { 0: "Soul-Heart" },
 		passive: "Mirror Armor",
-		tier: "OU",
+		tier: "Uber",
 	},
 	magikarp: {
 		types: ["Water"],
@@ -73218,6 +73218,6 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 216, atk: 70, def: 91, spa: 216, spd: 85, spe: 100 },
 		abilities: { 0: "Aura Break" },
 		passive: "Mold Breaker",
-		tier: "OU",
+		tier: "Uber",
 	},
 };
