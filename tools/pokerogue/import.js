@@ -227,6 +227,16 @@ async function main() {
 		});
 	}
 
+	// Uber / AG: Pokémon that are Uber or AG in National Dex or in [Gen 9 Champions] National Dex
+	// (a G-Max forme follows its base forme), plus Eternatus-Eternamax
+	const champions = Dex.mod('champions');
+	for (const id in species) {
+		const base = species[id].gmax ? toID(Dex.species.get(id).changesFrom || Dex.species.get(id).baseSpecies) : id;
+		const tiers = [Dex.species.get(base).natDexTier, champions.species.get(base).natDexTier];
+		if (tiers.includes('AG')) species[id].tier = 'AG';
+		else if (tiers.includes('Uber') || id === 'eternatuseternamax') species[id].tier = 'Uber';
+	}
+
 	const ids = Object.keys(species).sort();
 	let out = `/**
  * Pokerogue OU: the Pokémon of Pokerogue (stats, types, abilities, movepools, tiers).
@@ -239,7 +249,7 @@ export interface PokerogueSpecies {
 	abilities: { 0: string, 1?: string, H?: string };
 	/** Pokerogue passive ability: always active, in addition to the ability */
 	passive?: string;
-	tier: 'OU' | 'NFE' | 'LC';
+	tier: 'AG' | 'Uber' | 'OU' | 'NFE' | 'LC';
 	/** G-Max forme: gained by holding the Dynamax Band */
 	gmax?: boolean;
 	/** move id -> source (9L<level> for level-up moves, 9M for TMs and egg moves) */
