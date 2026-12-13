@@ -3,6 +3,9 @@ import type { MoveSource } from '../../../sim/dex-species';
 import { BattleActions } from '../../../sim/battle-actions';
 import { Scripts as PokebilitiesScripts } from '../pokebilities/scripts';
 import { updatePassive } from './rulesets';
+import { Scripts as ChampionsScripts } from '../champions/scripts';
+import { Moves as ChampionsMoves } from '../champions/moves';
+import { MovesText } from '../../text/moves';
 
 /** Restrictions that don't exist in Pokerogue: these "nonstandard" tags become legal */
 const LEGAL_TAGS = ['Past', 'Future', 'Unobtainable', 'LGPE', 'Legends', 'Gigantamax'];
@@ -11,6 +14,9 @@ export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	// passives work like the innate abilities of Pokébilities
 	inherit: 'pokebilities',
+	// Pokémon Champions stat points (66 in total, 32 per stat) and PP (no PP Ups, 20 PP at most)
+	statModify: ChampionsScripts.statModify,
+	calculatePP: ChampionsScripts.calculatePP,
 	pokemon: {
 		...PokebilitiesScripts.pokemon,
 		formeChange(speciesId, source, isPermanent, message) {
@@ -44,6 +50,29 @@ export const Scripts: ModdedBattleScriptsData = {
 		},
 	},
 	init() {
+		// Moves work like in Pokémon Champions (e.g. Make It Rain: 95% accuracy, -2 Sp. Atk),
+		// but every move stays available: Champions' isNonstandard changes are ignored
+		for (const [id, data] of Object.entries(ChampionsMoves)) {
+			if (!this.data.Moves[id]) continue;
+			const base = this.data.Moves[id] as any;
+			const changes: { [key: string]: any } = {};
+			for (const [key, value] of Object.entries(data as any)) {
+				if (['inherit', 'isNonstandard', 'name', 'num'].includes(key)) continue;
+				const same = typeof value === 'function' ? value === base[key] :
+					JSON.stringify(value) === JSON.stringify(base[key]);
+				if (!same) changes[key] = value;
+			}
+			if (!Object.keys(changes).length) continue;
+			const move = this.modData('Moves', id);
+			Object.assign(move, changes);
+			const text = (MovesText as any)[id]?.champions;
+			if (text?.desc) move.desc = text.desc;
+			if (text?.shortDesc) move.shortDesc = text.shortDesc;
+		}
+		for (const id in this.data.Moves) {
+			if (this.data.Moves[id].pp > 20) this.modData('Moves', id).pp = 20;
+		}
+
 		const gmaxFormes: { [species: string]: string } = {};
 		for (const table of ['Moves', 'Abilities', 'Items'] as const) {
 			for (const id in this.data[table]) {

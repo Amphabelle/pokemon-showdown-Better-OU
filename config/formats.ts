@@ -180,9 +180,9 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: `The Pok&eacute;mon of Pokerogue, with their Pokerogue stats, abilities and movepools (egg moves included). ` +
 			`A Pok&eacute;mon holding the Dynamax Band Gigantamaxes for the whole battle, like a Mega Evolution.`,
 		mod: 'pokerogue',
-		// rules of [Gen 9 Champions] National Dex, but Terastallization is allowed
+		// rules of [Gen 9 Champions] National Dex (Champions moves, stat points and PP), but Terastallization is allowed
 		ruleset: [
-			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
+			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Level Clause Mod', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
 		],
 		banlist: [
 			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
