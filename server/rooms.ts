@@ -2128,21 +2128,25 @@ export class GameRoom extends BasicRoom {
 			return;
 		}
 
-		// Better OU: a private server (no login server) keeps its replays itself, in logs/replays,
-		// served by tools/better-ou/serve-client.py at /replays/ID
+		// Better OU: a private server (no login server) keeps its replays itself: logs/replays/ID.json
+		// goes into the replay database of tools/better-ou/serve-client.py (the replay site at /replays/)
 		if (Config.localreplays ?? Config.noguestsecurity) {
-			let fullid = password ? `${id}-${password}pw` : id;
+			const replay = {
+				id,
+				log,
+				players: battle.players.map(p => p.name),
+				format: format.name,
+				rating: Math.round(rating || 0) || null,
+				private: hidden,
+				password,
+				inputlog: battle.inputLog?.join('\n') || null,
+				uploadtime: Math.trunc(Date.now() / 1000),
+			};
 			await FS('logs/replays').mkdirp();
-			// battle numbers can start over (e.g. lost logs/lastbattle.txt): never overwrite a replay
-			if (battle.replayFile) {
-				fullid = battle.replayFile;
-			} else {
-				const suffix = password ? `-${password}pw` : '';
-				for (let n = 2; await FS(`logs/replays/${fullid}.html`).exists(); n++) fullid = `${id}-${n}${suffix}`;
-				battle.replayFile = fullid;
-			}
-			const html = Rooms.createReplayHTML(fullid, format.name, battle.players.map(p => p.name), log);
-			await FS(`logs/replays/${fullid}.html`).write(html);
+			// written under another name first: the replay site only reads complete files
+			await FS(`logs/replays/${id}.json.tmp`).write(JSON.stringify(replay));
+			await FS(`logs/replays/${id}.json.tmp`).rename(FS(`logs/replays/${id}.json`).path);
+			const fullid = password ? `${id}-${password}pw` : id;
 			const url = `/replays/${fullid}`;
 			connection?.popup(
 				`|html|<p>Your replay has been uploaded! It's available at:</p><p> ` +
@@ -2197,25 +2201,7 @@ function getRoom(roomid?: string | BasicRoom) {
 	return roomid as Room;
 }
 
-/** Better OU: a replay page like the client's "Download replay" file, played by our own client's replay-embed.js */
-function createReplayHTML(replayid: string, formatName: string, players: string[], log: string) {
-	const esc = Utils.escapeHTML;
-	const [p1, p2] = [players[0] || '', players[1] || ''];
-	let buf = '<!DOCTYPE html>\n<meta charset="utf-8" />\n<!-- version 1 -->\n';
-	buf += `<title>${esc(formatName)} replay: ${esc(p1)} vs. ${esc(p2)}</title>\n`;
-	buf += '<style>html,body {font-family:Verdana, sans-serif;font-size:10pt;margin:0;padding:0;}body{padding:12px 0;}</style>\n';
-	buf += '<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">\n';
-	buf += `<input type="hidden" name="replayid" value="${esc(replayid)}" />\n`;
-	buf += '<div class="battle"></div><div class="battle-log"></div><div class="replay-controls"></div><div class="replay-controls-2"></div>\n';
-	buf += `<h1 style="font-weight:normal;text-align:center"><strong>${esc(formatName)}</strong><br />${esc(p1)} vs. ${esc(p2)}</h1>\n`;
-	buf += `<script type="text/plain" class="battle-log-data">${log.replace(/\//g, '\\/')}</script>\n`;
-	buf += '</div>\n';
-	buf += '<script src="/js/replay-embed.js"></script>\n';
-	return buf;
-}
-
 export const Rooms = {
-	createReplayHTML,
 	Modlog: mainModlog,
 	/**
 	 * The main roomid:Room table. Please do not hold a reference to a

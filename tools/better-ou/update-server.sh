@@ -43,6 +43,8 @@ if [ -n "$prebuilt" ] && curl -fsSL -o /tmp/better-ou-build.tar.gz "$RELEASE/bet
 			git apply "$SERVER_DIR/client/betterou-client.patch"
 		fi
 		tar -xzf /tmp/better-ou-build.tar.gz play.pokemonshowdown.com
+		# the replay site (served at /replays/), in archives built since it was added
+		tar -xzf /tmp/better-ou-build.tar.gz replay.pokemonshowdown.com 2>/dev/null || true
 		echo "$patch_hash" > .betterou-patch
 		cd "$SERVER_DIR"
 	fi

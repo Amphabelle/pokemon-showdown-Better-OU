@@ -46,7 +46,7 @@ jobs:
           node build full --no-update
       - name: Package
         run: |
-          tar -czf better-ou-build.tar.gz dist -C ../client play.pokemonshowdown.com
+          tar -czf better-ou-build.tar.gz dist -C ../client play.pokemonshowdown.com replay.pokemonshowdown.com
           echo "$GITHUB_SHA" > sha.txt
           sha256sum client/betterou-client.patch | cut -d' ' -f1 > patch.txt
           ls -lh better-ou-build.tar.gz

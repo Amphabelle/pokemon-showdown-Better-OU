@@ -1665,7 +1665,7 @@ index 2c3f9ba..c897b67 100644
  		var get = $.get;
  		$.get = function (uri, data, callback, type) {
 diff --git a/play.pokemonshowdown.com/testclient-old.html b/play.pokemonshowdown.com/testclient-old.html
-index 024df44..86f54ec 100644
+index 024df44..b83d283 100644
 --- a/play.pokemonshowdown.com/testclient-old.html
 +++ b/play.pokemonshowdown.com/testclient-old.html
 @@ -12,7 +12,7 @@
@@ -1700,3 +1700,225 @@ index 024df44..86f54ec 100644
  				}
  			})();
  		</script>
+@@ -64,7 +73,7 @@
+ 			<div class="mainmenufooter">
+ 				<div class="bgcredit"></div>
+ 				<small>
+-					<a href="//dex.pokemonshowdown.com/" target="_blank">Pok&eacute;dex</a> | <a href="//replay.pokemonshowdown.com/" target="_blank">Replays</a> | <a href="http://smogon.com/forums/" target="_blank">Forum</a> | <a href="//pokemonshowdown.com/rules" target="_blank">Rules</a> | <a href="//pokemonshowdown.com/credits" target="_blank">Credits</a> | <a href="//pokemonshowdown.com/privacy" target="_blank">Privacy</a>
++					<a href="//dex.pokemonshowdown.com/" target="_blank">Pok&eacute;dex</a> | <a href="/replays/" target="_blank">Replays</a> | <a href="http://smogon.com/forums/" target="_blank">Forum</a> | <a href="//pokemonshowdown.com/rules" target="_blank">Rules</a> | <a href="//pokemonshowdown.com/credits" target="_blank">Credits</a> | <a href="//pokemonshowdown.com/privacy" target="_blank">Privacy</a>
+ 				</small>
+ 			</div>
+ 		</div></div>
+diff --git a/replay.pokemonshowdown.com/betterou.html b/replay.pokemonshowdown.com/betterou.html
+new file mode 100644
+index 0000000..73a7c38
+--- /dev/null
++++ b/replay.pokemonshowdown.com/betterou.html
+@@ -0,0 +1,194 @@
++<!DOCTYPE html>
++<meta charset="utf-8" />
++<meta name="viewport" content="width=device-width" />
++
++<title>Replays - Better OU</title>
++
++<link rel="stylesheet" href="https://pokemonshowdown.com/style/global.css" />
++<link rel="stylesheet" href="/style/font-awesome.css" />
++<link rel="stylesheet" href="/style/battle.css" />
++<link rel="stylesheet" href="/style/utilichart.css" />
++
++<style>
++	@media (max-width:820px) {
++		.battle {
++			margin: 0 auto;
++		}
++		.battle-log {
++			margin: 7px auto 0;
++			max-width: 640px;
++			height: 300px;
++			position: static;
++		}
++	}
++	.optgroup {
++		display: inline-block;
++		line-height: 22px;
++		font-size: 10pt;
++		vertical-align: top;
++	}
++	.optgroup .button {
++		height: 25px;
++		padding-top: 0;
++		padding-bottom: 0;
++	}
++	.optgroup button.button {
++		padding-left: 12px;
++		padding-right: 12px;
++	}
++	.linklist {
++		list-style: none;
++		margin: 0.5em 0;
++		padding: 0;
++	}
++	.linklist li {
++		padding: 2px 0;
++	}
++	.sidebar {
++		float: left;
++		width: 320px;
++	}
++	.bar-wrapper {
++		max-width: 1100px;
++		margin: 0 auto;
++	}
++	.bar-wrapper.has-sidebar {
++		max-width: 1430px;
++	}
++	.mainbar {
++		margin: 0;
++		padding-right: 1px;
++	}
++	.mainbar.has-sidebar {
++		margin-left: 330px;
++	}
++	.bar-wrapper.has-sidebar:not(.short-viewport) .mainbar {
++		position: sticky;
++		top: 0;
++	}
++	.bar-wrapper.has-sidebar.short-viewport {
++		max-width: none;
++	}
++	.bar-wrapper.has-sidebar.short-viewport .sidebar {
++		box-sizing: border-box;
++		position: sticky;
++		top: 0;
++		max-height: 100vh;
++		overflow-y: auto;
++	}
++	@media (min-width: 1431px) and (max-width: 1510px) {
++		.bar-wrapper.has-sidebar.short-viewport .sidebar {
++			width: calc(50% - 395px);
++			padding-left: calc(50% - 715px);
++		}
++		.bar-wrapper.has-sidebar.short-viewport .mainbar {
++			margin-right: calc(50% - 715px);
++			margin-left: calc(50% - 385px);
++		}
++	}
++	@media (min-width: 1511px) {
++		.sidebar {
++			width: 400px;
++		}
++		.bar-wrapper.has-sidebar {
++			max-width: 1510px;
++		}
++		.mainbar.has-sidebar {
++			margin-left: 410px;
++		}
++		.bar-wrapper.has-sidebar.short-viewport .sidebar {
++			width: calc(50% - 355px);
++			padding-left: calc(50% - 755px);
++		}
++		.bar-wrapper.has-sidebar.short-viewport .mainbar {
++			margin-right: calc(50% - 755px);
++			margin-left: calc(50% - 345px);
++		}
++	}
++	.section.first-section {
++		margin-top: 9px;
++	}
++	.blocklink small {
++		white-space: normal;
++	}
++	.button {
++		vertical-align: middle;
++	}
++	.replay-controls {
++		padding-top: 10px;
++	}
++	.replay-controls h1 {
++		font-size: 16pt;
++		font-weight: normal;
++		color: #CCC;
++	}
++	.pagelink {
++		text-align: center;
++	}
++	.pagelink a {
++		width: 150px;
++	}
++	.textbox, .button {
++		font-size: 11pt;
++		vertical-align: middle;
++	}
++	@media (max-width: 450px) {
++		.button {
++			font-size: 9pt;
++		}
++	}
++</style>
++
++<div>
++
++	<header>
++		<div class="nav-wrapper"><ul class="nav">
++			<li><a class="button nav-first" href="/"><img src="https://pokemonshowdown.com/images/pokemonshowdownbeta.png" srcset="https://pokemonshowdown.com/images/pokemonshowdownbeta.png 1x, https://pokemonshowdown.com/images/pokemonshowdownbeta@2x.png 2x" alt="Pok&eacute;mon Showdown" width="146" height="44" /> Home</a></li>
++			<li><a class="button" href="https://pokemonshowdown.com/dex/">Pok&eacute;dex</a></li>
++			<li><a class="button" aria-current="true" href="/replays/">Replay</a></li>
++			<li><a class="button purplebutton" href="https://smogon.com/dex/" target="_blank">Strategy</a></li>
++			<li><a class="button nav-last purplebutton" href="https://smogon.com/forums/" target="_blank">Forum</a></li>
++			<li><a class="button greenbutton nav-first nav-last" href="/">Play</a></li>
++		</ul></div>
++	</header>
++
++	<div class="main" id="main">
++
++		<noscript><section class="section">You need to enable JavaScript to use this page; sorry!</section></noscript>
++
++	</div>
++
++</div>
++
++<script>
++	function loadRemoteData(src) {
++		var scriptEl = document.createElement('script');
++		scriptEl.src = src.replace(/.*\/(data|js)\//g, 'https://play.pokemonshowdown.com/$1/');
++		document.head.appendChild(scriptEl);
++	}
++</script>
++
++<script nomodule src="/js/lib/ps-polyfill.js"></script>
++<script src="/js/lib/preact.min.js"></script>
++
++<script src="/config/config.js"></script>
++<script src="/js/lib/jquery-1.11.0.min.js"></script>
++<script src="/js/lib/html-sanitizer-minified.js"></script>
++<script src="/js/battle-sound.js"></script>
++<script src="/js/battledata.js" onerror="loadRemoteData(this.src)"></script>
++<script src="https://play.pokemonshowdown.com/data/pokedex-mini.js"></script>
++<script src="https://play.pokemonshowdown.com/data/pokedex-mini-bw.js"></script>
++<script src="/data/graphics.js" onerror="loadRemoteData(this.src)"></script>
++<script src="/data/pokedex.js" onerror="loadRemoteData(this.src)"></script>
++<script src="/data/moves.js" onerror="loadRemoteData(this.src)"></script>
++<script src="/data/abilities.js" onerror="loadRemoteData(this.src)"></script>
++<script src="/data/items.js" onerror="loadRemoteData(this.src)"></script>
++<script src="/data/teambuilder-tables.js" onerror="loadRemoteData(this.src)"></script>
++<script src="/js/battle-tooltips.js"></script>
++<script src="/js/battle.js"></script>
++
++<script src="/replays-js/utils.js"></script>
++<script src="/replays-js/replays-battle.js"></script>
++<script src="/replays-js/replays-index.js"></script>
++
++<script src="/replays-js/replays.js"></script>
+diff --git a/replay.pokemonshowdown.com/src/replays-battle.tsx b/replay.pokemonshowdown.com/src/replays-battle.tsx
+index a18eca2..65bcbfd 100644
+--- a/replay.pokemonshowdown.com/src/replays-battle.tsx
++++ b/replay.pokemonshowdown.com/src/replays-battle.tsx
+@@ -406,6 +406,8 @@ export class BattlePanel extends preact.Component<{ id: string, user: PSReplays[
+ 	shareURL() {
+ 		if (!this.result) return '';
+ 		const fullid = this.result.id + (this.result.password ? `-${this.result.password}pw` : '');
++		// Better OU server: replays live at /replays/ on this site
++		if (document.location.pathname.startsWith('/replays/')) return `${document.location.origin}/replays/${fullid}`;
+ 		return `https://psim.us/r/${fullid}`;
+ 	}
+ 	selectShareURL = (e: Event) => {
