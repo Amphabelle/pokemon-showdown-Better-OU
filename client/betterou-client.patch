@@ -1183,7 +1183,7 @@ index 43da388..21d5f0c 100644
  							}
  							if (targetPos === 'megax') {
 diff --git a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
-index eea9ed4..65b2edb 100644
+index eea9ed4..7bc40a9 100644
 --- a/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 +++ b/play.pokemonshowdown.com/src/oldclient/client-teambuilder.js
 @@ -30,9 +30,15 @@
@@ -1261,21 +1261,7 @@ index eea9ed4..65b2edb 100644
  				buf += '<div class="setcell-sprite changeform"><i class="fa fa-caret-down"></i></div>';
  			} else {
  				buf += '<div class="setcell-sprite"></div>';
-@@ -1380,7 +1398,12 @@
- 
- 			buf += '<div class="setrow">';
- 			if (this.curTeam.gen > 1 && !isLetsGo) buf += '<div class="setcell setcell-item"><label>Item</label><input type="text" name="item" class="textbox chartinput" value="' + BattleLog.escapeHTML(set.item) + '" autocomplete="off" /></div>';
--			if (this.curTeam.gen > 2 && !isLetsGo) buf += '<div class="setcell setcell-ability"><label>Ability</label><input type="text" name="ability" class="textbox chartinput" value="' + BattleLog.escapeHTML(set.ability) + '" autocomplete="off" /></div>';
-+			// Pokerogue OU: the passive ability (always active) next to the ability
-+			// (a G-Max forme has its base forme's passive until it Gigantamaxes)
-+			var isGmaxForme = species.forme.endsWith('Gmax') && species.requiredItems.indexOf('Dynamax Band') >= 0;
-+			var passive = this.getPokeroguePassive(isGmaxForme ? this.curTeam.dex.species.get(species.battleOnly || species.baseSpecies) : species);
-+			var abilityLabel = passive ? '<label title="Passive ability (always active): ' + BattleLog.escapeHTML(passive) + '" style="display:block;width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Ability <small>+ ' + BattleLog.escapeHTML(passive) + '</small></label>' : '<label>Ability</label>';
-+			if (this.curTeam.gen > 2 && !isLetsGo) buf += '<div class="setcell setcell-ability">' + abilityLabel + '<input type="text" name="ability" class="textbox chartinput" value="' + BattleLog.escapeHTML(set.ability) + '" autocomplete="off" /></div>';
- 			buf += '</div></div>';
- 
- 			// moves
-@@ -1625,9 +1648,15 @@
+@@ -1625,9 +1643,15 @@
  			if (this.curTeam.format.includes('bdsp')) {
  				this.curTeam.dex = Dex.mod('gen8bdsp');
  			}
@@ -1292,7 +1278,7 @@ index eea9ed4..65b2edb 100644
  			this.save();
  			if (this.curTeam.gen === 5 && !Dex.loadedSpriteData['bw']) Dex.loadSpriteData('bw');
  			this.update();
-@@ -1900,7 +1929,7 @@
+@@ -1900,7 +1924,7 @@
  			curSet.name = this.curSet.name || undefined;
  
  			// never preserve current set tera, even if smogon set used default
@@ -1301,7 +1287,7 @@ index eea9ed4..65b2edb 100644
  				curSet.teraType = sampleSet.teraType || species.requiredTeraType || species.types[0];
  			}
  
-@@ -2073,7 +2102,7 @@
+@@ -2073,7 +2097,7 @@
  
  			var baseFormat = this.curTeam.format;
  			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
@@ -1310,7 +1296,7 @@ index eea9ed4..65b2edb 100644
  			var supportsEVs = !baseFormat.includes('letsgo');
  			var isVGC = baseFormat.includes('battlespot') || baseFormat.includes('bss') ||
  				baseFormat.includes('vgc') || baseFormat.includes('battlefestival');
-@@ -2363,7 +2392,7 @@
+@@ -2363,7 +2387,7 @@
  
  			var baseFormat = this.curTeam.format;
  			if (baseFormat.substr(-5) === 'draft') baseFormat = baseFormat.substr(0, baseFormat.length - 5);
@@ -1319,7 +1305,7 @@ index eea9ed4..65b2edb 100644
  			var supportsEVs = !baseFormat.includes('letsgo') && !usesStatPoints;
  			// var supportsAVs = !supportsEVs && baseFormat.endsWith('norestrictions');
  			var defaultEV = this.curTeam.gen <= 2 ? 252 : 0;
-@@ -2670,7 +2699,7 @@
+@@ -2670,7 +2694,7 @@
  			var inputName = '';
  			inputName = e.currentTarget.name;
  			var val = Math.abs(parseInt(e.currentTarget.value, 10));
@@ -1328,7 +1314,7 @@ index eea9ed4..65b2edb 100644
  			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
  			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
  			var set = this.curSet;
-@@ -2793,7 +2822,7 @@
+@@ -2793,7 +2817,7 @@
  			var val = +slider.value;
  			var originalVal = val;
  			var result = this.getStat(stat, set, val);
@@ -1337,7 +1323,7 @@ index eea9ed4..65b2edb 100644
  			var supportsEVs = !this.curTeam.format.includes('letsgo') && !usesStatPoints;
  			var supportsAVs = !supportsEVs && this.curTeam.format.endsWith('norestrictions');
  			var step = usesStatPoints ? 1 : 4;
-@@ -2895,10 +2924,10 @@
+@@ -2895,10 +2919,10 @@
  		updateDetailsForm: function () {
  			var buf = '';
  			var set = this.curSet;
@@ -1350,7 +1336,7 @@ index eea9ed4..65b2edb 100644
  			var isHackmons = this.curTeam.format.includes('hackmons') || this.curTeam.format.endsWith('bh');
  			var species = this.curTeam.dex.species.get(set.species);
  			if (!set) return;
-@@ -2990,7 +3019,7 @@
+@@ -2990,7 +3014,7 @@
  			}
  
  			buf += '</form>';
@@ -1359,7 +1345,7 @@ index eea9ed4..65b2edb 100644
  				buf += '<button class="altform button">Change sprite</button>';
  			}
  
-@@ -3002,10 +3031,10 @@
+@@ -3002,10 +3026,10 @@
  			var set = this.curSet;
  			if (!set) return;
  			var species = this.curTeam.dex.species.get(set.species);
@@ -1372,7 +1358,7 @@ index eea9ed4..65b2edb 100644
  
  			// level
  			var level = parseInt(this.$chart.find('input[name=level]').val(), 10);
-@@ -3526,7 +3555,7 @@
+@@ -3526,7 +3550,7 @@
  			if (this.curTeam.format.includes('1v1') || this.curTeam.format.includes('categoryswap') ||
  				this.curTeam.format.includes('partnersincrime') || this.curTeam.format.includes('typesplit') ||
  				this.curTeam.format.includes('noholdsbarred') ||
@@ -1381,7 +1367,7 @@ index eea9ed4..65b2edb 100644
  			if (this.curTeam.format === 'gen7hiddentype') return;
  
  			var minAtk = true;
-@@ -3594,6 +3623,13 @@
+@@ -3594,6 +3618,13 @@
  		setPokemon: function (val, selectNext) {
  			var set = this.curSet;
  			var species = this.curTeam.dex.species.get(val);
@@ -1395,7 +1381,7 @@ index eea9ed4..65b2edb 100644
  			if (!species.exists || set.species === species.name) {
  				if (selectNext) this.$('input[name=item]').select();
  				return;
-@@ -3636,6 +3672,10 @@
+@@ -3636,6 +3667,10 @@
  				set.item = '';
  			}
  			set.ability = species.abilities['0'];
@@ -1406,7 +1392,7 @@ index eea9ed4..65b2edb 100644
  
  			set.moves = [];
  			set.evs = {};
-@@ -3652,7 +3692,7 @@
+@@ -3652,7 +3687,7 @@
  		// Stat calculator
  
  		getStat: function (stat, set, evOverride, natureOverride) {
