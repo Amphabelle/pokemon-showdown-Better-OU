@@ -111,12 +111,14 @@ Ensuite, un admin peut nommer les autres directement sur le site avec `/globalpr
 
 ## Pokerogue OU
 
+Aussi « [Gen 9] Pokerogue VGC » : mêmes Pokémon et changements (passifs, Dynamax Band, règles « Pokerogue Passives » et « Pokerogue Dynamax Band » de data/mods/pokerogue/rulesets.ts), règles VGC (Flat Rules : doubles, 6 choisis 4, niveau 50, Item Clause), seuls les Restricted Legendary sont bannis (Mythiques autorisés).
+
 Format « [Gen 9] Pokerogue OU » (section Other Metagames), mod `data/mods/pokerogue` :
 
 - Seuls les Pokémon de [Pokerogue](https://github.com/pagefaultgames/pokerogue) sont autorisés, avec leurs stats, types, talents et movepools de Pokerogue (attaques par niveau, CT et les 4 attaques œuf de leur starter). Les fusions ne sont pas encore gérées.
 - Tiers : Uber (les Uber de National Dex ou de [Gen 9 Champions] National Dex, leurs formes G-Max, et Eternatus-Eternamax ; les AG restent AG), OU (Pokémon complètement évolués ou sans évolution), NFE (stades intermédiaires), LC (bases qui évoluent). Uber et AG sont bannis de Pokerogue OU.
 - Objet **Dynamax Band** (sprite de Pokerogue) : un Pokémon qui a une forme Gigamax peut se Gigamaxer avec un bouton « Gigantamax » (le bouton de la Méga, une Méga ou un Gigamax par équipe) et le reste jusqu'à la fin, comme une Méga-Évolution (stats et talent de sa forme G-Max de Pokerogue, pas d'attaques Max). Le Dynamax n'existe pas.
-- Un Pokémon dont le passif (ou celui de sa Méga / forme G-Max) est Arena Trap, Shadow Tag, Moody ou Wonder Guard est banni.
+- Un Pokémon dont le passif (ou celui de sa Méga / forme G-Max) est Arena Trap, Shadow Tag, Moody ou Wonder Guard est classé Uber (donc banni en Pokerogue OU).
 - **Talents passifs** de Pokerogue (règle « Pokerogue Passives ») : chaque Pokémon a en plus son talent passif, toujours actif (comme les talents innés de Pokébilities). Il change avec la forme (Méga, G-Max). Il est affiché dans le teambuilder (« Ability + passif », une section « Passive » non sélectionnable sous « Hidden Ability », et entre parenthèses dans la liste des Pokémon ; la recherche par talent trouve aussi les passifs) et dans l'infobulle en combat.
 - Dans le teambuilder, on choisit la forme G-Max (ex. Venusaur-Gmax) comme une Méga : ses stats s'affichent, le Dynamax Band est mis automatiquement, et la liste des talents montre ceux de la forme de base avec « Will be X after Gigantamaxing ». Seuls les Pokémon qui ont une forme G-Max peuvent tenir le Dynamax Band, et un Pokémon Gigamaxé ne peut pas Téracristaliser (comme une Méga).
 - Règles : celles de [Gen 9 Champions] National Dex (Standard NatDex, Sleep Moves Clause, Z-Move Clause, même banlist), mais la Téracristallisation est autorisée.

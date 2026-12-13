@@ -82,4 +82,24 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			updatePassive(this, pokemon, pokemon.species, true);
 		},
 	},
+	pokeroguedynamaxband: {
+		effectType: 'ValidatorRule',
+		name: 'Pokerogue Dynamax Band',
+		desc: "Only Pok&eacute;mon with a G-Max forme can hold the Dynamax Band; a G-Max forme in the teambuilder holds it.",
+		onChangeSet(set) {
+			// a G-Max forme in the teambuilder means "holds the Dynamax Band", like a Mega Evolution
+			if (!set.gigantamax) return;
+			set.gigantamax = false;
+			const item = this.dex.items.get(set.item);
+			if (!item.megaStone?.[this.dex.species.get(set.species).name] || item.id !== 'dynamaxband') {
+				return [`${set.name || set.species} needs to hold the Dynamax Band to be in its G-Max forme.`];
+			}
+		},
+		onValidateSet(set) {
+			const item = this.dex.items.get(set.item);
+			if (item.id === 'dynamaxband' && !item.megaStone?.[this.dex.species.get(set.species).name]) {
+				return [`${set.name || set.species} can't hold the Dynamax Band: only Pokémon with a G-Max forme can.`];
+			}
+		},
+	},
 };

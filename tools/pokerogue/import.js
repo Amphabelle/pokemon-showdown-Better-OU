@@ -233,7 +233,10 @@ async function main() {
 	for (const id in species) {
 		const base = species[id].gmax ? toID(Dex.species.get(id).changesFrom || Dex.species.get(id).baseSpecies) : id;
 		const tiers = [Dex.species.get(base).natDexTier, champions.species.get(base).natDexTier];
+		// a passive that is banned in Pokerogue OU (Arena Trap, Shadow Tag, Moody, Wonder Guard) makes it Uber
+		const bannedPassive = ['Arena Trap', 'Shadow Tag', 'Moody', 'Wonder Guard'].includes(species[id].passive);
 		if (tiers.includes('AG')) species[id].tier = 'AG';
+		else if (bannedPassive) species[id].tier = 'Uber';
 		else if (tiers.includes('Uber') || id === 'eternatuseternamax') species[id].tier = 'Uber';
 	}
 

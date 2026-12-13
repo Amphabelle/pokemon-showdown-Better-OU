@@ -7411,7 +7411,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 74, atk: 100, def: 72, spa: 90, spd: 72, spe: 46 },
 		abilities: { 0: "Levitate" },
 		passive: "Arena Trap",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			acidspray: "9M",
 			attract: "9M",
@@ -8111,7 +8111,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 60, atk: 55, def: 90, spa: 145, spd: 90, spe: 80 },
 		abilities: { 0: "Flash Fire", 1: "Flame Body", H: "Infiltrator" },
 		passive: "Shadow Tag",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			astonish: "9L1",
 			bittermalice: "9M",
@@ -8146,7 +8146,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 60, atk: 75, def: 110, spa: 175, spd: 110, spe: 90 },
 		abilities: { 0: "Infiltrator" },
 		passive: "Shadow Tag",
-		tier: "OU",
+		tier: "Uber",
 	},
 	chansey: {
 		types: ["Normal"],
@@ -21417,7 +21417,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 68, atk: 90, def: 65, spa: 50, spd: 55, spe: 82 },
 		abilities: { 0: "Sand Veil", H: "Rough Skin" },
 		passive: "Arena Trap",
-		tier: "NFE",
+		tier: "Uber",
 		learnset: {
 			bite: "9L27",
 			breakingswipe: "9M",
@@ -21620,7 +21620,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 },
 		abilities: { 0: "Sand Veil", H: "Rough Skin" },
 		passive: "Arena Trap",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			aquatail: "9M",
 			bite: "9L27",
@@ -22309,7 +22309,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 58, atk: 70, def: 45, spa: 40, spd: 45, spe: 42 },
 		abilities: { 0: "Sand Veil", H: "Rough Skin" },
 		passive: "Arena Trap",
-		tier: "LC",
+		tier: "Uber",
 		learnset: {
 			aerialace: "9M",
 			attract: "9M",
@@ -22785,7 +22785,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 80, atk: 120, def: 80, spa: 120, spd: 80, spe: 100 },
 		abilities: { 0: "Refrigerate" },
 		passive: "Moody",
-		tier: "OU",
+		tier: "Uber",
 	},
 	glameow: {
 		types: ["Normal"],
@@ -23900,7 +23900,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 55, atk: 84, def: 105, spa: 114, spd: 75, spe: 52 },
 		abilities: { 0: "Swift Swim", H: "Hydration" },
 		passive: "Arena Trap",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			agility: "9L9",
 			amnesia: "9L16",
@@ -28047,7 +28047,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 55, atk: 104, def: 105, spa: 94, spd: 75, spe: 52 },
 		abilities: { 0: "Swift Swim", H: "Water Veil" },
 		passive: "Arena Trap",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			aquatail: "9L39",
 			batonpass: "9L29",
@@ -32382,7 +32382,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 60, atk: 40, def: 60, spa: 95, spd: 60, spe: 55 },
 		abilities: { 0: "Flash Fire", 1: "Flame Body", H: "Infiltrator" },
 		passive: "Shadow Tag",
-		tier: "NFE",
+		tier: "Uber",
 		learnset: {
 			astonish: "9L1",
 			bittermalice: "9M",
@@ -34006,7 +34006,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 50, atk: 30, def: 55, spa: 65, spd: 55, spe: 20 },
 		abilities: { 0: "Flash Fire", 1: "Flame Body", H: "Infiltrator" },
 		passive: "Shadow Tag",
-		tier: "LC",
+		tier: "Uber",
 		learnset: {
 			allyswitch: "9M",
 			astonish: "9L1",
@@ -38166,7 +38166,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 80, atk: 105, def: 105, spa: 105, spd: 105, spe: 80 },
 		abilities: { 0: "Levitate" },
 		passive: "Moody",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			acrobatics: "9M",
 			allyswitch: "9L1",
@@ -40272,7 +40272,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 58, atk: 95, def: 58, spa: 70, spd: 58, spe: 97 },
 		abilities: { 0: "Hunger Switch" },
 		passive: "Moody",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			agility: "9L40",
 			assurance: "9M",
@@ -40359,7 +40359,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 58, atk: 95, def: 58, spa: 70, spd: 58, spe: 97 },
 		abilities: { 0: "Hunger Switch" },
 		passive: "Moody",
-		tier: "OU",
+		tier: "Uber",
 	},
 	mothim: {
 		types: ["Bug", "Flying"],
@@ -45990,7 +45990,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 43, atk: 70, def: 48, spa: 50, spd: 60, spe: 38 },
 		abilities: { 0: "Natural Cure", 1: "Frisk", H: "Harvest" },
 		passive: "Shadow Tag",
-		tier: "LC",
+		tier: "Uber",
 		learnset: {
 			allyswitch: "9M",
 			astonish: "9L1",
@@ -61037,7 +61037,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 109, atk: 81, def: 99, spa: 66, spd: 84, spe: 32 },
 		abilities: { 0: "Mimicry" },
 		passive: "Arena Trap",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			attract: "9M",
 			bide: "9L5",
@@ -65654,7 +65654,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 85, atk: 110, def: 76, spa: 65, spd: 82, spe: 56 },
 		abilities: { 0: "Natural Cure", 1: "Frisk", H: "Harvest" },
 		passive: "Shadow Tag",
-		tier: "OU",
+		tier: "Uber",
 		learnset: {
 			astonish: "9L1",
 			branchpoke: "9L4",
@@ -66817,7 +66817,7 @@ export const PokerogueDex: { [speciesid: string]: PokerogueSpecies } = {
 		baseStats: { hp: 48, atk: 72, def: 48, spa: 72, spd: 48, spe: 48 },
 		abilities: { 0: "Levitate" },
 		passive: "Moody",
-		tier: "OU",
+		tier: "Uber",
 	},
 	unownn: {
 		types: ["Psychic"],

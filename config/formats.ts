@@ -889,28 +889,25 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		mod: 'pokerogue',
 		// rules of [Gen 9 Champions] National Dex, but Terastallization is allowed
 		ruleset: [
-			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Pokerogue Passives',
+			'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
 		],
 		banlist: [
 			'ND Uber', 'ND AG', 'Arena Trap', 'Moody', 'Power Construct', 'Shadow Tag', 'King\'s Rock',
 			'Quick Claw', 'Razor Fang', 'Assist', 'Baton Pass', 'Last Respects', 'Shed Tail',
 		],
-		onChangeSet(set) {
-			// a G-Max forme in the teambuilder means "holds the Dynamax Band", like a Mega Evolution
-			if (!set.gigantamax) return;
-			set.gigantamax = false;
-			const item = this.dex.items.get(set.item);
-			if (!item.megaStone?.[this.dex.species.get(set.species).name] || item.id !== 'dynamaxband') {
-				return [`${set.name || set.species} needs to hold the Dynamax Band to be in its G-Max forme.`];
-			}
-		},
-		onValidateSet(set) {
-			// only a Pokémon with a G-Max forme can hold the Dynamax Band
-			const item = this.dex.items.get(set.item);
-			if (item.id === 'dynamaxband' && !item.megaStone?.[this.dex.species.get(set.species).name]) {
-				return [`${set.name || set.species} can't hold the Dynamax Band: only Pokémon with a G-Max forme can.`];
-			}
-		},
+	},
+	{
+		name: "[Gen 9] Pokerogue VGC",
+		desc: `Pokerogue OU's Pok&eacute;mon and changes (passives, Dynamax Band) with VGC rules: Doubles, Bring 6 Pick 4, level 50. ` +
+			`Only Restricted Legendaries are banned.`,
+		mod: 'pokerogue',
+		gameType: 'doubles',
+		bestOfDefault: true,
+		ruleset: [
+			'Flat Rules', 'NatDex Mod', 'VGC Timer', 'Open Team Sheets', 'Z-Move Clause', 'Pokerogue Passives', 'Pokerogue Dynamax Band',
+		],
+		// Flat Rules bans Mythicals and Restricted Legendaries: only Restricted Legendaries stay banned
+		unbanlist: ['Mythical', 'Greninja-Bond'],
 	},
 	{
 		name: "[Gen 9 Champions] Almost Any Ability",
