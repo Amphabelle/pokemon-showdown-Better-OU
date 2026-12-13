@@ -47,9 +47,13 @@ export const Scripts: ModdedBattleScriptsData = {
 	},
 	init() {
 		const gmaxFormes: { [species: string]: string } = {};
-		// Pokémon that are ND Uber / ND AG in National Dex keep that tier
-		const officialNDTier: { [id: string]: string | undefined } = {};
-		for (const id in this.data.FormatsData) officialNDTier[id] = this.data.FormatsData[id].natDexTier;
+		// Pokémon that are Uber / AG in National Dex or in [Gen 9 Champions] National Dex keep that tier
+		const champions = this.mod('champions');
+		const gen9 = this.mod('gen9');
+		const officialNDTier = (id: string) => {
+			const tiers = [gen9.species.get(id).natDexTier, champions.species.get(id).natDexTier];
+			return tiers.includes('AG') ? 'AG' : tiers.includes('Uber') ? 'Uber' : undefined;
+		};
 		for (const table of ['Moves', 'Abilities', 'Items'] as const) {
 			for (const id in this.data[table]) {
 				const entry = this.data[table][id] as { isNonstandard?: Nonstandard | null, isMax?: unknown };
@@ -83,7 +87,7 @@ export const Scripts: ModdedBattleScriptsData = {
 				continue;
 			}
 			formatsData.isNonstandard = null;
-			const ndTier = officialNDTier[pokerogue.gmax ? this.toID(dexData.changesFrom || dexData.baseSpecies) : id];
+			const ndTier = officialNDTier(pokerogue.gmax ? (dexData.changesFrom || dexData.baseSpecies || id) : id);
 			const tier = EXTRA_UBERS.includes(id) ? 'Uber' :
 				(ndTier === 'Uber' || ndTier === 'AG') ? ndTier : pokerogue.tier;
 			formatsData.tier = tier as TierTypes.Singles;
