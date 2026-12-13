@@ -526,6 +526,8 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 	active = false;
 	password = "";
 	replaySaved: boolean | 'auto' = false;
+	/** Better OU: file name of this battle's replay in logs/replays */
+	replayFile: string | null = null;
 	forcedSettings: { modchat?: string | null, privacy?: string | null } = {};
 	p1: RoomBattlePlayer = null!;
 	p2: RoomBattlePlayer = null!;

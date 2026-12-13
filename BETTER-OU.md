@@ -129,3 +129,7 @@ Format « [Gen 9] Pokerogue OU » (section Pokerogue, sous Tournament Tiers), mo
 git clone --depth 1 https://github.com/pagefaultgames/pokerogue.git /tmp/pokerogue
 node build && node tools/pokerogue/import.js /tmp/pokerogue
 ```
+
+## Replays
+
+Le bouton « Upload and share replay » enregistre le replay sur le serveur lui-même (dossier `logs/replays`, pas sur le site officiel), et donne un lien `https://<site>/replays/<id>`. La page est servie par `tools/better-ou/serve-client.py` avec le lecteur de replays de notre client (données Better OU / Pokerogue). Activé par défaut quand le serveur tourne en `--no-security` (option `localreplays` dans la config).
