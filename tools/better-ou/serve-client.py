@@ -26,6 +26,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 			return
 		super().do_GET()
 
+	def end_headers(self):
+		# Browsers must revalidate (cheap 304 thanks to Last-Modified) so
+		# players get client updates right away instead of a stale cache.
+		if self.command == 'GET' and not self.path.startswith(('/sprites/', '/fx/', '/audio/')):
+			self.send_header('Cache-Control', 'no-cache')
+		super().end_headers()
+
 	def log_message(self, *args):
 		pass
 
