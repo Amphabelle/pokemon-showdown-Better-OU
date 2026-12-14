@@ -21,10 +21,26 @@ export const Scripts: ModdedBattleScriptsData = {
 		...PokebilitiesScripts.pokemon,
 		formeChange(speciesId, source, isPermanent, message) {
 			const changed = PokebilitiesScripts.pokemon!.formeChange!.call(this, speciesId, source, isPermanent, message);
-			if (changed && isPermanent && this.battle.ruleTable.has('pokeroguepassives')) {
+			// the new forme's passive (Mega Evolution, Gigantamax, but also Cherrim, Aegislash...): like a switch-in,
+			// it starts now (Cherrim going back to its base forme sets the sun again with its Drought passive)
+			if (changed && this.battle.ruleTable.has('pokeroguepassives')) {
 				updatePassive(this.battle, this, this.species, this.isActive);
 			}
 			return changed;
+		},
+	},
+	field: {
+		// like Pokébilities, but an ending Cloud Nine / Air Lock (Mega Evolution, switch-out) no longer suppresses
+		// the weather, so abilities like Protosynthesis see the weather come back
+		suppressingWeather() {
+			for (const pokemon of this.battle.getAllActive()) {
+				if (!pokemon || pokemon.fainted || pokemon.ignoringAbility() || pokemon.abilityState.ending) continue;
+				if (pokemon.getAbility().suppressWeather) return true;
+				if (pokemon.m.innates?.some((k: string) => (
+					this.battle.dex.abilities.get(k).suppressWeather && pokemon.volatiles['ability:' + k]
+				))) return true;
+			}
+			return false;
 		},
 	},
 	actions: {
