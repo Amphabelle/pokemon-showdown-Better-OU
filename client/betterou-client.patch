@@ -1096,25 +1096,31 @@ index 2d71cc2..83c40cf 100644
  			if (!move.noPPBoosts) pp = (pp / 5 + 1) * 4;
  		}
 diff --git a/play.pokemonshowdown.com/src/battle-tooltips.ts b/play.pokemonshowdown.com/src/battle-tooltips.ts
-index a825df4..18f57c8 100644
+index a825df4..91238bd 100644
 --- a/play.pokemonshowdown.com/src/battle-tooltips.ts
 +++ b/play.pokemonshowdown.com/src/battle-tooltips.ts
-@@ -1018,6 +1018,14 @@ export class BattleTooltips {
- 			abilityText = this.getPokemonAbilityText(
- 				clientPokemon, serverPokemon, isActive, !!illusionIndex && illusionIndex > 1
- 			);
-+			// Pokerogue OU: the passive ability (always active)
+@@ -1015,9 +1015,19 @@ export class BattleTooltips {
+ 
+ 		let abilityText = '';
+ 		if (supportsAbilities) {
++			// Pokerogue: the passive ability (always active), on its own line below the ability
 +			const passives = this.battle.tier.includes('Pokerogue') && window.BattleTeambuilderTable?.gen9pokerogue?.passives;
 +			const passiveSpecies = this.battle.dex.species.get(
 +				clientPokemon?.getSpeciesForme() || serverPokemon?.speciesForme || ''
 +			);
-+			const passive = passives && (passives[passiveSpecies.id] ||
-+				passives[toID(passiveSpecies.changesFrom || passiveSpecies.baseSpecies)]);
-+			if (passive) abilityText += `${abilityText ? ' / ' : ''}<small>Passive:</small> ${BattleLog.escapeHTML(passive)}`;
++			const passive: string = (passives && (passives[passiveSpecies.id] ||
++				passives[toID(passiveSpecies.changesFrom || passiveSpecies.baseSpecies)])) || '';
+ 			abilityText = this.getPokemonAbilityText(
+-				clientPokemon, serverPokemon, isActive, !!illusionIndex && illusionIndex > 1
++				clientPokemon, serverPokemon, isActive, !!illusionIndex && illusionIndex > 1, passive
+ 			);
++			if (passive) {
++				abilityText += `${abilityText ? '</p><p>' : ''}<small>Passive:</small> ${BattleLog.escapeHTML(passive)}`;
++			}
  		}
  
  		let itemText = '';
-@@ -1615,7 +1623,7 @@ export class BattleTooltips {
+@@ -1615,7 +1625,7 @@ export class BattleTooltips {
  			move = this.battle.dex.moves.get(moveName);
  			maxpp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
  			if (this.battle.gen < 3) maxpp = Math.min(61, maxpp);
@@ -1123,7 +1129,7 @@ index a825df4..18f57c8 100644
  				let pp = move.pp > 20 ? 20 : move.pp;
  				maxpp = (pp === 1 || move.noPPBoosts) ? pp : (pp / 5 + 1) * 4;
  			}
-@@ -1712,7 +1720,7 @@ export class BattleTooltips {
+@@ -1712,7 +1722,7 @@ export class BattleTooltips {
  			max = tr(tr(tr((2 * baseSpe + 31) * level / 100 + 5) * maxNatureMult) * tr((70 / 255 / 10 + 1) * 100) / 100);
  			if (tier.includes('No Restrictions')) max += 200;
  			else if (tier.includes('Random')) max += 20;
@@ -1132,7 +1138,49 @@ index a825df4..18f57c8 100644
  			ev0 = Dex.getChampionsStat('spe', baseSpe, 0, level);
  			ev84 = Dex.getChampionsStat('spe', baseSpe, 11, level);
  			ev252 = Dex.getChampionsStat('spe', baseSpe, 32, level);
-@@ -3037,7 +3045,7 @@ export class BattleStatGuesser {
+@@ -2945,7 +2955,9 @@ export class BattleTooltips {
+ 		}
+ 		return ally.effectiveAbility(serverPokemon);
+ 	}
+-	getPokemonAbilityData(clientPokemon: Pokemon | null, serverPokemon: ServerPokemon | null | undefined) {
++	getPokemonAbilityData(
++		clientPokemon: Pokemon | null, serverPokemon: ServerPokemon | null | undefined, passive = ''
++	) {
+ 		const abilityData: { ability: string, baseAbility: string, possibilities: string[] } = {
+ 			ability: '', baseAbility: '', possibilities: [],
+ 		};
+@@ -2978,16 +2990,28 @@ export class BattleTooltips {
+ 				abilityData.baseAbility = serverPokemon.baseAbility;
+ 			}
+ 		}
++		// Pokerogue: a passive that activated was announced like an ability, but it isn't the Pokémon's ability
++		if (passive && toID(abilityData.ability) === toID(passive)) {
++			const realAbility = serverPokemon?.ability || serverPokemon?.baseAbility ||
++				(toID(abilityData.baseAbility) !== toID(passive) ? abilityData.baseAbility : '');
++			abilityData.ability = realAbility;
++			abilityData.baseAbility = realAbility;
++			if (!realAbility) {
++				const species = this.battle.dex.species.get(clientPokemon?.getSpeciesForme() || serverPokemon?.speciesForme || '');
++				if (species.exists && species.abilities) abilityData.possibilities = Object.values(species.abilities);
++			}
++		}
+ 		return abilityData;
+ 	}
+ 	getPokemonAbilityText(
+ 		clientPokemon: Pokemon | null,
+ 		serverPokemon: ServerPokemon | null | undefined,
+ 		isActive: boolean | undefined,
+-		hidePossible?: boolean
++		hidePossible?: boolean,
++		passive = ''
+ 	) {
+ 		let text = '';
+-		const abilityData = this.getPokemonAbilityData(clientPokemon, serverPokemon);
++		const abilityData = this.getPokemonAbilityData(clientPokemon, serverPokemon, passive);
+ 		if (!isActive) {
+ 			// for switch tooltips, only show the original ability
+ 			const ability = abilityData.baseAbility || abilityData.ability;
+@@ -3037,7 +3061,7 @@ export class BattleStatGuesser {
  			this.formatid.includes('metronomebattle') ||
  			this.formatid.endsWith('norestrictions')
  		);
@@ -1141,7 +1189,7 @@ index a825df4..18f57c8 100644
  		this.supportsEVs = !this.formatid.includes('letsgo') && !this.useStatPoints;
  		this.supportsAVs = !this.supportsEVs && this.formatid.endsWith('norestrictions');
  	}
-@@ -3653,7 +3661,7 @@ export function BattleStatOptimizer(set: Dex.PokemonSet, formatid: ID) {
+@@ -3653,7 +3677,7 @@ export function BattleStatOptimizer(set: Dex.PokemonSet, formatid: ID) {
  		((formatid.endsWith('hackmons') || formatid.endsWith('bh')) && dex.gen !== 6) ||
  		formatid.includes('metronomebattle') || formatid.endsWith('norestrictions')
  	);
