@@ -2148,9 +2148,20 @@ export class GameRoom extends BasicRoom {
 			await FS(`logs/replays/${id}.json.tmp`).rename(FS(`logs/replays/${id}.json`).path);
 			const fullid = password ? `${id}-${password}pw` : id;
 			const url = `/replays/${fullid}`;
+			let privacyNote = '';
+			if (password) {
+				// say why the replay is private (it isn't listed in the replay search)
+				const setters = [...(this.privacySetter || [])].map(userid => Users.get(userid)?.name || userid);
+				const reason = this.hideReplay ? `/hidereplay was used in this battle` :
+					setters.length ? `${setters.join(' and ')} chose "Don't allow spectators"` :
+					`this battle was made private`;
+				privacyNote = Utils.html`<p><small>This replay is private (only people with the link can see it, ` +
+					`and it isn't listed in the search) because ${reason}. To make it public, both players can type ` +
+					`<code>/publicroom</code> in the battle, then upload the replay again.</small></p>`;
+			}
 			connection?.popup(
 				`|html|<p>Your replay has been uploaded! It's available at:</p><p> ` +
-				`<a class="no-panel-intercept" href="${url}" target="_blank">${url}</a></p>`
+				`<a class="no-panel-intercept" href="${url}" target="_blank">${url}</a></p>${privacyNote}`
 			);
 			return;
 		}
