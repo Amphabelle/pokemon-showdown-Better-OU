@@ -42,6 +42,13 @@ export const Scripts: ModdedBattleScriptsData = {
 			this.battle.add('-activate', pokemon, 'item: Dynamax Band');
 			// a Condition source: no Mega Evolution message
 			pokemon.formeChange(speciesid, this.dex.conditions.get('dynamax'), true);
+			// unlike a Mega Evolution, the G-Max forme's HP counts: new max HP, same percentage of HP
+			const maxhp = this.battle.spreadModify(pokemon.species.baseStats, pokemon.set).hp;
+			if (maxhp !== pokemon.maxhp && pokemon.species.baseStats.hp !== 1) {
+				pokemon.hp = Math.max(1, Math.round(pokemon.hp * maxhp / pokemon.maxhp));
+				pokemon.baseMaxhp = pokemon.maxhp = maxhp;
+				this.battle.add('-sethp', pokemon, pokemon.getHealth, '[silent]');
+			}
 			this.battle.add('-message', `${pokemon.name} Gigantamaxed!`);
 			pokemon.canTerastallize = null;
 			for (const ally of pokemon.side.pokemon) ally.canMegaEvo = false;
