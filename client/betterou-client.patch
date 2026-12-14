@@ -1096,10 +1096,69 @@ index 2d71cc2..83c40cf 100644
  			if (!move.noPPBoosts) pp = (pp / 5 + 1) * 4;
  		}
 diff --git a/play.pokemonshowdown.com/src/battle-tooltips.ts b/play.pokemonshowdown.com/src/battle-tooltips.ts
-index a825df4..bf9b4d4 100644
+index a825df4..9159926 100644
 --- a/play.pokemonshowdown.com/src/battle-tooltips.ts
 +++ b/play.pokemonshowdown.com/src/battle-tooltips.ts
-@@ -1015,6 +1015,8 @@ export class BattleTooltips {
+@@ -24,6 +24,7 @@ export class ModifiableValue {
+ 	serverPokemon: ServerPokemon;
+ 	itemName: string;
+ 	abilityName: string;
++	passiveName: string;
+ 	weatherName: string;
+ 	isAccuracy = false;
+ 	constructor(battle: Battle, pokemon: Pokemon, serverPokemon: ServerPokemon) {
+@@ -35,6 +36,11 @@ export class ModifiableValue {
+ 		this.itemName = this.battle.dex.items.get(serverPokemon.item).name;
+ 		const ability = serverPokemon.ability || pokemon?.ability || serverPokemon.baseAbility;
+ 		this.abilityName = this.battle.dex.abilities.get(ability).name;
++		// Pokerogue: the passive ability (always active) modifies values like the ability
++		const passives = battle.tier.includes('Pokerogue') && window.BattleTeambuilderTable?.gen9pokerogue?.passives;
++		const species = battle.dex.species.get(pokemon?.getSpeciesForme() || serverPokemon.speciesForme || '');
++		this.passiveName = (passives && (passives[species.id] ||
++			passives[toID(species.changesFrom || species.baseSpecies)])) || '';
+ 		this.weatherName = this.battle.dex.moves.get(battle.weather).exists ?
+ 			this.battle.dex.moves.get(battle.weather).name : this.battle.dex.abilities.get(battle.weather).name;
+ 	}
+@@ -64,7 +70,7 @@ export class ModifiableValue {
+ 		return true;
+ 	}
+ 	tryAbility(abilityName: string) {
+-		if (abilityName !== this.abilityName) return false;
++		if (abilityName !== this.abilityName && abilityName !== this.passiveName) return false;
+ 		if (this.pokemon?.volatiles['gastroacid']) {
+ 			this.comment.push(` (${abilityName} suppressed by Gastro Acid)`);
+ 			return false;
+@@ -638,6 +644,8 @@ export class BattleTooltips {
+ 		if (pokemon.ability === '(suppressed)') serverPokemon.ability = '(suppressed)';
+ 		let ability = toID(serverPokemon.ability || pokemon.ability || serverPokemon.baseAbility);
+ 		let item = this.battle.dex.items.get(serverPokemon.item);
++		// Pokerogue: the passive ability counts too
++		const passive = ability === 'suppressed' ? '' : toID(this.getPokemonPassive(pokemon, serverPokemon));
+ 
+ 		let value = new ModifiableValue(this.battle, pokemon, serverPokemon);
+ 		let [moveType, category] = this.getMoveType(move, value, gmaxMove || isZOrMax === 'maxmove');
+@@ -820,16 +828,16 @@ export class BattleTooltips {
+ 			if (move.flags.powder && this.battle.gen > 5) {
+ 				text += `<p class="movetag">&#x2713; ${TL.tag.powder} <small>(${TL.tagHint.powder})</small></p>`;
+ 			}
+-			if (move.flags.punch && ability === 'ironfist') {
++			if (move.flags.punch && (ability === 'ironfist' || passive === 'ironfist')) {
+ 				text += `<p class="movetag">&#x2713; ${TL.tag.fist} <small>(${TL.tagHint.fist})</small></p>`;
+ 			}
+-			if (move.flags.pulse && ability === 'megalauncher') {
++			if (move.flags.pulse && (ability === 'megalauncher' || passive === 'megalauncher')) {
+ 				text += `<p class="movetag">&#x2713; ${TL.tag.pulse} <small>(${TL.tagHint.pulse})</small></p>`;
+ 			}
+-			if (move.flags.bite && ability === 'strongjaw') {
++			if (move.flags.bite && (ability === 'strongjaw' || passive === 'strongjaw')) {
+ 				text += `<p class="movetag">&#x2713; ${TL.tag.bite} <small>(${TL.tagHint.bite})</small></p>`;
+ 			}
+-			if ((move.recoil || move.hasCrashDamage) && ability === 'reckless') {
++			if ((move.recoil || move.hasCrashDamage) && (ability === 'reckless' || passive === 'reckless')) {
+ 				text += `<p class="movetag">&#x2713; ${TL.tag.recoil} <small>(${TL.tagHint.recoil})</small></p>`;
+ 			}
+ 			if (move.flags.bullet) {
+@@ -1015,6 +1023,8 @@ export class BattleTooltips {
  
  		let abilityText = '';
  		if (supportsAbilities) {
@@ -1108,7 +1167,265 @@ index a825df4..bf9b4d4 100644
  			abilityText = this.getPokemonAbilityText(
  				clientPokemon, serverPokemon, isActive, !!illusionIndex && illusionIndex > 1
  			);
-@@ -1615,7 +1617,7 @@ export class BattleTooltips {
+@@ -1184,10 +1194,13 @@ export class BattleTooltips {
+ 		const ability = toID(
+ 			clientPokemon?.effectiveAbility(serverPokemon) ?? (serverPokemon.ability || serverPokemon.baseAbility)
+ 		);
++		// Pokerogue: the passive ability counts too (unless abilities are suppressed)
++		const passive = ability === 'suppressed' ? '' : toID(this.getPokemonPassive(clientPokemon, serverPokemon));
++		const hasAbility = (id: string) => ability === id || passive === id;
+ 
+ 		// check for burn, paralysis, guts, quick feet
+ 		if (pokemon.status) {
+-			if (this.battle.gen > 2 && ability === 'guts') {
++			if (this.battle.gen > 2 && hasAbility('guts')) {
+ 				stats.atk = Math.floor(stats.atk * 1.5);
+ 			} else if (this.battle.gen < 2 && pokemon.status === 'brn') {
+ 				stats.atk = Math.floor(stats.atk * 0.5);
+@@ -1212,7 +1225,7 @@ export class BattleTooltips {
+ 			'machobrace', 'poweranklet', 'powerband', 'powerbelt', 'powerbracer', 'powerlens', 'powerweight',
+ 		];
+ 		if (
+-			(ability === 'klutz' && !speedHalvingEVItems.includes(item)) ||
++			(hasAbility('klutz') && !speedHalvingEVItems.includes(item)) ||
+ 			this.battle.hasPseudoWeather('Magic Room') ||
+ 			clientPokemon?.volatiles['embargo']
+ 		) {
+@@ -1267,10 +1280,10 @@ export class BattleTooltips {
+ 		if (item === 'choiceband' && !clientPokemon?.volatiles['dynamax']) {
+ 			stats.atk = Math.floor(stats.atk * 1.5);
+ 		}
+-		if (ability === 'purepower' || ability === 'hugepower') {
++		if (hasAbility('purepower') || hasAbility('hugepower')) {
+ 			stats.atk *= 2;
+ 		}
+-		if (ability === 'hustle' || (ability === 'gorillatactics' && !clientPokemon?.volatiles['dynamax'])) {
++		if (hasAbility('hustle') || (hasAbility('gorillatactics') && !clientPokemon?.volatiles['dynamax'])) {
+ 			stats.atk = Math.floor(stats.atk * 1.5);
+ 		}
+ 		if (weather) {
+@@ -1280,21 +1293,21 @@ export class BattleTooltips {
+ 			if (this.pokemonHasType(pokemon, 'Ice') && weather === 'snowscape') {
+ 				stats.def = Math.floor(stats.def * 1.5);
+ 			}
+-			if (ability === 'sandrush' && weather === 'sandstorm') {
++			if (hasAbility('sandrush') && weather === 'sandstorm') {
+ 				speedModifiers.push(2);
+ 			}
+-			if (ability === 'slushrush' && (weather === 'hail' || weather === 'snowscape')) {
++			if (hasAbility('slushrush') && (weather === 'hail' || weather === 'snowscape')) {
+ 				speedModifiers.push(2);
+ 			}
+ 			if (item !== 'utilityumbrella') {
+ 				if (weather === 'sunnyday' || weather === 'desolateland') {
+-					if (ability === 'chlorophyll') {
++					if (hasAbility('chlorophyll')) {
+ 						speedModifiers.push(2);
+ 					}
+-					if (ability === 'solarpower') {
++					if (hasAbility('solarpower')) {
+ 						stats.spa = Math.floor(stats.spa * 1.5);
+ 					}
+-					if (ability === 'orichalcumpulse') {
++					if (hasAbility('orichalcumpulse')) {
+ 						stats.atk = Math.floor(stats.atk * 1.3333);
+ 					}
+ 					let allyActive = clientPokemon?.side.active;
+@@ -1310,13 +1323,13 @@ export class BattleTooltips {
+ 					}
+ 				}
+ 				if (weather === 'raindance' || weather === 'primordialsea') {
+-					if (ability === 'swiftswim') {
++					if (hasAbility('swiftswim')) {
+ 						speedModifiers.push(2);
+ 					}
+ 				}
+ 			}
+ 		}
+-		if (ability === 'defeatist' && serverPokemon.hp <= serverPokemon.maxhp / 2) {
++		if (hasAbility('defeatist') && serverPokemon.hp <= serverPokemon.maxhp / 2) {
+ 			stats.atk = Math.floor(stats.atk * 0.5);
+ 			stats.spa = Math.floor(stats.spa * 0.5);
+ 		}
+@@ -1325,7 +1338,7 @@ export class BattleTooltips {
+ 				stats.atk = Math.floor(stats.atk * 0.5);
+ 				speedModifiers.push(0.5);
+ 			}
+-			if (ability === 'unburden' && clientPokemon.volatiles['itemremoved'] && !item) {
++			if (hasAbility('unburden') && clientPokemon.volatiles['itemremoved'] && !item) {
+ 				speedModifiers.push(2);
+ 			}
+ 			for (const statName of Dex.statNamesExceptHP) {
+@@ -1339,10 +1352,10 @@ export class BattleTooltips {
+ 			}
+ 		}
+ 		if (pokemon.status) {
+-			if (ability === 'marvelscale') {
++			if (hasAbility('marvelscale')) {
+ 				stats.def = Math.floor(stats.def * 1.5);
+ 			}
+-			if (ability === 'quickfeet') {
++			if (hasAbility('quickfeet')) {
+ 				speedModifiers.push(1.5);
+ 			}
+ 		}
+@@ -1350,14 +1363,14 @@ export class BattleTooltips {
+ 			stats.def = Math.floor(stats.def * 1.5);
+ 			stats.spd = Math.floor(stats.spd * 1.5);
+ 		}
+-		if (ability === 'grasspelt' && this.battle.hasPseudoWeather('Grassy Terrain')) {
++		if (hasAbility('grasspelt') && this.battle.hasPseudoWeather('Grassy Terrain')) {
+ 			stats.def = Math.floor(stats.def * 1.5);
+ 		}
+ 		if (this.battle.hasPseudoWeather('Electric Terrain')) {
+-			if (ability === 'surgesurfer') {
++			if (hasAbility('surgesurfer')) {
+ 				speedModifiers.push(2);
+ 			}
+-			if (ability === 'hadronengine') {
++			if (hasAbility('hadronengine')) {
+ 				stats.spa = Math.floor(stats.spa * 1.3333);
+ 			}
+ 		}
+@@ -1371,10 +1384,10 @@ export class BattleTooltips {
+ 			stats.spa = Math.floor(stats.spa * 1.5);
+ 			stats.spd = Math.floor(stats.spd * 1.5);
+ 		}
+-		if (clientPokemon && (ability === 'plus' || ability === 'minus')) {
++		if (clientPokemon && (hasAbility('plus') || hasAbility('minus'))) {
+ 			let allyActive = clientPokemon.side.active;
+ 			if (allyActive.length > 1) {
+-				let abilityName = (ability === 'plus' ? 'Plus' : 'Minus');
++				let abilityName = (hasAbility('plus') ? 'Plus' : 'Minus');
+ 				for (const ally of allyActive) {
+ 					if (!ally || ally === clientPokemon || ally.fainted) continue;
+ 					let allyAbility = this.getAllyAbility(ally);
+@@ -1397,26 +1410,26 @@ export class BattleTooltips {
+ 		if (item === 'ironball' || speedHalvingEVItems.includes(item)) {
+ 			speedModifiers.push(0.5);
+ 		}
+-		if (ability === 'furcoat') {
++		if (hasAbility('furcoat')) {
+ 			stats.def *= 2;
+ 		}
+ 		if (this.battle.abilityActive('Vessel of Ruin')) {
+-			if (ability !== 'vesselofruin') {
++			if (!hasAbility('vesselofruin')) {
+ 				stats.spa = Math.floor(stats.spa * 0.75);
+ 			}
+ 		}
+ 		if (this.battle.abilityActive('Sword of Ruin')) {
+-			if (ability !== 'swordofruin') {
++			if (!hasAbility('swordofruin')) {
+ 				stats.def = Math.floor(stats.def * 0.75);
+ 			}
+ 		}
+ 		if (this.battle.abilityActive('Tablets of Ruin')) {
+-			if (ability !== 'tabletsofruin') {
++			if (!hasAbility('tabletsofruin')) {
+ 				stats.atk = Math.floor(stats.atk * 0.75);
+ 			}
+ 		}
+ 		if (this.battle.abilityActive('Beads of Ruin')) {
+-			if (ability !== 'beadsofruin') {
++			if (!hasAbility('beadsofruin')) {
+ 				stats.spd = Math.floor(stats.spd * 0.75);
+ 			}
+ 		}
+@@ -1426,46 +1439,46 @@ export class BattleTooltips {
+ 			if (pokemon.name === 'Felucia') {
+ 				speedModifiers.push(1.5);
+ 			}
+-			if (ability === 'misspelled') {
++			if (hasAbility('misspelled')) {
+ 				stats.spa = Math.floor(stats.spa * 1.5);
+ 			}
+-			if (ability === 'fortifyingfrost' && weather === 'snowscape') {
++			if (hasAbility('fortifyingfrost') && weather === 'snowscape') {
+ 				stats.spa = Math.floor(stats.spa * 1.5);
+ 				stats.spd = Math.floor(stats.spd * 1.5);
+ 			}
+ 			if (weather === 'deserteddunes' && this.pokemonHasType(pokemon, 'Rock')) {
+ 				stats.spd = Math.floor(stats.spd * 1.25);
+ 			}
+-			if (weather === 'stormsurge' && ability === 'swiftswim') {
++			if (weather === 'stormsurge' && hasAbility('swiftswim')) {
+ 				speedModifiers.push(2);
+ 			}
+-			if (pokemon.status && ability === 'fortifiedmetal') {
++			if (pokemon.status && hasAbility('fortifiedmetal')) {
+ 				stats.atk = Math.floor(stats.atk * 1.5);
+ 			}
+-			if (ability === 'grassyemperor' && this.battle.hasPseudoWeather('Grassy Terrain')) {
++			if (hasAbility('grassyemperor') && this.battle.hasPseudoWeather('Grassy Terrain')) {
+ 				stats.atk = Math.floor(stats.atk * 1.3333);
+ 			}
+-			if (ability === 'magicalmysterycharge' && this.battle.hasPseudoWeather('Electric Terrain')) {
++			if (hasAbility('magicalmysterycharge') && this.battle.hasPseudoWeather('Electric Terrain')) {
+ 				stats.spd = Math.floor(stats.spd * 1.5);
+ 			}
+-			if (ability === 'youkaiofthedusk' || ability === 'galeguard') {
++			if (hasAbility('youkaiofthedusk') || hasAbility('galeguard')) {
+ 				stats.def *= 2;
+ 			}
+-			if (ability === 'climatechange') {
++			if (hasAbility('climatechange')) {
+ 				if (weather === 'snowscape') {
+ 					stats.def = Math.floor(stats.def * 1.5);
+ 					stats.spd = Math.floor(stats.spd * 1.5);
+ 				}
+ 				if (weather === 'sunnyday' || weather === 'desolateland') stats.spa = Math.floor(stats.spa * 1.5);
+ 			}
+-			if (item !== 'utilityumbrella' && ability === 'ridethesun' &&
++			if (item !== 'utilityumbrella' && hasAbility('ridethesun') &&
+ 				(weather === 'sunnyday' || weather === 'desolateland')) {
+ 				speedModifiers.push(2);
+ 			}
+-			if (ability === 'soulsurfer' && this.battle.hasPseudoWeather('Electric Terrain')) {
++			if (hasAbility('soulsurfer') && this.battle.hasPseudoWeather('Electric Terrain')) {
+ 				speedModifiers.push(2);
+ 			}
+-			if (ability === 'orchardsgift' && this.battle.hasPseudoWeather('Grassy Terrain')) {
++			if (hasAbility('orchardsgift') && this.battle.hasPseudoWeather('Grassy Terrain')) {
+ 				stats.spa = Math.floor(stats.spa * 1.5);
+ 				stats.spd = Math.floor(stats.spd * 1.5);
+ 			}
+@@ -1474,21 +1487,21 @@ export class BattleTooltips {
+ 				stats.spd = Math.floor(stats.spd * 1.5);
+ 			}
+ 			if (this.battle.abilityActive('quagofruin')) {
+-				if (ability !== 'quagofruin') {
++				if (!hasAbility('quagofruin')) {
+ 					stats.def = Math.floor(stats.def * 0.85);
+ 				}
+ 			}
+ 			if (this.battle.abilityActive('clodofruin')) {
+-				if (ability !== 'clodofruin') {
++				if (!hasAbility('clodofruin')) {
+ 					stats.atk = Math.floor(stats.atk * 0.85);
+ 				}
+ 			}
+ 			if (this.battle.abilityActive('blitzofruin')) {
+-				if (ability !== 'blitzofruin') {
++				if (!hasAbility('blitzofruin')) {
+ 					speedModifiers.push(0.75);
+ 				}
+ 			}
+-			if (this.battle.hasPseudoWeather('Anfield Atmosphere') && ability === 'youllneverwalkalone') {
++			if (this.battle.hasPseudoWeather('Anfield Atmosphere') && hasAbility('youllneverwalkalone')) {
+ 				stats.atk = Math.floor(stats.atk * 1.25);
+ 				stats.def = Math.floor(stats.def * 1.25);
+ 				stats.spd = Math.floor(stats.spd * 1.25);
+@@ -1526,7 +1539,7 @@ export class BattleTooltips {
+ 		stats.spe *= chainedSpeedModifier;
+ 		stats.spe = stats.spe % 1 > 0.5 ? Math.ceil(stats.spe) : Math.floor(stats.spe);
+ 
+-		if (pokemon.status === 'par' && ability !== 'quickfeet') {
++		if (pokemon.status === 'par' && !hasAbility('quickfeet')) {
+ 			if (this.battle.gen > 6) {
+ 				stats.spe = Math.floor(stats.spe * 0.5);
+ 			} else {
+@@ -1615,7 +1628,7 @@ export class BattleTooltips {
  			move = this.battle.dex.moves.get(moveName);
  			maxpp = (move.pp === 1 || move.noPPBoosts ? move.pp : move.pp * 8 / 5);
  			if (this.battle.gen < 3) maxpp = Math.min(61, maxpp);
@@ -1117,7 +1434,7 @@ index a825df4..bf9b4d4 100644
  				let pp = move.pp > 20 ? 20 : move.pp;
  				maxpp = (pp === 1 || move.noPPBoosts) ? pp : (pp / 5 + 1) * 4;
  			}
-@@ -1712,7 +1714,7 @@ export class BattleTooltips {
+@@ -1712,7 +1725,7 @@ export class BattleTooltips {
  			max = tr(tr(tr((2 * baseSpe + 31) * level / 100 + 5) * maxNatureMult) * tr((70 / 255 / 10 + 1) * 100) / 100);
  			if (tier.includes('No Restrictions')) max += 200;
  			else if (tier.includes('Random')) max += 20;
@@ -1126,7 +1443,7 @@ index a825df4..bf9b4d4 100644
  			ev0 = Dex.getChampionsStat('spe', baseSpe, 0, level);
  			ev84 = Dex.getChampionsStat('spe', baseSpe, 11, level);
  			ev252 = Dex.getChampionsStat('spe', baseSpe, 32, level);
-@@ -2945,7 +2947,19 @@ export class BattleTooltips {
+@@ -2945,7 +2958,19 @@ export class BattleTooltips {
  		}
  		return ally.effectiveAbility(serverPokemon);
  	}
@@ -1147,7 +1464,7 @@ index a825df4..bf9b4d4 100644
  		const abilityData: { ability: string, baseAbility: string, possibilities: string[] } = {
  			ability: '', baseAbility: '', possibilities: [],
  		};
-@@ -2978,16 +2992,29 @@ export class BattleTooltips {
+@@ -2978,16 +3003,29 @@ export class BattleTooltips {
  				abilityData.baseAbility = serverPokemon.baseAbility;
  			}
  		}
@@ -1179,7 +1496,7 @@ index a825df4..bf9b4d4 100644
  		if (!isActive) {
  			// for switch tooltips, only show the original ability
  			const ability = abilityData.baseAbility || abilityData.ability;
-@@ -3012,6 +3039,10 @@ export class BattleTooltips {
+@@ -3012,6 +3050,10 @@ export class BattleTooltips {
  			}
  			text = '<small>' + TL.label(TL`Ability`) + '</small>' + TL`?` + TL` (${parenthetical})`;
  		}
@@ -1190,7 +1507,7 @@ index a825df4..bf9b4d4 100644
  		// misbehaving ad (see 8c8b1175)
  		return text.replace(/Download/g, 'Down<!-- -->load');
  	}
-@@ -3037,7 +3068,7 @@ export class BattleStatGuesser {
+@@ -3037,7 +3079,7 @@ export class BattleStatGuesser {
  			this.formatid.includes('metronomebattle') ||
  			this.formatid.endsWith('norestrictions')
  		);
@@ -1199,7 +1516,7 @@ index a825df4..bf9b4d4 100644
  		this.supportsEVs = !this.formatid.includes('letsgo') && !this.useStatPoints;
  		this.supportsAVs = !this.supportsEVs && this.formatid.endsWith('norestrictions');
  	}
-@@ -3653,7 +3684,7 @@ export function BattleStatOptimizer(set: Dex.PokemonSet, formatid: ID) {
+@@ -3653,7 +3695,7 @@ export function BattleStatOptimizer(set: Dex.PokemonSet, formatid: ID) {
  		((formatid.endsWith('hackmons') || formatid.endsWith('bh')) && dex.gen !== 6) ||
  		formatid.includes('metronomebattle') || formatid.endsWith('norestrictions')
  	);
