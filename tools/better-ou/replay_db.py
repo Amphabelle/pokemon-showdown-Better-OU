@@ -164,8 +164,11 @@ class ReplayDB:
 			joins += f' JOIN replayplayers p{i} ON p{i}.id = r.id AND p{i}.playerid = ?'
 			args.append(user)
 		if formatid:
-			where.append('r.formatid = ?')
-			args.append(formatid)
+			formatids = self.matching_formats(formatid)
+			if not formatids:
+				return []
+			where.append(f'r.formatid IN ({",".join("?" * len(formatids))})')
+			args += formatids
 		if not users and not formatid:
 			return self.recent()
 		order = 'r.rating DESC, r.uploadtime DESC' if by_rating else 'r.uploadtime DESC'
@@ -173,6 +176,17 @@ class ReplayDB:
 		with self.connect() as db:
 			rows = db.execute(sql, args + [50 * (page - 1)]).fetchall()
 		return [self.summary(row) for row in rows]
+
+	def matching_formats(self, formatid):
+		"""The format ids a search means: "bou" or "BOU" finds [Gen 9] BOU (gen9bou), like "ou" finds gen9ou.
+
+		An exact match (with or without the generation) wins; otherwise every format whose id contains it."""
+		with self.connect() as db:
+			known = [row[0] for row in db.execute('SELECT DISTINCT formatid FROM replays')]
+		for candidate in (formatid, 'gen9' + formatid):
+			if candidate in known:
+				return [candidate]
+		return [f for f in known if formatid in f]
 
 	def get(self, fullid, count_view=False):
 		"""A replay by its full id (ID, or ID-PASSWORDpw for a private replay); None if not found."""
