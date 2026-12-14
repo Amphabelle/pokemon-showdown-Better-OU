@@ -1199,7 +1199,7 @@ index a825df4..91238bd 100644
  	if (!(useStatPoints || supportsEVs) || ignoreEVLimits) return null;
  
 diff --git a/play.pokemonshowdown.com/src/battle.ts b/play.pokemonshowdown.com/src/battle.ts
-index c7fbdb6..ceb15a2 100644
+index c7fbdb6..35aa933 100644
 --- a/play.pokemonshowdown.com/src/battle.ts
 +++ b/play.pokemonshowdown.com/src/battle.ts
 @@ -367,9 +367,10 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
@@ -1216,13 +1216,17 @@ index c7fbdb6..ceb15a2 100644
  			}
  			if (ppUsed[0] > maxpp) ppUsed[0] = maxpp;
  			if (ppUsed[0] < ppUsed[1]) ppUsed[0] = ppUsed[1];
-@@ -3547,6 +3548,10 @@ export class Battle {
+@@ -3547,6 +3548,14 @@ export class Battle {
  			if (this.format.isChampions) {
  				this.dex = Dex.mod('champions' as ID);
  			}
 +			// Pokerogue OU: Pokerogue stats and abilities, G-Max formes included
 +			if (this.tier.includes('Pokerogue') && window.BattleTeambuilderTable?.gen9pokerogue) {
 +				this.dex = Dex.mod('gen9pokerogue' as ID);
++			}
++			// Better OU: the sheet's abilities (shown as possible abilities in tooltips) and moves
++			if (/\] B[OURNPZ]U$/.test(this.tier) && window.BattleTeambuilderTable?.gen9betterou) {
++				this.dex = Dex.mod('gen9betterou' as ID);
 +			}
  			this.log(args);
  			break;

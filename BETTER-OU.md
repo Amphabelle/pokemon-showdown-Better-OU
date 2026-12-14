@@ -134,6 +134,6 @@ node build && node tools/pokerogue/import.js /tmp/pokerogue
 
 Comme sur le serveur officiel : le bouton « Upload and share replay » enregistre le replay et donne un lien `https://<site>/replays/<id>`. Le site des replays officiel (`replay.pokemonshowdown.com` du dépôt du client : recherche par joueur(s) et format, tri par classement, replays récents, lecteur) est servi à `/replays/` par `tools/better-ou/serve-client.py`, avec les données de notre client (BOU, Pokerogue).
 
-- Le serveur écrit chaque replay dans `logs/replays/ID.json` ; `tools/better-ou/replay_db.py` les range dans la base SQLite `logs/replays.db` et répond à la même API que le serveur officiel (`/api/replays/search`, `/api/replays/recent`, `/ID.json`, `/ID.log`, `/ID.inputlog`, `/search.json`).
+- Le serveur écrit chaque replay dans `logs/replays/ID.json` ; `tools/better-ou/replay_db.py` les range dans la base SQLite `logs/replays.db` et répond à la même API que le serveur officiel (`/api/replays/search`, `/api/replays/recent`, `/ID.json`, `/ID.log`, `/ID.inputlog`, `/search.json`). Les données brutes sont aussi à `/replays/ID.log` (log complet en `text/plain; charset=utf-8`, sans connexion ; 404 si le replay n'existe pas ; `-MOTDEPASSEpw` à la fin de l'id pour un replay privé).
 - Pas de connexion sur le site des replays : un replay privé s'ouvre seulement avec son lien (avec mot de passe), et les replays ne peuvent pas être modifiés depuis le site.
 - Activé par défaut quand le serveur tourne en `--no-security` (option `localreplays` dans la config).

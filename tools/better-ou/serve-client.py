@@ -44,6 +44,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 		params = {k: v[-1] for k, v in urllib.parse.parse_qs(query).items()}
 		if path == '/replays':
 			return self.redirect('/replays/' + ('?' + query if query else ''))
+		# raw replay data, like replay.pokemonshowdown.com/ID.log (also under /replays/ID.log)
+		match = re.fullmatch(r'(?:/replays)?/([a-z0-9]+-[a-z0-9-]+)\.(json|log|inputlog)', path)
+		if match:
+			replay = replay_db.get(match.group(1), count_view='countview' in params)
+			if not replay:
+				return self.send_text('Replay not found\n', 'text/plain; charset=utf-8', 404)
+			if match.group(2) == 'json':
+				return self.send_json(replay)
+			text = (replay['log'] if match.group(2) == 'log' else replay['inputlog']) or ''
+			return self.send_text(text, 'text/plain; charset=utf-8')
 		if path.startswith('/replays/'):
 			# the replay site: the page is the same for the search and every replay (the URL says what to show)
 			return self.send_file(os.path.join(replay_site, 'betterou.html'), 'text/html; charset=utf-8')
@@ -53,15 +63,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 			return self.replay_api(path[13:], params)
 		if path == '/search.json':
 			return self.send_json(self.search(params))
-		match = re.fullmatch(r'/([a-z0-9]+-[a-z0-9-]+)\.(json|log|inputlog)', path)
-		if match:
-			replay = replay_db.get(match.group(1), count_view='countview' in params)
-			if not replay:
-				return self.send_error(404, 'Replay not found')
-			if match.group(2) == 'json':
-				return self.send_json(replay)
-			text = (replay['log'] if match.group(2) == 'log' else replay['inputlog']) or ''
-			return self.send_text(text, 'text/plain; charset=utf-8')
 		if path == '/js/replay-embed.js':
 			# the replay player loads its scripts and data from this client, not play.pokemonshowdown.com
 			return self.send_file(os.path.join(self.directory, 'js', 'replay-embed.js'), 'application/javascript',
@@ -103,10 +104,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 	def send_json(self, data):
 		self.send_text(json.dumps(data), 'application/json')
 
-	def send_text(self, text, content_type):
+	def send_text(self, text, content_type, status=200):
 		data = text.encode('utf-8')
-		self.send_response(200)
+		self.send_response(status)
 		self.send_header('Content-Type', content_type)
+		# replay data can be read by other sites and tools (like the official replay server)
+		self.send_header('Access-Control-Allow-Origin', '*')
 		self.send_header('Content-Length', str(len(data)))
 		self.end_headers()
 		self.wfile.write(data)
