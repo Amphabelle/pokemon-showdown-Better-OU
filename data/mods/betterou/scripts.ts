@@ -143,9 +143,14 @@ export const Scripts: ModdedBattleScriptsData = {
 			if (!this.data.Learnsets[id]) this.data.Learnsets[id] = { learnset: {} };
 			const entry = this.modData('Learnsets', id);
 			if (!entry.learnset) entry.learnset = {};
+			const sheetMoves: string[] = [];
 			for (const move of NewMoves[id]) {
 				if (!entry.learnset[move]) entry.learnset[move] = ['9M'];
 				else if (!entry.learnset[move].includes('9M')) entry.learnset[move] = [...entry.learnset[move], '9M'];
+				else continue;
+				sheetMoves.push(move);
+			}
+			if (this.data.Pokedex[id]) (this.modData('Pokedex', id) as any).betterOUSheetMoves = sheetMoves;
 			}
 		}
 		for (const group of SHARED_LEARNSETS) {
