@@ -151,7 +151,6 @@ export const Scripts: ModdedBattleScriptsData = {
 				sheetMoves.push(move);
 			}
 			if (this.data.Pokedex[id]) (this.modData('Pokedex', id) as any).betterOUSheetMoves = sheetMoves;
-			}
 		}
 		for (const group of SHARED_LEARNSETS) {
 			const union: { [move: string]: true } = {};
