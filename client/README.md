@@ -1,23 +1,28 @@
 # Interface Showdown pour Better OU
 
-L'interface officielle de Showdown ne lit pas les mods personnalisés : sans ce patch, le Teambuilder affiche les données National Dex classiques.
-`betterou-client.patch` ajoute au client [smogon/pokemon-showdown-client](https://github.com/smogon/pokemon-showdown-client) :
+L'interface (client) est dans son propre dépôt : [Amphabelle/pokemon-showdown-client-bou](https://github.com/Amphabelle/pokemon-showdown-client-bou), branche `better-ou`.
+C'est un fork de [smogon/pokemon-showdown-client](https://github.com/smogon/pokemon-showdown-client) avec nos changements (teambuilder BOU et Pokerogue, infobulles, passifs, Gigamax, mots de passe, site des replays).
 
-- `build-tools/build-betterou` : génère la table `gen9betterou` du Teambuilder (utilisée par les formats BOU, BUU… et Multi BOU) (talents, capacités, tiers B.O.U., légalité Legacy, objets, description de Dry Pass) à partir du mod `betterou` de ce dépôt. Il est lancé automatiquement par `node build full`.
-- l'affichage des talents ajoutés par Better OU (section « Better OU abilities ») ;
-- la reconnaissance des formats BOU (`gen9bou`, `gen9buu`… `gen9multibou`) dans le Teambuilder.
+Ce dossier ne garde que des images copiées dans le client à l'installation : `betterou-bg.jpg` (fond du site) et `dynamax-band.png`.
+
+## Modifier le client
+
+Modifie les fichiers du dépôt du client sur la branche `better-ou` (le crayon de GitHub suffit).
+Le workflow « Better OU build » de ce dépôt compile alors le serveur et le client ensemble (`tools/better-ou/build-release.sh` du dépôt du serveur),
+et le serveur installe le résultat tout seul en 15 à 20 minutes, comme pour un changement du serveur.
+
+Les données BOU et Pokerogue du teambuilder (talents, attaques, tiers…) ne sont pas dans le client :
+`build-tools/build-betterou` (dans le client) les lit dans le serveur au moment de la compilation.
 
 ## Compiler le client
 
 Il faut Node.js 22.18 ou plus récent.
 
 ```
-git clone https://github.com/smogon/pokemon-showdown-client.git
-cd pokemon-showdown-client
-git checkout e6e9bf8   # version sur laquelle le patch a été fait (facultatif)
-git apply /chemin/vers/pokemon-showdown-Better-OU/client/betterou-client.patch
+git clone -b better-ou https://github.com/Amphabelle/pokemon-showdown-client-bou.git
+cd pokemon-showdown-client-bou
 git clone -b better-ou https://github.com/Amphabelle/pokemon-showdown-Better-OU.git caches/pokemon-showdown
-(cd caches/pokemon-showdown && npm install)
+(cd caches/pokemon-showdown && npm install && node build)
 node build full --no-update
 ```
 
@@ -26,19 +31,7 @@ L'interface compilée se trouve dans `play.pokemonshowdown.com/`.
 ## Tester en local
 
 ```
-cd play.pokemonshowdown.com
-python3 -m http.server 8080 --bind 127.0.0.1
+python3 /chemin/vers/pokemon-showdown-Better-OU/tools/better-ou/serve-client.py play.pokemonshowdown.com 8080 8000 127.0.0.1
 ```
 
-Puis ouvre `http://127.0.0.1:8080/testclient-old.html?~~localhost:8000` (le serveur Better OU doit tourner sur le port 8000).
-Ferme la fenêtre « security restrictions » avec *Cancel*.
-Si le serveur est lancé avec `--no-security`, choisis ton pseudo en tapant `/trn TonPseudo,0,` dans le chat.
-
-## Après un changement de la feuille
-
-Mets à jour le mod côté serveur (voir `BETTER-OU.md`), puis dans le client :
-
-```
-(cd caches/pokemon-showdown && git pull)
-node build full --no-update
-```
+Puis ouvre `http://127.0.0.1:8080/` (le serveur Better OU doit tourner sur le port 8000).

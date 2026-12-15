@@ -8,7 +8,7 @@
 # installs everything for the VM's normal user). Progress: /var/log/better-ou-install.log
 #
 # - Pokémon Showdown server (Better OU fork), auto-synced with the B.O.U. sheet
-# - Better OU teambuilder (patched client)
+# - Better OU teambuilder (client repository Amphabelle/pokemon-showdown-client-bou)
 # - HTTPS with a free Let's Encrypt certificate (Caddy) on https://<ip-with-dashes>.sslip.io/
 #   (DOMAIN=your.domain to use your own, NO_HTTPS=1 for plain http on port 80)
 # - swap, low-memory settings on small VMs, OS firewall (Oracle images block ports by default)
@@ -41,8 +41,7 @@ fi
 
 REPO=https://github.com/Amphabelle/pokemon-showdown-Better-OU.git
 BRANCH=better-ou
-CLIENT_REPO=https://github.com/smogon/pokemon-showdown-client.git
-CLIENT_COMMIT=e6e9bf8
+CLIENT_REPO=https://github.com/Amphabelle/pokemon-showdown-client-bou.git
 SHEET=${SHEET:-1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8}
 SERVER_DIR=$HOME/pokemon-showdown-Better-OU
 CLIENT_DIR=$HOME/pokemon-showdown-client
@@ -141,17 +140,17 @@ fi
 
 step "Interface (Teambuilder Better OU)"
 if [ ! -d "$CLIENT_DIR/.git" ]; then
-	git clone "$CLIENT_REPO" "$CLIENT_DIR"
+	git clone --depth 1 -b better-ou "$CLIENT_REPO" "$CLIENT_DIR"
 fi
 cd "$CLIENT_DIR"
-git checkout -q -- . && git clean -qfd -e caches/ -e node_modules/ -e .betterou-patch
-git checkout -q "$CLIENT_COMMIT"
-git apply "$SERVER_DIR/client/betterou-client.patch"
+git remote set-url origin "$CLIENT_REPO"
+git fetch -q --depth 1 origin better-ou
+git checkout -q -f FETCH_HEAD
+git clean -qfd -e caches/ -e node_modules/
 mkdir -p caches
 ln -sfn "$SERVER_DIR" caches/pokemon-showdown
 npm install --no-audit --no-fund
 node build full --no-update
-sha256sum "$SERVER_DIR/client/betterou-client.patch" | cut -d' ' -f1 > .betterou-patch
 mkdir -p play.pokemonshowdown.com/fx && cp "$SERVER_DIR/client/betterou-bg.jpg" play.pokemonshowdown.com/fx/betterou-bg.jpg
 cp "$SERVER_DIR/client/dynamax-band.png" play.pokemonshowdown.com/fx/dynamax-band.png
 
@@ -195,7 +194,7 @@ sudo systemctl enable better-ou better-ou-client
 sudo systemctl restart better-ou better-ou-client
 # automatic updates from GitHub, and remember which version is installed
 bash "$SERVER_DIR/tools/better-ou/install-auto-update.sh"
-git -C "$SERVER_DIR" rev-parse HEAD > "$HOME/.better-ou-deployed"
+echo "$(git -C "$SERVER_DIR" rev-parse HEAD) $(git -C "$CLIENT_DIR" rev-parse HEAD)" > "$HOME/.better-ou-deployed"
 
 ip=$(public_ip || echo IP_DU_SERVEUR)
 if [ -z "${NO_HTTPS:-}" ]; then

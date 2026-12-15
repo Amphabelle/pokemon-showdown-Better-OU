@@ -15,7 +15,7 @@ Ce fork ajoute le format **[Gen 9] BOU** (Better OU, avec ses tiers inférieurs 
 | Dry Pass : Baton Pass ne transmet rien | `data/mods/betterou/moves.ts` |
 | Banlist et clauses de l'onglet *Banlist*, unban de l'Eevium Z | `config/formats.ts` |
 | Better UU / RU / NU / PU / ZU : mêmes règles, avec les tiers B.O.U. supérieurs (et leurs BL) bannis | `config/formats.ts` |
-| Teambuilder qui affiche les changements | `client/` (patch de l'interface) |
+| Teambuilder qui affiche les changements | dépôt du client [Amphabelle/pokemon-showdown-client-bou](https://github.com/Amphabelle/pokemon-showdown-client-bou) (branche `better-ou`, voir `client/README.md`) |
 
 ## Mise à jour automatique depuis la feuille
 
@@ -76,7 +76,7 @@ Options : `DOMAIN=bou.mondomaine.fr` pour un vrai nom de domaine, `NO_HTTPS=1` p
 ### Ensuite
 
 - Choisir son pseudo : `/trn TonPseudo,0,` dans le chat.
-- Mises à jour automatiques : toutes les 15 minutes, le serveur vérifie la branche `better-ou` sur GitHub et installe tout seul la nouvelle version (timer `better-ou-update`, journal : `journalctl -u better-ou-update`).
+- Mises à jour automatiques : toutes les 15 minutes, le serveur vérifie la branche `better-ou` des deux dépôts (serveur et [client](https://github.com/Amphabelle/pokemon-showdown-client-bou)) sur GitHub et installe tout seul la nouvelle version, compilée par le workflow « Better OU build » du dépôt qui a changé (`tools/better-ou/build-release.sh`) (timer `better-ou-update`, journal : `journalctl -u better-ou-update`).
 - Mise à jour rapide du serveur (sans recompiler l'interface) : `curl -fsSL https://raw.githubusercontent.com/Amphabelle/pokemon-showdown-Better-OU/better-ou/tools/better-ou/update-server.sh | bash`
 - Journaux : `journalctl -u better-ou -f`.
 - Comme le serveur tourne sans la connexion officielle (`--no-security`), les pseudos ne sont pas protégés : ne donne pas de rang dans `config/usergroups.csv`.
