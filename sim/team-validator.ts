@@ -2619,9 +2619,12 @@ export class TeamValidator {
 			if (formeCantInherit && dex.gen < 9) break;
 
 			let sources = learnset[moveid] || [];
+			if (checkingPrevo && (species as any).betterOUSheetMoves?.includes(moveid)) {
+				sources = sources.filter(source => source !== '9M');
+			}
 			if (moveid === 'sketch') {
 				sketch = true;
-			} else if (learnset['sketch']) {
+			} else if (learnset['sketch'] && !(species as any).betterOUSheetMoves?.includes('sketch')) {
 				if (move.flags['nosketch'] || move.isZ || move.isMax) {
 					cantLearnReason = `can't be Sketched.`;
 				} else if (move.gen > 7 && !canSketchPostGen7Moves &&
