@@ -231,6 +231,14 @@ async function main() {
 					return;
 				}
 				if (/clause/i.test(text)) return; // clauses are rules, set in config/formats.ts
+								// "A + B": A and B can't be on the same Pokémon (e.g. Baton Pass + Tidy Up)
+					if (/\s\+\s/.test(text)) {
+						const parts = text.split(/\s+\+\s+/).map(part => [Dex.species, Dex.items, Dex.abilities, Dex.moves]
+							.map(t => t.get(part.replace(/\.$/, ''))).find(e => e.exists));
+						if (parts.some(p => !p)) return warnings.push(`Banlist: unknown entry "${text}"`);
+						otherBans.push(parts.map(p => p.name).join(' + '));
+						return;
+				}
 				const name = text.replace(/\s+on every pok[eé]mon\.?$/i, '').replace(/\.$/, '');
 				const found = [Dex.items, Dex.abilities, Dex.moves].map(t => t.get(name)).find(e => e.exists);
 				if (!found) return warnings.push(`Banlist: unknown entry "${text}"`);
