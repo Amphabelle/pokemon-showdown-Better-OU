@@ -43,13 +43,14 @@ function rulesetBans(ruleset: string[], seen = new Set<string>()): Set<string> {
 	}
 	return bans;
 }
-
-/** Better OU banlist: Banlist tab of the B.O.U. sheet (kept in sync by tools/better-ou/sync-sheet.js) */
+const BETTER_OU_BANLIST: string[] = (() => {
+	const alreadyBanned = rulesetBans(BETTER_OU_RULESET);
 	return [
 		...BetterOUBanlist.filter(ban => !alreadyBanned.has(ban.toLowerCase().replace(/[^a-z0-9]+/g, ''))),
 		// Baton Pass can't be in the same moveset as these moves
 		'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin',
 	];
+})();
 
 /**
  * Better OU lower tiers: bans every Pokémon from the given B.O.U. tiers.
