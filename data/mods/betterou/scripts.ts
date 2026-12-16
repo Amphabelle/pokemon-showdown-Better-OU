@@ -2,6 +2,7 @@ import { Moves as ChampionsMoves } from '../champions/moves';
 import { MovesText } from '../../text/moves';
 import { Moves as BetterOUMoves } from './moves';
 import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, PlayableFormes, Tiers } from './boosts';
+import { Scripts as ChampionsScripts } from '../champions/scripts';
 
 /** Moves changed by this mod's moves.ts (read now: the Dex later adds every inherited move to that table) */
 const OWN_MOVES = new Set(Object.keys(BetterOUMoves));
@@ -24,6 +25,9 @@ const SHARED_LEARNSETS = [
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	// Champions PP: no PP Ups (a 20 PP move has 20 PP in battle, not 32)
+	pokemon: {
+		formeChange: ChampionsScripts.pokemon?.formeChange,
+	},
 	calculatePP(move, ppUps) {
 		return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
 	},
