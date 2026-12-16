@@ -167,7 +167,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		banlist: [
 			'ND Uber', 'ND AG', 'Berserk Gene', 'Arena Trap', 'Booster Energy', 'Last Respects', 'Hidden Power',
 			'King\'s Rock', 'Moody', 'Shadow Tag', 'Quick Claw', 'Shed Tail', 'Razor Fang', 'Assist', 'Dynamic Punch',
-			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay',
+			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay', 'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin'
 		],
 	},
 
