@@ -161,7 +161,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		gameType: 'multi',
 		tournamentShow: false,
 		ruleset: [
-			'Standard NatDex', 'Sleep Moves Clause', 'Baton Pass Stat Clause', 'Species Reveal Clause', 'No Freeze Mod',
+			'Standard NatDex', 'Sleep Moves Clause', 'Dry Pass Clause', 'Species Reveal Clause', 'No Freeze Mod',
 			'Tera Type Preview', 'Terapagos Terastallization Clause',
 		],
 		banlist: [
