@@ -82,6 +82,7 @@ export const commands: Chat.ChatCommands = {
 	ds8: 'dexsearch',
 	dsearch: 'dexsearch',
 	nds: 'dexsearch',
+	bds: 'dexsearch',
 	async dexsearch(target, room, user, connection, cmd, message) {
 		this.checkBroadcast();
 		if (!target) return this.parse('/help dexsearch');
@@ -97,12 +98,13 @@ export const commands: Chat.ChatCommands = {
 				target = split.join(',');
 			}
 		}
+		if (cmd === 'bds') target += ', mod=betterou';
 		const defaultFormat = this.extractFormat(room?.settings.defaultFormat || room?.battle?.format);
 		if (!getMod(target).count) {
 			const dex = defaultFormat.dex;
 			if (dex) target += `, mod=${dex.currentMod}`;
 		}
-		if (cmd === 'nds' ||
+		if (cmd === 'nds' || cmd === 'bds' ||
 			(defaultFormat.format && Dex.formats.getRuleTable(defaultFormat.format).has('natdexmod'))) {
 			target += ', natdex';
 		}
@@ -677,6 +679,8 @@ function runDexsearch(target: string, cmd: string, message: string, isTest: bool
 		nfe: 'NFE',
 		lc: 'LC',
 		cap: 'CAP', caplc: 'CAP LC', capnfe: 'CAP NFE',
+		bou: 'BOU', buubl: 'BUUBL', buu: 'BUU', brubl: 'BRUBL', bru: 'BRU', bnubl: 'BNUBL', bnu: 'BNU',
+		bpubl: 'BPUBL', bpu: 'BPU', bzubl: 'BZUBL', bzu: 'BZU',
 	});
 	const singlesTiersValues: { [k: string]: number } = Object.assign(Object.create(null), {
 		AG: 14, Uber: 13,
@@ -689,6 +693,7 @@ function runDexsearch(target: string, cmd: string, message: string, isTest: bool
 		NFE: 1, 'CAP NFE': 1,
 		LC: 0, 'CAP LC': 0,
 		Illegal: -1,
+		BOU: 12, BUUBL: 11, BUU: 10, BRUBL: 9, BRU: 8, BNUBL: 7, BNU: 6, BPUBL: 5, BPU: 4, BZUBL: 3, BZU: 2,
 	});
 	const allDoublesTiers: { [k: string]: TierTypes.Singles | TierTypes.Other } = Object.assign(Object.create(null), {
 		doublesubers: 'DUber', doublesuber: 'DUber', duber: 'DUber', dubers: 'DUber',

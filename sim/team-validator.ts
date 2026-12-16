@@ -1153,7 +1153,7 @@ export class TeamValidator {
 		const dex = this.dex;
 
 		const allowAVs = !ruleTable.has('lgpenormalrules');
-		const useStatPoints = dex.currentMod.startsWith('champions');
+		const useStatPoints = dex.currentMod.startsWith('champions') || dex.currentMod === 'pokerogue';
 		const evLimit = ruleTable.evLimit;
 		const canBottleCap = dex.gen >= 7 && (set.level >= (dex.gen < 9 ? 100 : 50) || !ruleTable.has('obtainablemisc'));
 
@@ -1629,6 +1629,9 @@ export class TeamValidator {
 		const problems = [];
 		const item = dex.items.get(set.item);
 		const species = dex.species.get(set.species);
+
+		// Better OU: some battle-only formes can start the battle as themselves
+		if ((species as any).betterOUPlayable) return [];
 
 		if (species.name === 'Necrozma-Ultra') {
 			const whichMoves = (set.moves.map(toID).includes('sunsteelstrike' as ID) ? 1 : 0) +
@@ -2616,9 +2619,12 @@ export class TeamValidator {
 			if (formeCantInherit && dex.gen < 9) break;
 
 			let sources = learnset[moveid] || [];
+			if (checkingPrevo && (species as any).betterOUSheetMoves?.includes(moveid)) {
+				sources = sources.filter(source => source !== '9M');
+			}
 			if (moveid === 'sketch') {
 				sketch = true;
-			} else if (learnset['sketch']) {
+			} else if (learnset['sketch'] && !(species as any).betterOUSheetMoves?.includes('sketch')) {
 				if (move.flags['nosketch'] || move.isZ || move.isMax) {
 					cantLearnReason = `can't be Sketched.`;
 				} else if (move.gen > 7 && !canSketchPostGen7Moves &&

@@ -463,6 +463,14 @@ exports.autolockdown = true;
 exports.noguestsecurity = false;
 
 /**
+ * localreplays - Better OU: save replays in logs/replays (served at /replays/ID by
+ *   tools/better-ou/serve-client.py) instead of the official replay server.
+ *   Defaults to noguestsecurity (a private server without login server).
+ * @type {boolean | undefined}
+ */
+// exports.localreplays = true;
+
+/**
  * tourroom - specify a room to receive tournament announcements (defaults to
  * the room 'tournaments').
  * tourannouncements - announcements are only allowed in these rooms

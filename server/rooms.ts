@@ -1010,6 +1010,12 @@ export abstract class BasicRoom {
 		if (this.users[user.id]) return false;
 
 		Chat.runHandlers('onBeforeRoomJoin', this, user, connection);
+		// Better OU: count the user first, otherwise the join message isn't sent
+		// when the room was empty (send() skips rooms with userCount 0), e.g. a
+		// guest logging in alone in the Lobby left the user list empty
+		this.users[user.id] = user;
+		this.userCount++;
+
 		if (user.named) {
 			this.reportJoin('j', user.getIdentityWithStatus(this), user);
 		}
@@ -1017,8 +1023,6 @@ export abstract class BasicRoom {
 		const staffIntro = this.getStaffIntroMessage(user);
 		if (staffIntro) this.sendUser(user, staffIntro);
 
-		this.users[user.id] = user;
-		this.userCount++;
 		this.checkAutoModchat(user);
 
 		this.game?.onJoin?.(user, connection);
@@ -1881,9 +1885,11 @@ export class GlobalRoomState {
 		const devRoom = Rooms.get('development');
 		if (devRoom) {
 			devRoom.add(crashMessage).update();
+		} else if (Rooms.get('staff')) {
+			// Better OU: crash reports go to the staff room only, not to every player in the Lobby
+			Rooms.get('staff')!.add(crashMessage).update();
 		} else {
 			Rooms.lobby?.add(crashMessage).update();
-			Rooms.get('staff')?.add(crashMessage).update();
 		}
 		if (privateCrashMessage) {
 			upperStaffRoom!.add(privateCrashMessage).update();
@@ -2119,6 +2125,44 @@ export class GameRoom extends BasicRoom {
 				connection?.popup(`Your replay could not be saved: ${e}`);
 				throw e;
 			}
+			return;
+		}
+
+		// Better OU: a private server (no login server) keeps its replays itself: logs/replays/ID.json
+		// goes into the replay database of tools/better-ou/serve-client.py (the replay site at /replays/)
+		if (Config.localreplays ?? Config.noguestsecurity) {
+			const replay = {
+				id,
+				log,
+				players: battle.players.map(p => p.name),
+				format: format.name,
+				rating: Math.round(rating || 0) || null,
+				private: hidden,
+				password,
+				inputlog: battle.inputLog?.join('\n') || null,
+				uploadtime: Math.trunc(Date.now() / 1000),
+			};
+			await FS('logs/replays').mkdirp();
+			// written under another name first: the replay site only reads complete files
+			await FS(`logs/replays/${id}.json.tmp`).write(JSON.stringify(replay));
+			await FS(`logs/replays/${id}.json.tmp`).rename(FS(`logs/replays/${id}.json`).path);
+			const fullid = password ? `${id}-${password}pw` : id;
+			const url = `/replays/${fullid}`;
+			let privacyNote = '';
+			if (password) {
+				// say why the replay is private (it isn't listed in the replay search)
+				const setters = [...(this.privacySetter || [])].map(userid => Users.get(userid)?.name || userid);
+				const reason = this.hideReplay ? `/hidereplay was used in this battle` :
+					setters.length ? `${setters.join(' and ')} chose "Don't allow spectators"` :
+					`this battle was made private`;
+				privacyNote = Utils.html`<p><small>This replay is private (only people with the link can see it, ` +
+					`and it isn't listed in the search) because ${reason}. To make it public, both players can type ` +
+					`<code>/publicroom</code> in the battle, then upload the replay again.</small></p>`;
+			}
+			connection?.popup(
+				`|html|<p>Your replay has been uploaded! It's available at:</p><p> ` +
+				`<a class="no-panel-intercept" href="${url}" target="_blank">${url}</a></p>${privacyNote}`
+			);
 			return;
 		}
 

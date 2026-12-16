@@ -1,0 +1,45 @@
+# Better OU: builds the server and the teambuilder on GitHub, so that small servers
+# (1 GB VMs) only have to download the result (tools/better-ou/update-server.sh).
+# The client repository (Amphabelle/pokemon-showdown-client-bou) has the same workflow,
+# run when the client changes.
+name: Better OU build
+
+on:
+  push:
+    branches: [ better-ou ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: better-ou-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: server
+      - uses: actions/checkout@v4
+        with:
+          repository: Amphabelle/pokemon-showdown-client-bou
+          ref: better-ou
+          path: client
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Build the server and the teambuilder
+        run: bash server/tools/better-ou/build-release.sh server client .
+      - name: Publish (release "better-ou-build")
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view better-ou-build >/dev/null 2>&1 || gh release create better-ou-build --prerelease \
+            --target better-ou --title "Better OU build" --notes "Built automatically, used by tools/better-ou/update-server.sh"
+          gh release upload better-ou-build better-ou-build.tar.gz --clobber
+          # sha.txt last: servers only download the archive once it matches the commits they want
+          gh release upload better-ou-build sha.txt --clobber
