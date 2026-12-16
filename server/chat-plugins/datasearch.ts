@@ -695,7 +695,6 @@ function runDexsearch(target: string, cmd: string, message: string, isTest: bool
 		Illegal: -1,
 		BOU: 12, BUUBL: 11, BUU: 10, BRUBL: 9, BRU: 8, BNUBL: 7, BNU: 6, BPUBL: 5, BPU: 4, BZUBL: 3, BZU: 2,
 	});
-	});
 	const allDoublesTiers: { [k: string]: TierTypes.Singles | TierTypes.Other } = Object.assign(Object.create(null), {
 		doublesubers: 'DUber', doublesuber: 'DUber', duber: 'DUber', dubers: 'DUber',
 		doublesou: 'DOU', dou: 'DOU',
