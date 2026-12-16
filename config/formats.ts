@@ -97,7 +97,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	///////////////////////////////////////////////////////////////////
 
 	{
-		section: "Better OU",
+		section: "BOU",
 	},
 	{
 		name: "[Gen 9] BOU",
