@@ -25,7 +25,7 @@ import {
 // Same clauses as the mandatory challenge command of the sheet's Rules tab
 const BETTER_OU_RULESET = [
 	'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod', 'No Freeze Mod',
-	'Dry Pass Clause', 'Species Reveal Clause', '!! EV Limit = 66', 'Level Clause Mod',
+	'Dry Pass Clause', 'Species Reveal Clause', '!! EV Limit = 67', 'Level Clause Mod',
 	'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
 	'No Full Para Mod', 'Max IVs Mod',
 ];
