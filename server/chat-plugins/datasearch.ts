@@ -303,6 +303,7 @@ export const commands: Chat.ChatCommands = {
 	ms8: 'movesearch',
 	msearch: 'movesearch',
 	nms: 'movesearch',
+	bms: 'movesearch',
 	async movesearch(target, room, user, connection, cmd, message) {
 		this.checkBroadcast();
 		if (!target) return this.parse('/help movesearch');
@@ -322,7 +323,8 @@ export const commands: Chat.ChatCommands = {
 			const dex = this.extractFormat(room?.settings.defaultFormat || room?.battle?.format).dex;
 			if (dex) target += `, mod=${dex.currentMod}`;
 		}
-		if (cmd === 'nms') target += ', natdex';
+		if (cmd === 'nms' || cmd === 'bms') target += ', natdex';
+		if (cms === 'bms') target += ', mod=betterou';
 		const response = await runSearch({
 			target,
 			cmd: 'movesearch',
