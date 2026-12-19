@@ -27,6 +27,7 @@ const BETTER_OU_RULESET = [
 	'Standard NatDex', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Freeze Clause Mod', 'No Freeze Mod',
 	'Dry Pass Clause', 'Species Reveal Clause', '!! EV Limit = 508',
 	'Terapagos Terastallization Clause', 'Max Level = 100', 'Max Move Count = 4',
+	'No Full Para Mod', 'Max IVs Mod',
 ];
 
 /** Everything the rules above already ban (banning it twice is an error) */
@@ -61,6 +62,9 @@ function betterOUTier(name: string, desc: string, bannedTiers: string[]): import
 	const isAllowed = (id: string) => !bannedTiers.includes(BetterOUTiers[id]);
 	const megaOnly: { [id: string]: string[] } = {};
 	const banlist: string[] = [];
+	// BOU's own bans are inherited: banning them again is an error
+	const norm = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
+	const alreadyBannedInBOU = new Set(BETTER_OU_BANLIST.map(norm));
 	for (const id in BetterOUTiers) {
 		if (isAllowed(id)) continue;
 		const allowedMegas = (BetterOUMegas[id] || []).filter(isAllowed);
@@ -68,8 +72,8 @@ function betterOUTier(name: string, desc: string, bannedTiers: string[]): import
 			megaOnly[id] = allowedMegas;
 		} else if (BetterOUBaseBans[id]) {
 			// "Aegislash" would also ban Aegislash-Blade, which has its own tier
-			banlist.push(...BetterOUBaseBans[id].filter(ban => !BETTER_OU_BANLIST.includes(ban)));
-		} else {
+			banlist.push(...BetterOUBaseBans[id].filter(ban => !alreadyBannedInBOU.has(norm(ban))));
+		} else if (!alreadyBannedInBOU.has(norm(id))) {
 			banlist.push(id);
 		}
 	}
@@ -78,7 +82,8 @@ function betterOUTier(name: string, desc: string, bannedTiers: string[]): import
 		desc,
 		mod: 'betterou',
 		ruleset: ['[Gen 9] BOU'],
-		banlist,
+		// (a Pokémon can be reached through several entries: ban it once)
+		banlist: banlist.filter((ban, i) => banlist.findIndex(other => norm(other) === norm(ban)) === i),
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
 			const allowedMegas = megaOnly[species.id];

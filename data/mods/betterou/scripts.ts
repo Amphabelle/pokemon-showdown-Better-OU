@@ -1,7 +1,7 @@
 import { Moves as ChampionsMoves } from '../champions/moves';
 import { MovesText } from '../../text/moves';
 import { Moves as BetterOUMoves } from './moves';
-import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, PlayableFormes, Tiers } from './boosts';
+import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, PlayableFormes, Tiers, Banlist } from './boosts';
 import { Scripts as ChampionsScripts } from '../champions/scripts';
 
 /** Moves changed by this mod's moves.ts (read now: the Dex later adds every inherited move to that table) */
@@ -89,6 +89,21 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 		}
 
+		// Pokémon that are neither on the sheet nor banned on the Banlist tab don't exist in Better OU
+		const banned = new Set(Banlist.map(name => this.toID(name.replace(/-Base$/, ''))));
+		for (const id in this.data.Pokedex) {
+			const species = this.data.Pokedex[id];
+			if (Tiers[id] || species.isNonstandard === 'CAP' || species.isNonstandard === 'Custom') continue;
+			// Megas, Primals and battle-only formes are chosen through their base Pokémon
+			if (/^(Mega|Primal)/.test(species.forme || '') || species.battleOnly) continue;
+			const baseId = this.toID(species.baseSpecies);
+			if (Tiers[baseId] || banned.has(id) || banned.has(baseId)) continue;
+			if (!this.data.FormatsData[id]) this.data.FormatsData[id] = {};
+			const formatsData = this.modData('FormatsData', id);
+			formatsData.tier = 'Illegal';
+			formatsData.natDexTier = 'Illegal';
+		}
+
 		// Battle-only formes with their own row on the sheet (Aegislash-Blade, Darmanitan-Zen...) can start the battle
 		// as themselves: they get their own tier, abilities (below) and a movepool starting from their base forme's
 		for (const id of PlayableFormes) {
@@ -130,10 +145,10 @@ export const Scripts: ModdedBattleScriptsData = {
 			const ls = entry.learnset!;
 			// Legacy: event incompatibilities are removed, event moves can be combined freely
 			if (entry.eventOnly) entry.eventOnly = false;
+			// Every move can also be learned without any restriction ('9M'): moves from different sources
+			// (egg moves, events, older generations...) never conflict with each other
 			for (const move in ls) {
-				if (ls[move].some((source: string) => source.charAt(1) === 'S') && !ls[move].includes('9M')) {
-					ls[move] = [...ls[move], '9M'];
-				}
+				if (!ls[move].includes('9M')) ls[move] = [...ls[move], '9M'];
 			}
 			for (const move of UNIVERSAL_MOVES) {
 				if (!ls[move]) ls[move] = ['9M'];

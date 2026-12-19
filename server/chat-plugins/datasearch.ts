@@ -11,6 +11,7 @@
 import * as ConfigLoader from '../config-loader';
 import { ProcessManager, Utils } from '../../lib';
 import type { FormatData } from '../../sim/dex-formats';
+import { BannedMoves as BetterOUBannedMoves } from '../../data/mods/betterou/boosts';
 
 interface DexOrGroup {
 	abilities: { [k: string]: boolean };
@@ -305,6 +306,7 @@ export const commands: Chat.ChatCommands = {
 	ms8: 'movesearch',
 	msearch: 'movesearch',
 	nms: 'movesearch',
+	bms: 'movesearch',
 	async movesearch(target, room, user, connection, cmd, message) {
 		this.checkBroadcast();
 		if (!target) return this.parse('/help movesearch');
@@ -320,11 +322,12 @@ export const commands: Chat.ChatCommands = {
 				target = split.join(',');
 			}
 		}
+		if (cmd === 'bms') target += ', mod=betterou';
 		if (!getMod(target).count) {
 			const dex = this.extractFormat(room?.settings.defaultFormat || room?.battle?.format).dex;
 			if (dex) target += `, mod=${dex.currentMod}`;
 		}
-		if (cmd === 'nms') target += ', natdex';
+		if (cmd === 'nms' || cmd === 'bms') target += ', natdex';
 		const response = await runSearch({
 			target,
 			cmd: 'movesearch',
@@ -2054,6 +2057,10 @@ function runMovesearch(target: string, cmd: string, message: string, isTest: boo
 	for (const mon of targetMons) {
 		const species = mod.species.get(mon.name);
 		const lsetData = mod.species.getMovePool(species.id, !!nationalSearch);
+		// Better OU: moves with a cross on the sheet are not in the movepool (also for Megas, which inherit their base forme's)
+		if (mod.currentMod === 'betterou') {
+			for (const moveid of BetterOUBannedMoves[species.id] || []) lsetData.delete(moveid as ID);
+		}
 		// This pokemon's learnset needs to be excluded, so we perform a difference operation
 		// on the valid moveset and this pokemon's moveset.
 		if (mon.shouldBeExcluded) {

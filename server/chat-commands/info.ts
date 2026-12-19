@@ -595,6 +595,8 @@ export const commands: Chat.ChatCommands = {
 		target = target.trim();
 		const gen = parseInt(cmd.substr(-1));
 		if (gen) target += `, gen${gen}`;
+		// Better OU: /bdt is /dt in the Better OU mod
+		if (cmd === 'bdt' && target) target += ', betterou';
 
 		const { dex, format, targets } = this.splitFormat(target, true, true);
 
@@ -613,7 +615,7 @@ export const commands: Chat.ChatCommands = {
 			}
 		}
 		const newTargets = dex.dataSearch(target);
-		const showDetails = (cmd.startsWith('dt') || cmd === 'details');
+		const showDetails = (cmd.startsWith('dt') || cmd === 'details' || cmd === 'bdt');
 		const textLanguage = Chat.getDexLanguage(this.language);
 		const TL = this.TL;
 		if (!newTargets?.length) {
@@ -911,6 +913,7 @@ export const commands: Chat.ChatCommands = {
 	],
 
 	dt: 'details',
+	bdt: 'details',
 	dt1: 'details',
 	dt2: 'details',
 	dt3: 'details',

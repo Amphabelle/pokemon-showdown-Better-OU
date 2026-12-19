@@ -1186,7 +1186,7 @@ export class TeamValidator {
 					set.ivs[statName] = HPdvs[statName]! * 2;
 				}
 				set.ivs.hp = -1;
-			} else if (!canBottleCap) {
+			} else if (!canBottleCap && !ruleTable.has('maxivsmod')) {
 				set.ivs = TeamValidator.fillStats(dex.types.get(set.hpType).HPivs, 31);
 			}
 		}
@@ -1231,7 +1231,9 @@ export class TeamValidator {
 			}
 		}
 
-		if (set.hpType && !canBottleCap) {
+		if (ruleTable.has('maxivsmod')) {
+			// Max IVs Mod: Hidden Power's type comes from the move, IVs are not checked
+		} else if (set.hpType && !canBottleCap) {
 			const ivHpType = dex.getHiddenPower(set.ivs).type;
 			if (set.hpType !== ivHpType) {
 				problems.push(`${name} has Hidden Power ${set.hpType}, but its IVs are for Hidden Power ${ivHpType}.`);

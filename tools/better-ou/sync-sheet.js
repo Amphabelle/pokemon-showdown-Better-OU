@@ -14,6 +14,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { propagateSiblings } = require('./sibling-formes');
 
 const DEFAULT_SHEET_ID = '1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8';
 const sheetUrl = (sheet, tab = 'Tiering & Boosts') => {
@@ -170,6 +171,10 @@ async function main() {
 		}
 	}
 
+	// formes that the sheet doesn't list get the tier and boosts of the row they come from
+	const siblings = propagateSiblings({ Dex, tiers, abilities, moves, bannedMoves, bannedAbilities, moveTarget });
+	console.log(`${siblings.length} formes copied from the row of their sibling.`);
+
 	// Mega Evolutions of each tiered Pokémon (used for lower tiers: a Mega can be in a lower tier than its base)
 	const megas = {};
 	for (const id in tiers) {
@@ -231,13 +236,13 @@ async function main() {
 					return;
 				}
 				if (/clause/i.test(text)) return; // clauses are rules, set in config/formats.ts
-								// "A + B": A and B can't be on the same Pokémon (e.g. Baton Pass + Tidy Up)
-					if (/\s\+\s/.test(text)) {
-						const parts = text.split(/\s+\+\s+/).map(part => [Dex.species, Dex.items, Dex.abilities, Dex.moves]
-							.map(t => t.get(part.replace(/\.$/, ''))).find(e => e.exists));
-						if (parts.some(p => !p)) return warnings.push(`Banlist: unknown entry "${text}"`);
-						otherBans.push(parts.map(p => p.name).join(' + '));
-						return;
+				// "A + B": A and B can't be on the same Pokémon (e.g. Baton Pass + Tidy Up)
+				if (/\s\+\s/.test(text)) {
+					const parts = text.split(/\s+\+\s+/).map(part => [Dex.species, Dex.items, Dex.abilities, Dex.moves]
+						.map(t => t.get(part.replace(/\.$/, ''))).find(e => e.exists));
+					if (parts.some(p => !p)) return warnings.push(`Banlist: unknown entry "${text}"`);
+					otherBans.push(parts.map(p => p.name).join(' + '));
+					return;
 				}
 				const name = text.replace(/\s+on every pok[eé]mon\.?$/i, '').replace(/\.$/, '');
 				const found = [Dex.items, Dex.abilities, Dex.moves].map(t => t.get(name)).find(e => e.exists);

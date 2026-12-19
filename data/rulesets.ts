@@ -89,6 +89,22 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			'Species Clause', 'Nickname Clause', 'OHKO Clause', 'Evasion Moves Clause', 'Overflow Stat Mod',
 		],
 	},
+	nofullparamod: {
+		effectType: 'Rule',
+		name: 'No Full Para Mod',
+		desc: "Paralysis still halves the Speed, but it can no longer prevent a Pok&eacute;mon from moving.",
+		onBegin() {
+			this.add('rule', 'No Full Para Mod: Paralysis no longer prevents a Pokemon from moving (Speed is still halved)');
+		},
+	},
+	maxivsmod: {
+		effectType: 'ValidatorRule',
+		name: 'Max IVs Mod',
+		desc: "All IVs are 31 and can't be changed. Hidden Power doesn't depend on IVs: its type is the one of the move.",
+		onChangeSet(set) {
+			set.ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
+		},
+	},
 	standardnatdex: {
 		effectType: 'ValidatorRule',
 		name: 'Standard NatDex',
