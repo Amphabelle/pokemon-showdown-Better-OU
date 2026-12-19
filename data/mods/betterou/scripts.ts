@@ -28,6 +28,8 @@ export const Scripts: ModdedBattleScriptsData = {
 	pokemon: {
 		formeChange: ChampionsScripts.pokemon?.formeChange,
 	},
+	// Stat Points like Pokémon Champions National Dex (see the 'Level Clause Mod' rule)
+	statModify: ChampionsScripts.statModify,
 	calculatePP(move, ppUps) {
 		return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
 	},

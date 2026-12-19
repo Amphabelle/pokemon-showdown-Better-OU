@@ -2454,7 +2454,17 @@ export const Chat = new class {
 		buf += `<span class="col bstcol"><em>BST<br />${species.bst}</em></span> `;
 		buf += '</span>';
 		buf += '</li>';
-		return `<div class="message"><ul class="utilichart">${buf}<li style="clear:both"></li></ul></div>`;
+		// Better OU: abilities added by the mod (extra ability slots), on their own line
+		let extra = '';
+		if (dex.currentMod === 'betterou') {
+			const names = Object.entries(species.abilities)
+				.filter(([slot]) => !['0', '1', 'H', 'S'].includes(slot))
+				.map(([, ability]) => dex.text.get(dex.abilities.get(ability), lang).name);
+			if (names.length) {
+				extra = `<div style="padding:2px 8px 4px;clear:both"><strong>B.O.U. abilities:</strong> ${names.join(', ')}</div>`;
+			}
+		}
+		return `<div class="message"><ul class="utilichart">${buf}<li style="clear:both"></li></ul>${extra}</div>`;
 	}
 	getDataMoveHTML(move: Move, options: DataHTMLRenderOptions = {}) {
 		const { dex = Dex } = options;
