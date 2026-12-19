@@ -590,7 +590,9 @@ export const commands: Chat.ChatCommands = {
 	stats: 'data',
 	dex: 'data',
 	pokedex: 'data',
+	bdt: 'data'
 	data(target, room, user, connection, cmd) {
+		if (cmd === 'bdt') target += ', mod=betterou';
 		if (!this.runBroadcast()) return;
 		target = target.trim();
 		const gen = parseInt(cmd.substr(-1));
