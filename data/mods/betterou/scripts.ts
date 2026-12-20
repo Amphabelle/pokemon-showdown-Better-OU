@@ -16,9 +16,14 @@ const UNIVERSAL_MOVES = [
 /** Legacy restrictions are removed: these "nonstandard" tags become legal */
 const LEGACY_TAGS = ['Past', 'Future', 'Unobtainable', 'LGPE', 'Legends'];
 
-/** Pokémon that share each other's learnsets ("Gender's legacy", "Moves of both Eevee") */
+/** Pokémon that share each other's learnsets ("Gender's legacy") */
 const SHARED_LEARNSETS = [
 	['meowstic', 'meowsticf'],
+];
+
+/** [from, to]: "to" also gets every move of "from", but not the other way round ("Moves of both Eevee":
+ * only Eevee-Starter gets the moves of both Eevee, so Eevee's evolutions don't inherit Starter's moves) */
+const ONE_WAY_LEARNSETS = [
 	['eevee', 'eeveestarter'],
 ];
 
@@ -182,6 +187,11 @@ export const Scripts: ModdedBattleScriptsData = {
 				const ls = this.modData('Learnsets', id).learnset!;
 				for (const move in union) if (!ls[move]) ls[move] = ['9M'];
 			}
+		}
+
+		for (const [from, to] of ONE_WAY_LEARNSETS) {
+			const ls = this.modData('Learnsets', to).learnset!;
+			for (const move in this.data.Learnsets[from]?.learnset || {}) if (!ls[move]) ls[move] = ['9M'];
 		}
 
 		// Moves with a cross on the sheet are removed from the Pokémon's movepool.
