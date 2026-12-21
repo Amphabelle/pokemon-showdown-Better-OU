@@ -1761,11 +1761,8 @@ export const Punishments = new class {
 		return IPTools.lookup(ip).then(({ dnsbl, host, hostType }) => {
 			user = connection.user || user;
 
-			if (hostType === 'proxy' && !user.trusted && !user.locked) {
-				user.locked = '#hostfilter';
-			} else if (dnsbl && !user.autoconfirmed) {
-				user.semilocked = '#dnsbl';
-			}
+			// Better OU: no automatic lock based on the IP (proxy / VPN / datacenter / DNSBL)
+			void dnsbl;
 			if (host) {
 				user.latestHost = host;
 				user.latestHostType = hostType;
