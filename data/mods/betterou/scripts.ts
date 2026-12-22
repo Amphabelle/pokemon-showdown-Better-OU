@@ -50,7 +50,15 @@ export const Scripts: ModdedBattleScriptsData = {
 				if (['inherit', 'isNonstandard', 'name', 'num'].includes(key)) continue;
 				const same = typeof value === 'function' ? value === base[key] :
 					JSON.stringify(value) === JSON.stringify(base[key]);
-				if (!same) changes[key] = value;
+				if (same) continue;
+				if (value && typeof value === 'object' && !Array.isArray(value) && (value as any).inherit) {
+					// partial change of an effect (e.g. Encore's condition): keep the rest of the base effect
+					const merged: any = { ...(base[key] || {}), ...(value as any) };
+					delete merged.inherit;
+					changes[key] = merged;
+				} else {
+					changes[key] = value;
+				}
 			}
 			if (!Object.keys(changes).length) continue;
 			const move = this.modData('Moves', id);
