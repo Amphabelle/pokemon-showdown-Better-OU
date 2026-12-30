@@ -64,6 +64,7 @@ if [ -n "$prebuilt" ] && curl -fsSL -o /tmp/better-ou-build.tar.gz "$prebuilt/be
 	fi
 	rm -f /tmp/better-ou-build.tar.gz
 	# latest data from the sheet (only the sheet data is rebuilt: quick)
+	node tools/better-ou/sync-twin-gambit.js >/dev/null 2>&1 || true
 	if node tools/better-ou/sync-sheet.js >/dev/null 2>&1; then
 		node tools/better-ou/compile-boosts.js
 		if [ -d "$CLIENT_DIR/.git" ]; then (cd "$CLIENT_DIR" && node build-tools/build-betterou); fi
@@ -75,7 +76,10 @@ elif [ -n "${BETTER_OU_AUTO:-}" ]; then
 else
 	echo "Pas de version compilée par GitHub : compilation sur le serveur (ça peut être long)"
 	# keep the latest data from the sheet (the reset above restored the repository's copy)
-	if [ -d dist ]; then node tools/better-ou/sync-sheet.js >/dev/null 2>&1 || true; fi
+	if [ -d dist ]; then
+		node tools/better-ou/sync-sheet.js >/dev/null 2>&1 || true
+		node tools/better-ou/sync-twin-gambit.js >/dev/null 2>&1 || true
+	fi
 	node build
 	if [ -d "$CLIENT_DIR/.git" ]; then
 		echo "Mise à jour de l'interface (Teambuilder), ça peut prendre un moment..."

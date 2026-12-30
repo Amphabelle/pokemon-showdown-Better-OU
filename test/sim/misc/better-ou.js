@@ -87,6 +87,36 @@ describe('Better OU', () => {
 	});
 });
 
+describe('Twin Gambit: tiers and bans of the sheet', () => {
+	const { Tiers, Banlist } = require('../../../dist/data/mods/twingambit/tiers');
+	const dex = Dex.mod('twingambit');
+	const validator = TeamValidator.get('gen9twingambit');
+	const validate = (name, item = '') => {
+		const species = dex.species.get(name);
+		return validator.validateTeam([{
+			species: species.name, ability: dex.species.get(species.isMega ? species.baseSpecies : name).abilities[0],
+			item: species.requiredItem || item, moves: ['protect'], nature: 'Serious', evs: { hp: 1 }, level: 100,
+		}]);
+	};
+
+	it('should give the letter of the sheet to its Pokémon, and Uber to the banned ones', () => {
+		for (const id in Tiers) assert.equal(dex.species.get(id).tier, Tiers[id], id);
+		const banned = Banlist.map(name => dex.species.get(name.replace(/-Base$/, ''))).filter(species => species.exists);
+		assert(banned.length > 0);
+		for (const species of banned) {
+			assert.equal(species.tier, 'Uber', species.name);
+			assert.false(species.id in Tiers, species.name);
+		}
+	});
+
+	it('should allow the Pokémon of the sheet, new Mega Evolutions included, and refuse the banned ones', () => {
+		assert.equal(validate('Heatran-Mega'), null);
+		assert.equal(validate('Dragonite'), null);
+		assert(validate('Mewtwo'));
+		assert(validate('Rayquaza'));
+	});
+});
+
 for (const [name, format, isMulti] of [['Better OU', 'gen9bou', false], ['Twin Gambit', 'gen9twingambit', true]]) {
 	describe(`${name}: Pokémon Champions mechanics`, () => {
 		afterEach(() => {

@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { propagateSiblings } = require('./sibling-formes');
+const { parseCSV } = require('./csv');
 
 const DEFAULT_SHEET_ID = '1rWDL59Ha99FaNdQn5bL03-ba23OsB8NYL_87PiFStp8';
 const sheetUrl = (sheet, tab = 'Tiering & Boosts') => {
@@ -30,39 +31,6 @@ const COL_NAME = [5, 6];
 const COL_ABILITIES = [9, 14];
 const COL_MOVES = [14, 22];
 const COL_LEGACY = [22, 38];
-
-function parseCSV(text) {
-	const rows = [];
-	let row = [], field = '', inQuotes = false;
-	for (let i = 0; i < text.length; i++) {
-		const c = text[i];
-		if (inQuotes) {
-			if (c === '"') {
-				if (text[i + 1] === '"') {
-					field += '"';
-					i++;
-				} else {
-					inQuotes = false;
-				}
-			} else {
-				field += c;
-			}
-		} else if (c === '"') {
-			inQuotes = true;
-		} else if (c === ',') {
-			row.push(field); field = '';
-		} else if (c === '\n') {
-			row.push(field);
-			rows.push(row);
-			row = [];
-			field = '';
-		} else if (c !== '\r') {
-			field += c;
-		}
-	}
-	if (field || row.length) { row.push(field); rows.push(row); }
-	return rows;
-}
 
 async function main() {
 	const { Dex } = require(path.join(ROOT, 'dist/sim'));

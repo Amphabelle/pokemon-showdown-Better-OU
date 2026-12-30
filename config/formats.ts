@@ -21,6 +21,7 @@ import {
 	Tiers as BetterOUTiers, Megas as BetterOUMegas, PlayableFormeBaseBans as BetterOUBaseBans,
 	Banlist as BetterOUBanlist,
 } from '../data/mods/betterou/boosts';
+import { Banlist as TwinGambitBanlist } from '../data/mods/twingambit/tiers';
 
 // Same clauses as the mandatory challenge command of the sheet's Rules tab
 const BETTER_OU_RULESET = [
@@ -44,6 +45,19 @@ function rulesetBans(ruleset: string[], seen = new Set<string>()): Set<string> {
 	}
 	return bans;
 }
+// Twin Gambit: the bans come from the "Bans" tab of the Twin Gambit Draft sheet
+const TWIN_GAMBIT_RULESET = [
+	'Standard NatDex', 'Sleep Moves Clause', 'Dry Pass Clause', 'Species Reveal Clause', 'No Freeze Mod',
+	'Tera Type Preview', 'Terapagos Terastallization Clause', 'No Full Para Mod',
+];
+const TWIN_GAMBIT_BANLIST: string[] = (() => {
+	const alreadyBanned = rulesetBans(TWIN_GAMBIT_RULESET);
+	return [
+		...TwinGambitBanlist.filter(ban => !alreadyBanned.has(ban.toLowerCase().replace(/[^a-z0-9]+/g, ''))),
+		// not on the sheet
+		'Zippy Zap', 'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin',
+	];
+})();
 const BETTER_OU_BANLIST: string[] = (() => {
 	const alreadyBanned = rulesetBans(BETTER_OU_RULESET);
 	return [
@@ -165,15 +179,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		mod: 'twingambit',
 		gameType: 'multi',
 		tournamentShow: false,
-		ruleset: [
-			'Standard NatDex', 'Sleep Moves Clause', 'Dry Pass Clause', 'Species Reveal Clause', 'No Freeze Mod',
-			'Tera Type Preview', 'Terapagos Terastallization Clause', 'No Full Para Mod',
-		],
-		banlist: [
-			'Berserk Gene', 'Arena Trap', 'Booster Energy', 'Last Respects', 'Hidden Power',
-			'King\'s Rock', 'Moody', 'Shadow Tag', 'Quick Claw', 'Shed Tail', 'Razor Fang', 'Assist', 'Dynamic Punch',
-			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay', 'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin',
-		],
+		ruleset: TWIN_GAMBIT_RULESET,
+		banlist: TWIN_GAMBIT_BANLIST,
 	},
 
 	// Pokerogue
