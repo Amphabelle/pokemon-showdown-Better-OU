@@ -63,7 +63,7 @@ function betterOUTier(name: string, desc: string, bannedTiers: string[]): import
 	const megaOnly: { [id: string]: string[] } = {};
 	const banlist: string[] = [];
 	// BOU's own bans are inherited: banning them again is an error
-	const norm = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
+	const norm = (ban: string) => ban.toLowerCase().replace(/[^a-z0-9]+/g, '');
 	const alreadyBannedInBOU = new Set(BETTER_OU_BANLIST.map(norm));
 	for (const id in BetterOUTiers) {
 		if (isAllowed(id)) continue;
@@ -162,17 +162,17 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		name: "[Gen 9] Twin Gambit",
 		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with Terastallization, Z-Moves and Mega Evolution.`,
-		mod: 'gen9',
+		mod: 'twingambit',
 		gameType: 'multi',
 		tournamentShow: false,
 		ruleset: [
 			'Standard NatDex', 'Sleep Moves Clause', 'Dry Pass Clause', 'Species Reveal Clause', 'No Freeze Mod',
-			'Tera Type Preview', 'Terapagos Terastallization Clause',
+			'Tera Type Preview', 'Terapagos Terastallization Clause', 'No Full Para Mod',
 		],
 		banlist: [
-			'ND Uber', 'ND AG', 'Berserk Gene', 'Arena Trap', 'Booster Energy', 'Last Respects', 'Hidden Power',
+			'Berserk Gene', 'Arena Trap', 'Booster Energy', 'Last Respects', 'Hidden Power',
 			'King\'s Rock', 'Moody', 'Shadow Tag', 'Quick Claw', 'Shed Tail', 'Razor Fang', 'Assist', 'Dynamic Punch',
-			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay', 'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin'
+			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay', 'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin',
 		],
 	},
 

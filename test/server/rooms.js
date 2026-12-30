@@ -46,6 +46,34 @@ describe('Rooms features', () => {
 			if (parent) parent.destroy();
 		});
 
+		it('should keep only the most recent empty battles on a private server (Better OU)', async () => {
+			Config.longbattlerooms = true;
+			const rooms = [];
+			try {
+				for (let i = 0; i < 45; i++) {
+					const users = [makeUser(), makeUser()];
+					rooms.push(Rooms.createBattle({
+						format: 'customgame', players: users.map(user => ({ user, team: packedTeam })), allowRenames: false,
+					}));
+					// someone is still in the first battle
+					if (!i) continue;
+					for (const user of users) {
+						user.disconnectAll();
+						user.destroy();
+					}
+				}
+				await new Promise(resolve => { setTimeout(resolve, 100); });
+				const open = rooms.filter(battleRoom => Rooms.rooms.get(battleRoom.roomid) === battleRoom);
+				assert.equal(open.length, 41);
+				assert(open.includes(rooms[0]));
+			} finally {
+				delete Config.longbattlerooms;
+				for (const battleRoom of rooms) {
+					if (Rooms.rooms.get(battleRoom.roomid) === battleRoom) battleRoom.destroy();
+				}
+			}
+		});
+
 		it('should allow two users to join the battle', () => {
 			const p1 = makeUser();
 			const p2 = makeUser();

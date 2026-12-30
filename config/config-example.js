@@ -471,6 +471,13 @@ exports.noguestsecurity = false;
 // exports.localreplays = true;
 
 /**
+ * longbattlerooms - Better OU: battles stay open for 24 hours after their last activity, instead of
+ *   10 minutes when empty and 40 minutes otherwise. Defaults to noguestsecurity.
+ * @type {boolean | undefined}
+ */
+// exports.longbattlerooms = true;
+
+/**
  * tourroom - specify a room to receive tournament announcements (defaults to
  * the room 'tournaments').
  * tourannouncements - announcements are only allowed in these rooms

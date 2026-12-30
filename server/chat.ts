@@ -2481,7 +2481,9 @@ export const Chat = new class {
 		buf += `<span class="col widelabelcol"><em>Accuracy</em><br>${typeof move.accuracy === 'number' ? (`${move.accuracy}%`) : '—'}</span> `;
 		const basePP = move.pp || 1;
 		let pp = Math.floor(move.noPPBoosts ? basePP : basePP * 8 / 5);
-		if (dex.currentMod.startsWith('champions')) pp = move.noPPBoosts ? basePP : (basePP / 5 + 1) * 4;
+		if (dex.currentMod.startsWith('champions') || ['betterou', 'pokerogue'].includes(dex.currentMod)) {
+			pp = move.noPPBoosts ? basePP : (basePP / 5 + 1) * 4;
+		}
 		buf += `<span class="col pplabelcol"><em>PP</em><br>${pp}</span> `;
 		if (!options.hideShortDescription) {
 			buf += `<span class="col movedesccol">${text.shortDesc || text.desc}</span> `;

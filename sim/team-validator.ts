@@ -527,7 +527,7 @@ export class TeamValidator {
 
 		let outOfBattleSpecies = species;
 		let tierSpecies = species;
-		if (ability.id === 'battlebond' && toID(species.baseSpecies) === 'greninja') {
+		if (ability.id === 'battlebond' && toID(species.baseSpecies) === 'greninja' && dex.currentMod !== 'betterou') {
 			outOfBattleSpecies = dex.species.get('greninjabond');
 			if (ruleTable.has('obtainableformes')) {
 				tierSpecies = outOfBattleSpecies;
@@ -661,7 +661,7 @@ export class TeamValidator {
 		}
 
 		const { outOfBattleSpecies, tierSpecies } = this.getValidationSpecies(set);
-		if (ability.id === 'battlebond' && toID(species.baseSpecies) === 'greninja') {
+		if (ability.id === 'battlebond' && toID(species.baseSpecies) === 'greninja' && dex.currentMod !== 'betterou') {
 			if (ruleTable.has('obtainablemisc')) {
 				if (set.gender && set.gender !== 'M') {
 					problems.push(`Battle Bond Greninja must be male.`);
@@ -1754,7 +1754,7 @@ export class TeamValidator {
 			}
 		}
 
-		if (species.baseSpecies === "Greninja" && toID(set.ability) === 'battlebond') {
+		if (species.baseSpecies === "Greninja" && toID(set.ability) === 'battlebond' && this.dex.currentMod !== 'betterou') {
 			set.species = "Greninja-Bond";
 		}
 		if (species.baseSpecies === "Rockruff" && toID(set.ability) === 'owntempo') {
@@ -1806,7 +1806,8 @@ export class TeamValidator {
 			setHas['tag:gigantamax'] = true;
 			isGmax = true;
 		}
-		if (tierSpecies.baseSpecies === 'Greninja' && toID(set.ability) === 'battlebond') {
+		if (tierSpecies.baseSpecies === 'Greninja' && toID(set.ability) === 'battlebond' &&
+			this.dex.currentMod !== 'betterou') {
 			setHas['pokemon:greninjabond'] = true;
 		}
 		if (tierSpecies.baseSpecies === 'Rockruff' && toID(set.ability) === 'owntempo') {
