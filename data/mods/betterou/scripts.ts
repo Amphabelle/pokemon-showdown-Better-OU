@@ -161,7 +161,12 @@ export const Scripts: ModdedBattleScriptsData = {
 				else continue;
 				sheetMoves.push(move);
 			}
-			if (this.data.Pokedex[id]) (this.modData('Pokedex', id) as any).betterOUSheetMoves = sheetMoves;
+			if (this.data.Pokedex[id]) {
+				const species = this.modData('Pokedex', id) as any;
+				species.betterOUSheetMoves = sheetMoves;
+				// a forme with its own row on the sheet doesn't get the moves added on its base forme's row
+				if (species.forme) species.betterOUOwnRow = true;
+			}
 		}
 		for (const [from, to] of ONE_WAY_LEARNSETS) {
 			const ls = this.modData('Learnsets', to).learnset!;

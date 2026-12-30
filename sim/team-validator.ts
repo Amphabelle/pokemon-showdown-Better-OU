@@ -2623,7 +2623,9 @@ export class TeamValidator {
 			if (formeCantInherit && dex.gen < 9) break;
 
 			let sources = learnset[moveid] || [];
-			if (checkingPrevo && (species as any).betterOUSheetMoves?.includes(moveid)) {
+			// Better OU: moves added on the sheet are neither passed on to evolutions, nor to formes with their own row
+			const otherRow = checkingPrevo || (species.id !== originalSpecies.id && (originalSpecies as any).betterOUOwnRow);
+			if (otherRow && (species as any).betterOUSheetMoves?.includes(moveid)) {
 				sources = sources.filter(source => source !== '9M');
 			}
 			if (moveid === 'sketch') {
