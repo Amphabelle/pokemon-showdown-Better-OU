@@ -14,6 +14,18 @@ client=$(git ls-remote https://github.com/Amphabelle/pokemon-showdown-client-bou
 [ -n "$client" ] || exit 1
 latest="$(git rev-parse origin/better-ou) $client"
 [ "$(cat "$STATE" 2>/dev/null)" = "$latest" ] && exit 0
+# Nothing is touched before GitHub has built this version: preparing the update (git reset, npm install)
+# every 2 minutes while a build is stuck fills up the memory of a small VM, and restores the repository's
+# copy of the sheet's data, which the running server then takes for a change of the sheet
+ready=
+for repo in pokemon-showdown-Better-OU pokemon-showdown-client-bou; do
+	sha=$(curl -fsSL -m 20 "https://github.com/Amphabelle/$repo/releases/download/better-ou-build/sha.txt" 2>/dev/null || true)
+	if [ "$sha" = "$latest" ]; then ready=1; fi
+done
+if [ -z "$ready" ]; then
+	echo "Better OU: $latest isn't built yet, trying again later"
+	exit 0
+fi
 echo "Better OU: installing $latest"
 git show "origin/better-ou:tools/better-ou/update-server.sh" | BETTER_OU_AUTO=1 PREBUILT_WAIT=1 bash
 echo "$latest" > "$STATE"
