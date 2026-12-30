@@ -178,6 +178,9 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		name: "[Gen 9] Twin Gambit",
 		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with the mechanics of Pok&eacute;mon Champions, plus Terastallization and Z-Moves.`,
+		threads: [
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1PPYzgnqRqY9QNbV_dekVi9Ut6kuTRaVWAkJxkeGmVyk/edit?gid=1876205988#gid=1876205988">Twin Gambit File (tiers, banlist, rules)</a>`,
+		],
 		mod: 'twingambit',
 		gameType: 'multi',
 		tournamentShow: false,
