@@ -14,6 +14,7 @@ cd "$SERVER_DIR"
 npm ci --no-audit --no-fund
 node build
 node tools/better-ou/sync-sheet.js || echo "Sheet unavailable, using the repository's copy"
+node tools/better-ou/sync-twin-gambit.js || echo "Twin Gambit sheet unavailable, using the repository's copy"
 node tools/better-ou/compile-boosts.js
 
 # the client reads the Better OU / Pokerogue data from the server (build-tools/build-betterou)

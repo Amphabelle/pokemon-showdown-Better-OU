@@ -1,11 +1,17 @@
-import { Moves as ChampionsMoves } from '../champions/moves';
-import { MovesText } from '../../text/moves';
 import { Moves as BetterOUMoves } from './moves';
+import { Abilities as BetterOUAbilities } from './abilities';
+import { Conditions as BetterOUConditions } from './conditions';
+import { applyChampions, applyChampionsLearnsets } from './champions';
 import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, PlayableFormes, Tiers, Banlist } from './boosts';
 import { Scripts as ChampionsScripts } from '../champions/scripts';
 
-/** Moves changed by this mod's moves.ts (read now: the Dex later adds every inherited move to that table) */
-const OWN_MOVES = new Set(Object.keys(BetterOUMoves));
+/** Entries of this mod's own files (read now: the Dex then adds the inherited ones) */
+const OWN_ENTRIES = new Set(
+	[BetterOUMoves, BetterOUAbilities, BetterOUConditions].flatMap(table => Object.keys(table))
+);
+
+// everything Champions changes in the battle engine, except that it removes Terastallization
+const { canTerastallize: _noTera, ...championsActions } = ChampionsScripts.actions!;
 
 /** Moves every Pokémon can learn in Better OU */
 const UNIVERSAL_MOVES = [
@@ -16,11 +22,6 @@ const UNIVERSAL_MOVES = [
 /** Legacy restrictions are removed: these "nonstandard" tags become legal */
 const LEGACY_TAGS = ['Past', 'Future', 'Unobtainable', 'LGPE', 'Legends'];
 
-/** Pokémon that share each other's learnsets ("Gender's legacy") */
-const SHARED_LEARNSETS = [
-	['meowstic', 'meowsticf'],
-];
-
 /** [from, to]: "to" also gets every move of "from", but not the other way round ("Moves of both Eevee":
  * only Eevee-Starter gets the moves of both Eevee, so Eevee's evolutions don't inherit Starter's moves) */
 const ONE_WAY_LEARNSETS = [
@@ -29,44 +30,18 @@ const ONE_WAY_LEARNSETS = [
 
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
-	// Champions PP: no PP Ups (a 20 PP move has 20 PP in battle, not 32)
-	pokemon: {
-		formeChange: ChampionsScripts.pokemon?.formeChange,
-	},
+	// Battle mechanics of Pokémon Champions, except that Terastallization stays available
+	pokemon: ChampionsScripts.pokemon,
+	actions: championsActions,
+	getTarget: ChampionsScripts.getTarget,
+	getRandomTarget: ChampionsScripts.getRandomTarget,
 	// Stat Points like Pokémon Champions National Dex (see the 'Level Clause Mod' rule)
 	statModify: ChampionsScripts.statModify,
-	calculatePP(move, ppUps) {
-		return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
-	},
+	// Champions PP: no PP Ups (a 20 PP move has 20 PP in battle, not 32)
+	calculatePP: ChampionsScripts.calculatePP,
 	init() {
-		// Moves work like in Pokémon Champions (e.g. Make It Rain: 95% accuracy, -2 Sp. Atk),
-		// but Better OU keeps every move: Champions' isNonstandard changes are ignored
-		for (const [id, data] of Object.entries(ChampionsMoves)) {
-			if (OWN_MOVES.has(id) || !this.data.Moves[id]) continue;
-			// only what Champions changes (its table may already be merged with the base data)
-			const base = this.data.Moves[id] as any;
-			const changes: { [key: string]: any } = {};
-			for (const [key, value] of Object.entries(data as any)) {
-				if (['inherit', 'isNonstandard', 'name', 'num'].includes(key)) continue;
-				const same = typeof value === 'function' ? value === base[key] :
-					JSON.stringify(value) === JSON.stringify(base[key]);
-				if (same) continue;
-				if (value && typeof value === 'object' && !Array.isArray(value) && (value as any).inherit) {
-					// partial change of an effect (e.g. Encore's condition): keep the rest of the base effect
-					const merged: any = { ...(base[key] || {}), ...(value as any) };
-					delete merged.inherit;
-					changes[key] = merged;
-				} else {
-					changes[key] = value;
-				}
-			}
-			if (!Object.keys(changes).length) continue;
-			const move = this.modData('Moves', id);
-			Object.assign(move, changes);
-			const text = (MovesText as any)[id]?.champions;
-			if (text?.desc) move.desc = text.desc;
-			if (text?.shortDesc) move.shortDesc = text.shortDesc;
-		}
+		// Moves, abilities, items and status conditions work like in Pokémon Champions (see champions.ts)
+		applyChampions(this, OWN_ENTRIES);
 		// Champions PP: no move has more than 20 PP
 		for (const id in this.data.Moves) {
 			if (this.data.Moves[id].pp > 20) this.modData('Moves', id).pp = 20;
@@ -90,6 +65,8 @@ export const Scripts: ModdedBattleScriptsData = {
 				}
 			}
 		}
+		// Moves Pokémon learn in Champions only
+		applyChampionsLearnsets(this);
 		// B.O.U. tiers (shown in the teambuilder)
 		// Every Pokémon on the 'Tiering and Boosts' sheet is released
 		for (const id in Tiers) {
@@ -105,7 +82,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		}
 
 		// Pokémon that are neither on the sheet nor banned on the Banlist tab don't exist in Better OU
-		const banned = new Set(Banlist.map(name => this.toID(name.replace(/-Base$/, ''))));
+		const banned = new Set<string>(Banlist.map(name => this.toID(name.replace(/-Base$/, ''))));
 		for (const id in this.data.Pokedex) {
 			const species = this.data.Pokedex[id];
 			if (Tiers[id] || species.isNonstandard === 'CAP' || species.isNonstandard === 'Custom') continue;
@@ -186,17 +163,6 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 			if (this.data.Pokedex[id]) (this.modData('Pokedex', id) as any).betterOUSheetMoves = sheetMoves;
 		}
-		for (const group of SHARED_LEARNSETS) {
-			const union: { [move: string]: true } = {};
-			for (const id of group) {
-				for (const move in this.data.Learnsets[id]?.learnset || {}) union[move] = true;
-			}
-			for (const id of group) {
-				const ls = this.modData('Learnsets', id).learnset!;
-				for (const move in union) if (!ls[move]) ls[move] = ['9M'];
-			}
-		}
-
 		for (const [from, to] of ONE_WAY_LEARNSETS) {
 			const ls = this.modData('Learnsets', to).learnset!;
 			for (const move in this.data.Learnsets[from]?.learnset || {}) if (!ls[move]) ls[move] = ['9M'];

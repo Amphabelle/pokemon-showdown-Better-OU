@@ -4,7 +4,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 		onBeforeMove(pokemon) {
 			// No Full Para Mod: paralysis still halves the Speed, but never stops a Pokémon from moving
 			if (this.ruleTable.has('nofullparamod')) return;
-			if (this.randomChance(1, 4)) {
+			if (this.randomChance(1, 8)) {
 				this.add('cant', pokemon, 'par');
 				return false;
 			}

@@ -2086,7 +2086,9 @@ export class Pokemon {
 		let shared;
 		if (this.battle.reportExactHP) {
 			shared = secret;
-		} else if (this.battle.dex.currentMod.startsWith('champions')) {
+		} else if (
+			this.battle.dex.currentMod.startsWith('champions') || ['betterou', 'twingambit'].includes(this.battle.dex.currentMod)
+		) {
 			// Pokemon Champions mechanics
 			const percentage = Math.floor(100 * this.hp / this.maxhp) || 1;
 			shared = `${percentage}/100`;
@@ -2239,8 +2241,9 @@ export class Pokemon {
 				totalTypeMod += this.battle.runEvent('Effectiveness', this, type, move, typeMod);
 			}
 		}
-		if (this.species.name === 'Terapagos-Terastal' && this.hasAbility('Tera Shell') &&
-			!this.battle.suppressingAbility(this)) {
+		// in Better OU, Tera Shell works on every Pokémon
+		if ((this.species.name === 'Terapagos-Terastal' || this.battle.dex.currentMod === 'betterou') &&
+			this.hasAbility('Tera Shell') && !this.battle.suppressingAbility(this)) {
 			if (move.hit === 1) delete this.abilityState.resisted; // reset for first hit
 			if (this.abilityState.resisted) return -1; // all hits of multi-hit move should be not very effective
 			if (move.category === 'Status' || move.id === 'struggle' || !this.runImmunity(move) ||

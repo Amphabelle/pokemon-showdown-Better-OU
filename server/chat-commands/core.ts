@@ -947,7 +947,7 @@ export const commands: Chat.ChatCommands = {
 		}
 
 		let resultString = Utils.escapeHTML(Teams.export(team, {
-			hideStats, useStatPoints: toID(battle.format).includes('champions'),
+			hideStats, useStatPoints: /champions(?!terazmoves)|pokerogue|^gen9(multi)?b[ournpz]u$/.test(toID(battle.format)),
 		}));
 		if (showAll) {
 			resultString = `<details><summary>${this.TL`View team`}</summary>${resultString}</details>`;

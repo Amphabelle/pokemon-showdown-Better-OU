@@ -19,6 +19,10 @@ const ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz'.split('');
 
 const TIMEOUT_EMPTY_DEALLOCATE = 10 * 60 * 1000;
 const TIMEOUT_INACTIVE_DEALLOCATE = 40 * 60 * 1000;
+/** Better OU: private servers (no login server) keep their battles much longer, like Smogtours */
+const TIMEOUT_PRIVATE_SERVER_DEALLOCATE = 24 * 60 * 60 * 1000;
+/** ...but not too many of them at the same time: the server only has 1 GB of memory */
+const MAX_EMPTY_BATTLES = 40;
 const REPORT_USER_STATS_INTERVAL = 10 * 60 * 1000;
 const MAX_CHATROOM_ID_LENGTH = 225;
 
@@ -1944,6 +1948,8 @@ export class GameRoom extends BasicRoom {
 	declare bestOf: BestOfGame | null;
 	declare game: RoomGame;
 	modchatUser: string;
+	/** Better OU: time of the last activity (declared only: the parent constructor already sets it) */
+	declare lastPoked: number;
 	constructor(roomid: RoomID, title: string, options: Partial<RoomSettings & RoomBattleOptions>) {
 		options.noLogTimes = true;
 		options.noAutoTruncate = true;
@@ -1997,7 +2003,32 @@ export class GameRoom extends BasicRoom {
 
 		this.pokeExpireTimer();
 	}
+	/** Better OU: closes the empty battles inactive for the longest time when there are more than MAX_EMPTY_BATTLES */
+	static expireOldestEmptyBattles() {
+		const empty = [...Rooms.rooms.values()].filter(
+			(room): room is GameRoom => room instanceof GameRoom && !room.userCount && !!room.lastPoked
+		);
+		if (empty.length <= MAX_EMPTY_BATTLES) return;
+		// finished battles first
+		empty.sort((a, b) => Number(!!b.battle?.ended) - Number(!!a.battle?.ended) || a.lastPoked - b.lastPoked);
+		for (const room of empty.slice(0, empty.length - MAX_EMPTY_BATTLES)) {
+			if (Rooms.rooms.get(room.roomid) === room) room.expire();
+		}
+	}
+	static expireSweep: NodeJS.Immediate | null = null;
 	override pokeExpireTimer() {
+		// Better OU: battles stay open for a day, unless there are too many of them
+		if (Config.longbattlerooms ?? Config.noguestsecurity) {
+			if (this.expireTimer) clearTimeout(this.expireTimer);
+			this.expireTimer = setTimeout(() => this.expire(), TIMEOUT_PRIVATE_SERVER_DEALLOCATE);
+			this.lastPoked = Date.now();
+			// not right now: a room can't be closed while it's being updated
+			GameRoom.expireSweep ||= setImmediate(() => {
+				GameRoom.expireSweep = null;
+				GameRoom.expireOldestEmptyBattles();
+			});
+			return;
+		}
 		// empty rooms time out after ten minutes
 		if (!this.userCount) {
 			if (this.expireTimer) clearTimeout(this.expireTimer);
@@ -2161,7 +2192,8 @@ export class GameRoom extends BasicRoom {
 			}
 			connection?.popup(
 				`|html|<p>Your replay has been uploaded! It's available at:</p><p> ` +
-				`<a class="no-panel-intercept" href="${url}" target="_blank">${url}</a></p>${privacyNote}`
+				`<a class="no-panel-intercept" href="${url}" target="_blank">${url}</a> ` +
+				`<copytext value="${url}">Copy</copytext></p>${privacyNote}`
 			);
 			return;
 		}

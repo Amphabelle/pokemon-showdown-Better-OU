@@ -6,6 +6,9 @@
  * server is rebuilt and the formats are hotpatched (battles in progress keep
  * running on the old data; new battles and team validation use the new one).
  *
+ * The Twin Gambit Draft spreadsheet (tiers and bans) is synced the same way into
+ * data/mods/twingambit/tiers.ts.
+ *
  * Configure it in config/config.js:
  *
  *   exports.betterousync = {
@@ -24,9 +27,12 @@ import { FS } from '../../lib';
 // the repository root (this file runs from dist/server/chat-plugins)
 const ROOT = path.resolve(__dirname, __dirname.includes(`${path.sep}dist${path.sep}`) ? '../../..' : '../..');
 const BOOSTS_PATH = path.join(ROOT, 'data/mods/betterou/boosts.ts');
+const TWIN_GAMBIT_PATH = path.join(ROOT, 'data/mods/twingambit/tiers.ts');
 
 interface BetterOUSyncConfig {
 	sheet?: string;
+	/** Twin Gambit Draft spreadsheet (default: the one in tools/better-ou/sync-twin-gambit.js) */
+	twinGambitSheet?: string;
 	intervalMinutes?: number;
 	clientPath?: string;
 }
@@ -100,8 +106,21 @@ async function doSync() {
 	const config = getConfig();
 	const before = FS(BOOSTS_PATH).readIfExistsSync();
 	const report = await run(['tools/better-ou/sync-sheet.js', ...(config.sheet ? ['--sheet', config.sheet] : [])]);
-	const after = FS(BOOSTS_PATH).readIfExistsSync();
-	if (before === after) return "Better OU: the spreadsheet has not changed.";
+	const bouChanged = before !== FS(BOOSTS_PATH).readIfExistsSync();
+
+	const twinGambitBefore = FS(TWIN_GAMBIT_PATH).readIfExistsSync();
+	let twinGambitReport = '';
+	try {
+		twinGambitReport = await run([
+			'tools/better-ou/sync-twin-gambit.js', ...(config.twinGambitSheet ? ['--sheet', config.twinGambitSheet] : []),
+		]);
+	} catch (err: any) {
+		// a problem with this sheet must not block the B.O.U. one
+		Monitor.notice(`Twin Gambit sheet: ${err.message}`);
+	}
+	const twinGambitChanged = twinGambitBefore !== FS(TWIN_GAMBIT_PATH).readIfExistsSync();
+	if (!bouChanged && !twinGambitChanged) return "Better OU: the spreadsheets have not changed.";
+	const updated = [bouChanged && 'BOU', twinGambitChanged && 'Twin Gambit'].filter(Boolean).join(' et ');
 
 	Monitor.notice(`Better OU: the spreadsheet changed, rebuilding...`);
 	await run(['tools/better-ou/compile-boosts.js']);
@@ -109,13 +128,14 @@ async function doSync() {
 	if (config.clientPath) {
 		await run(['build-tools/build-betterou'], config.clientPath);
 	}
-	const message = `Better OU updated from the spreadsheet. ${report.split('\n')[0]}`;
+	const message = `Better OU updated from the spreadsheets. ` +
+		[bouChanged && report, twinGambitChanged && twinGambitReport].filter(Boolean).map(r => `${r}`.split('\n')[0]).join(' ');
 	Monitor.notice(message);
 	// players must reload the page to get the new teambuilder data
 	const lobby = Rooms.get('lobby');
 	if (lobby) {
 		lobby.add(
-			`|html|<div class="broadcast-blue"><strong>Le BOU a été mis à jour depuis le Sheet.</strong> ` +
+			`|html|<div class="broadcast-blue"><strong>Mise à jour depuis le Sheet : ${updated}.</strong> ` +
 			`Rechargez la page (Ctrl+F5) pour voir les changements dans le Teambuilder.</div>`
 		).update();
 	}
@@ -147,7 +167,7 @@ export function destroy() {
 export const commands: Chat.ChatCommands = {
 	async betterousync(target, room, user) {
 		this.canUseConsole();
-		this.sendReply("Checking the Better OU spreadsheet...");
+		this.sendReply("Checking the Better OU and Twin Gambit spreadsheets...");
 		try {
 			this.sendReply(await syncBetterOU());
 		} catch (err: any) {

@@ -21,6 +21,7 @@ import {
 	Tiers as BetterOUTiers, Megas as BetterOUMegas, PlayableFormeBaseBans as BetterOUBaseBans,
 	Banlist as BetterOUBanlist,
 } from '../data/mods/betterou/boosts';
+import { Banlist as TwinGambitBanlist } from '../data/mods/twingambit/tiers';
 
 // Same clauses as the mandatory challenge command of the sheet's Rules tab
 const BETTER_OU_RULESET = [
@@ -44,6 +45,21 @@ function rulesetBans(ruleset: string[], seen = new Set<string>()): Set<string> {
 	}
 	return bans;
 }
+// Twin Gambit: the bans come from the "Bans" tab of the Twin Gambit Draft sheet
+const TWIN_GAMBIT_RULESET = [
+	'Standard NatDex', 'Sleep Moves Clause', 'Dry Pass Clause', 'Species Reveal Clause', 'No Freeze Mod',
+	'Tera Type Preview', 'Terapagos Terastallization Clause', 'No Full Para Mod',
+	// Stat Points of Pokémon Champions (66 in total, 32 per stat)
+	'Level Clause Mod', 'Max IVs Mod',
+];
+const TWIN_GAMBIT_BANLIST: string[] = (() => {
+	const alreadyBanned = rulesetBans(TWIN_GAMBIT_RULESET);
+	return [
+		...TwinGambitBanlist.filter(ban => !alreadyBanned.has(ban.toLowerCase().replace(/[^a-z0-9]+/g, ''))),
+		// not on the sheet
+		'Zippy Zap', 'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin',
+	];
+})();
 const BETTER_OU_BANLIST: string[] = (() => {
 	const alreadyBanned = rulesetBans(BETTER_OU_RULESET);
 	return [
@@ -63,7 +79,7 @@ function betterOUTier(name: string, desc: string, bannedTiers: string[]): import
 	const megaOnly: { [id: string]: string[] } = {};
 	const banlist: string[] = [];
 	// BOU's own bans are inherited: banning them again is an error
-	const norm = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
+	const norm = (ban: string) => ban.toLowerCase().replace(/[^a-z0-9]+/g, '');
 	const alreadyBannedInBOU = new Set(BETTER_OU_BANLIST.map(norm));
 	for (const id in BetterOUTiers) {
 		if (isAllowed(id)) continue;
@@ -161,19 +177,15 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] Twin Gambit",
-		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with Terastallization, Z-Moves and Mega Evolution.`,
-		mod: 'gen9',
+		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with the mechanics of Pok&eacute;mon Champions, plus Terastallization and Z-Moves.`,
+		threads: [
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1PPYzgnqRqY9QNbV_dekVi9Ut6kuTRaVWAkJxkeGmVyk/edit?gid=1876205988#gid=1876205988">Twin Gambit File (tiers, banlist, rules)</a>`,
+		],
+		mod: 'twingambit',
 		gameType: 'multi',
 		tournamentShow: false,
-		ruleset: [
-			'Standard NatDex', 'Sleep Moves Clause', 'Dry Pass Clause', 'Species Reveal Clause', 'No Freeze Mod',
-			'Tera Type Preview', 'Terapagos Terastallization Clause',
-		],
-		banlist: [
-			'ND Uber', 'ND AG', 'Berserk Gene', 'Arena Trap', 'Booster Energy', 'Last Respects', 'Hidden Power',
-			'King\'s Rock', 'Moody', 'Shadow Tag', 'Quick Claw', 'Shed Tail', 'Razor Fang', 'Assist', 'Dynamic Punch',
-			'Zippy Zap', 'Terrain Extender', 'Damp Rock', 'Light Clay', 'Baton Pass + Tidy Up', 'Baton Pass + Rapid Spin'
-		],
+		ruleset: TWIN_GAMBIT_RULESET,
+		banlist: TWIN_GAMBIT_BANLIST,
 	},
 
 	// Pokerogue
