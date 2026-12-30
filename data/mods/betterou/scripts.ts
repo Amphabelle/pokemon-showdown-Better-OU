@@ -1,7 +1,7 @@
 import { Moves as BetterOUMoves } from './moves';
 import { Abilities as BetterOUAbilities } from './abilities';
 import { Conditions as BetterOUConditions } from './conditions';
-import { applyChampions, championsLearnset } from './champions';
+import { applyChampions, applyChampionsLearnsets } from './champions';
 import { NewAbilities, NewMoves, BannedAbilities, BannedMoves, PlayableFormes, Tiers, Banlist } from './boosts';
 import { Scripts as ChampionsScripts } from '../champions/scripts';
 
@@ -66,12 +66,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 		}
 		// Moves Pokémon learn in Champions only
-		for (const id in this.data.Learnsets) {
-			const moves = championsLearnset(id);
-			if (!moves.length || !this.data.Learnsets[id].learnset) continue;
-			const learnset = this.modData('Learnsets', id as ID).learnset! as { [move: string]: any[] };
-			for (const move of moves) if (!learnset[move]) learnset[move] = ['9M'];
-		}
+		applyChampionsLearnsets(this);
 		// B.O.U. tiers (shown in the teambuilder)
 		// Every Pokémon on the 'Tiering and Boosts' sheet is released
 		for (const id in Tiers) {

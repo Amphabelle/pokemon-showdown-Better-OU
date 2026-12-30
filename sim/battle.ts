@@ -3267,7 +3267,7 @@ export class Battle {
 					item: set.item,
 					ability: set.ability,
 					moves: set.moves,
-					nature: this.format.mod.startsWith('champions') || ['pokerogue', 'betterou'].includes(this.format.mod) ?
+					nature: this.format.mod.startsWith('champions') || ['pokerogue', 'betterou', 'twingambit'].includes(this.format.mod) ?
 						set.nature : '',
 					gender: pokemon.gender,
 					evs: null!,

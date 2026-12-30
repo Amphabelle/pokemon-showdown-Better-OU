@@ -1153,8 +1153,8 @@ export class TeamValidator {
 		const dex = this.dex;
 
 		const allowAVs = !ruleTable.has('lgpenormalrules');
-		const useStatPoints = dex.currentMod.startsWith('champions') || dex.currentMod === 'pokerogue' ||
-			dex.currentMod === 'betterou';
+		const useStatPoints = dex.currentMod.startsWith('champions') ||
+			['pokerogue', 'betterou', 'twingambit'].includes(dex.currentMod);
 		const evLimit = ruleTable.evLimit;
 		const canBottleCap = dex.gen >= 7 && (set.level >= (dex.gen < 9 ? 100 : 50) || !ruleTable.has('obtainablemisc'));
 

@@ -2086,7 +2086,9 @@ export class Pokemon {
 		let shared;
 		if (this.battle.reportExactHP) {
 			shared = secret;
-		} else if (this.battle.dex.currentMod.startsWith('champions') || this.battle.dex.currentMod === 'betterou') {
+		} else if (
+			this.battle.dex.currentMod.startsWith('champions') || ['betterou', 'twingambit'].includes(this.battle.dex.currentMod)
+		) {
 			// Pokemon Champions mechanics
 			const percentage = Math.floor(100 * this.hp / this.maxhp) || 1;
 			shared = `${percentage}/100`;

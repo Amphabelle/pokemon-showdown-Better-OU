@@ -1,16 +1,33 @@
-import { Items as ChampionsItems } from '../champions/items';
+import { applyChampions, applyChampionsLearnsets } from '../betterou/champions';
+import { Conditions as TwinGambitConditions } from './conditions';
 import { Scripts as ChampionsScripts } from '../champions/scripts';
 import { Tiers, Banlist } from './tiers';
 
-/** Twin Gambit: Gen 9 mechanics with a few Pokémon Champions changes */
+/** Entries of this mod's own files (read now: the Dex then adds the inherited ones) */
+const OWN_ENTRIES = new Set(Object.keys(TwinGambitConditions));
+
+// everything Champions changes in the battle engine, except that it removes Terastallization
+const { canTerastallize: _noTera, ...championsActions } = ChampionsScripts.actions!;
+
+/** Twin Gambit: mechanics of Pokémon Champions, with Terastallization and Z-Moves */
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	inherit: 'gen9',
-	actions: {
-		// Rapid Spin, Knock Off... still have their effect when the user faints (Rocky Helmet, Rough Skin...)
-		spreadMoveHit: ChampionsScripts.actions!.spreadMoveHit,
-	},
+	pokemon: ChampionsScripts.pokemon,
+	actions: championsActions,
+	getTarget: ChampionsScripts.getTarget,
+	getRandomTarget: ChampionsScripts.getRandomTarget,
+	// Stat Points (see the 'Level Clause Mod' rule)
+	statModify: ChampionsScripts.statModify,
+	// no PP Ups (a 20 PP move has 24 PP in battle, not 32)
+	calculatePP: ChampionsScripts.calculatePP,
 	init() {
+		// Moves, abilities, items and status conditions work like in Pokémon Champions
+		applyChampions(this, OWN_ENTRIES);
+		for (const id in this.data.Moves) {
+			if (this.data.Moves[id].pp > 20) this.modData('Moves', id).pp = 20;
+		}
+		applyChampionsLearnsets(this);
 		// Draft tiers of the sheet (S, A, B...), banned Pokémon are Uber. Everything on the sheet can be used,
 		// Mega Evolutions of Legends: Z-A and Champions included
 		const release = (table: 'FormatsData' | 'Items' | 'Abilities', id: string) => {
@@ -38,7 +55,5 @@ export const Scripts: ModdedBattleScriptsData = {
 			formatsData.tier = 'Uber';
 			formatsData.natDexTier = 'Uber';
 		}
-		// Eject Button no longer prevents the user of a pivoting move (U-turn...) from switching out
-		this.modData('Items', 'ejectbutton').onAfterMoveSecondary = (ChampionsItems.ejectbutton as any).onAfterMoveSecondary;
 	},
 };

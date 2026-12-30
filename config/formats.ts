@@ -49,6 +49,8 @@ function rulesetBans(ruleset: string[], seen = new Set<string>()): Set<string> {
 const TWIN_GAMBIT_RULESET = [
 	'Standard NatDex', 'Sleep Moves Clause', 'Dry Pass Clause', 'Species Reveal Clause', 'No Freeze Mod',
 	'Tera Type Preview', 'Terapagos Terastallization Clause', 'No Full Para Mod',
+	// Stat Points of Pokémon Champions (66 in total, 32 per stat)
+	'Level Clause Mod', 'Max IVs Mod',
 ];
 const TWIN_GAMBIT_BANLIST: string[] = (() => {
 	const alreadyBanned = rulesetBans(TWIN_GAMBIT_RULESET);
@@ -175,7 +177,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] Twin Gambit",
-		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with Terastallization, Z-Moves and Mega Evolution.`,
+		desc: `4-player 2v2 Doubles with full teams of 6: National Dex with the mechanics of Pok&eacute;mon Champions, plus Terastallization and Z-Moves.`,
 		mod: 'twingambit',
 		gameType: 'multi',
 		tournamentShow: false,

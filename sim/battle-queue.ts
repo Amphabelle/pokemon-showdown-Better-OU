@@ -260,7 +260,8 @@ export class BattleQueue {
 			let target = null;
 			action.move = this.battle.dex.getActiveMove(action.move);
 
-			if ((this.battle.dex.currentMod.startsWith('champions') || this.battle.dex.currentMod === 'betterou') &&
+			const { currentMod } = this.battle.dex;
+			if ((currentMod.startsWith('champions') || ['betterou', 'twingambit'].includes(currentMod)) &&
 				action.move.id === 'curse' && !action.pokemon.hasType('Ghost')) {
 				action.move.target = 'self';
 			}

@@ -115,6 +115,14 @@ describe('Twin Gambit: tiers and bans of the sheet', () => {
 		assert(validate('Mewtwo'));
 		assert(validate('Rayquaza'));
 	});
+
+	it('should give the moves learned in Pokémon Champions to the formes too', () => {
+		for (const format of ['gen9bou', 'gen9twingambit']) {
+			assert.equal(TeamValidator.get(format).validateTeam([{
+				species: 'Gourgeist-Super', ability: 'Pickup', moves: ['selfdestruct'], nature: 'Serious', evs: { hp: 1 }, level: 100,
+			}]), null, format);
+		}
+	});
 });
 
 for (const [name, format, isMulti] of [['Better OU', 'gen9bou', false], ['Twin Gambit', 'gen9twingambit', true]]) {
@@ -132,6 +140,22 @@ for (const [name, format, isMulti] of [['Better OU', 'gen9bou', false], ['Twin G
 			battle = common.createBattle({ formatid: format }, teams);
 			battle.makeChoices(); // team preview
 		};
+
+		it('should use Stat Points and the PP of Champions, and allow Terastallization', () => {
+			create([
+				{ species: 'snorlax', moves: ['tackle'], evs: { atk: 32 }, nature: 'Serious', teraType: 'Fire' },
+			], [{ species: 'blissey', moves: ['sleeptalk'] }]);
+			const snorlax = battle.p1.active[0];
+			assert.equal(snorlax.storedStats.atk, 319); // like 252 EVs
+			assert.equal(snorlax.moveSlots[0].maxpp, 20);
+			assert(snorlax.canTerastallize);
+			const validator = TeamValidator.get(format);
+			const set = {
+				species: 'Snorlax', ability: 'Immunity', moves: ['tackle'], nature: 'Serious', level: 100, evs: { atk: 32, hp: 32, spd: 2 },
+			};
+			assert.equal(validator.validateTeam([{ ...set, evs: { ...set.evs } }]), null);
+			assert(validator.validateTeam([{ ...set, evs: { atk: 252, hp: 252, spd: 4 } }]));
+		});
 
 		it('should have No Full Para Mod', () => {
 			create([{ species: 'snorlax', moves: ['sleeptalk'] }], [{ species: 'blissey', moves: ['sleeptalk'] }]);

@@ -72,7 +72,17 @@ export function applyChampions(dex: ModdedDex, own: Set<string>) {
 	}
 }
 
-/** Moves Pokémon learn in Champions only */
-export function championsLearnset(id: string): string[] {
-	return Object.keys((Learnsets as AnyTable)[id]?.learnset || {});
+/** Adds the moves Pokémon learn in Champions only */
+export function applyChampionsLearnsets(dex: ModdedDex) {
+	for (const id in dex.data.Learnsets) {
+		const entry = (Learnsets as AnyTable)[id];
+		const species = dex.data.Pokedex[id];
+		// a forme with an empty entry (Greninja-Bond, Gourgeist-Super...) learns the moves of its base forme
+		const parent = species?.forme ? dex.toID(species.changesFrom || species.baseSpecies) : '';
+		const learned = entry && (entry.learnset || (Learnsets as AnyTable)[parent]?.learnset);
+		const moves = Object.keys(learned || {});
+		if (!moves.length || !dex.data.Learnsets[id].learnset) continue;
+		const learnset = dex.modData('Learnsets', id as ID).learnset! as { [move: string]: any[] };
+		for (const move of moves) if (!learnset[move]) learnset[move] = ['9M'];
+	}
 }
