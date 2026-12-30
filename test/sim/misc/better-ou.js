@@ -87,6 +87,44 @@ describe('Better OU', () => {
 	});
 });
 
+describe('Better OU: formes with their own row on the sheet', () => {
+	const { NewMoves, NewAbilities } = require('../../../dist/data/mods/betterou/boosts');
+	const dex = Dex.mod('betterou');
+	const validator = TeamValidator.get('gen9bou');
+	const learns = (name, move) => {
+		const species = dex.species.get(name);
+		return !validator.checkCanLearn(dex.moves.get(move), species, validator.allSources(species), { species: species.name, level: 100 });
+	};
+
+	it('should not get the moves added on the row of their base forme', () => {
+		const official = TeamValidator.get('gen9nationaldex');
+		let checked = 0;
+		for (const [base, forme] of [
+			['hoopa', 'hoopaunbound'], ['landorus', 'landorustherian'], ['rotom', 'rotomwash'], ['silvally', 'silvallyfairy'],
+			['oricorio', 'oricoriosensu'], ['ogerpon', 'ogerponwellspring'], ['zygarde', 'zygarde10'], ['darmanitan', 'darmanitanzen'],
+		]) {
+			for (const move of NewMoves[forme]) assert(learns(forme, move), `${forme} should learn ${move}`);
+			const species = official.dex.species.get(forme);
+			for (const move of NewMoves[base]) {
+				assert(learns(base, move), `${base} should learn ${move}`);
+				if (NewMoves[forme].includes(move)) continue;
+				if (!official.checkCanLearn(official.dex.moves.get(move), species, official.allSources(species), { species: species.name, level: 100 })) continue;
+				assert.false(learns(forme, move), `${forme} should not learn ${move}`);
+				checked++;
+			}
+		}
+		assert(checked > 0);
+	});
+
+	it('should give the row of Gourgeist to all its sizes', () => {
+		for (const size of ['gourgeistsmall', 'gourgeistlarge', 'gourgeistsuper']) {
+			for (const move of NewMoves.gourgeist) assert(learns(size, move), `${size} should learn ${move}`);
+			const abilities = Object.values(dex.species.get(size).abilities);
+			for (const ability of NewAbilities.gourgeist) assert(abilities.includes(ability), `${size} should have ${ability}`);
+		}
+	});
+});
+
 describe('Twin Gambit: tiers and bans of the sheet', () => {
 	const { Tiers, Banlist } = require('../../../dist/data/mods/twingambit/tiers');
 	const dex = Dex.mod('twingambit');

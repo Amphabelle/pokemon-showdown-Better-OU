@@ -104,6 +104,9 @@ async function main() {
 			Dex.species.get(Array.isArray(species.battleOnly) ? species.battleOnly[0] : species.battleOnly).id :
 			species.id;
 
+		// a forme with its own row, even without moves, doesn't get the moves of its base forme's row (scripts.ts)
+		if (species.forme && !isMegaLike && moveTarget(species) === species.id && !moves[species.id]) moves[species.id] = [];
+
 		const cells = [
 			...r.slice(...COL_ABILITIES).map(v => ['ability', v]),
 			...r.slice(...COL_MOVES).map(v => ['move', v]),

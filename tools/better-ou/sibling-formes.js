@@ -10,10 +10,12 @@
  * - A forme with its own row on the sheet is never touched.
  * - Cosmetic formes (colours...) only get the abilities: Showdown treats them as their base Pokémon.
  * - Only formes that look the same (same stats and same types) are copied: Rotom-Wash is not Rotom.
+ *   Exception: the sizes of Pumpkaboo and Gourgeist, which only differ by their stats.
  */
 
-const sameLook = (a, b) => Object.keys(a.baseStats).every(stat => a.baseStats[stat] === b.baseStats[stat]) &&
-	a.types.join('/') === b.types.join('/');
+const SIZES = ['Pumpkaboo', 'Gourgeist'];
+const sameLook = (a, b) => a.types.join('/') === b.types.join('/') &&
+	(SIZES.includes(a.baseSpecies) || Object.keys(a.baseStats).every(stat => a.baseStats[stat] === b.baseStats[stat]));
 
 /** Formes that are never chosen on their own, or that Better OU doesn't use */
 const isSpecial = forme => forme.isMega || forme.isPrimal || forme.battleOnly ||
